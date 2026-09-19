@@ -162,6 +162,7 @@
       <div class="accordion-body">
         <strong>Dialogue between Mathematician and Taoist on the use of AI.</strong><br>
         <ul>
+        
         	<p>
         	I met my friend <a href="https://s-schmieding.github.io/">Scott Schmieding</a> 
         	(and <a href="https://arxiv.org/abs/2503.02168">collaborator</a>)
@@ -173,7 +174,8 @@
         	I asked an LLM to write a dialogue between a Mathematician and a Taoist addressing issues with AI.
         	</p>
         	<p>
-        	I first prompted the LLM DeepSeek (free online) and shared the answer with him: <br>
+        	I first <a href="meta/prompt-mathemataoist-dialogue-ai.pdf">prompted</a> 
+        	the LLM DeepSeek (free online) and shared the answer with him: <br>
         	it was rather clumsy and funny, but did make an important point... <em>Take a walk!</em> <br>
         	Scott liked the idea and reiterated the experience with ChatGPT Sol, <br>
         	whose <a href="meta/when_the_abacus_learned_to_speak.pdf">answer transcribed here</a> is much more thought-provoking. <br>
