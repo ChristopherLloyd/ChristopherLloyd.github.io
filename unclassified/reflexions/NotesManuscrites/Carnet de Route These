@@ -1,0 +1,533 @@
+\documentclass{article}
+
+%%% ENCODING AND LAYOUT PACKAGES %%%
+
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+
+%%% SECTION AND PARAGRAPH LAYOUT %%%
+\setcounter{section}{-1} %sections start at 0
+
+%%% USEFUL PACKAGES %%%
+
+\usepackage{amsmath, amsthm, amsfonts}
+\usepackage{amscd, amssymb, latexsym}
+\usepackage{epsfig, graphicx, float}
+%
+\usepackage[sc]{mathpazo}
+%\usepackage{eulervm}
+%
+\usepackage{appendix}
+\usepackage{url, hyperref}
+%
+%\usepackage{array}
+%\usepackage[all]{xy}
+%
+%\usepackage{mathrsfs, upgreek, stmaryrd, xfrac, faktor} %\mathscr %\Upgamma %\llbracket, \sfrac, \faktor
+
+%%% THEOREM ENVIRONMENTS %%%
+
+
+\newtheorem*{define}{D\'efinition}
+\newtheorem*{thm}{Th\'eor\`eme}
+\newtheorem*{prop}{Proposition}
+\newtheorem*{rem}{Remarque}
+\newtheorem*{quest}{Question}
+\newtheorem*{conj}{Conjecture}
+
+
+%%% CANONICAL NEW COMMANDS %%%
+% \Special commands
+\newcommand{\deph}[1]{\emph{\underline{#1}}}
+% \mathbb
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\P}{\mathbb{P}}
+\renewcommand{\S}{\mathbb{S}}
+%
+% \mathfrak
+\newcommand{\Rad}{\mathfrak{R}}
+% \mathcal
+%
+%Operators
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Inn}{Inn}
+%
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\id}{\mathbb{1}}
+\DeclareMathOperator{\tr}{tr}
+%
+\DeclareMathOperator{\M}{M}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\SU}{SU}
+%
+\DeclareMathOperator{\Sl}{\mathfrak{sl}}
+\DeclareMathOperator{\So}{\mathfrak{so}}
+
+
+\title{Carnet de Route en Thèse 2019-2020}
+\author{Christopher-Lloyd Simon}
+\date{Septembre 2020}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ce carnet de route permettra de suivre et d'avoir du recul sur mes activités de recherche en thèse avec Etienne Ghys et Patrick Popescu-Pampu.
+\end{abstract}
+
+\section{Choix du sujet de thèse}
+
+Voici une liste des mots clés résumant mes centres d'intérêts durant la scolarité à l'ENS qui ont motivé le choix final du sujet de thèse.
+
+En L3 j'ai lu beaucoup d'arithmétique en L3 (avec l'introduction \cite{HardyWright_intro-number-theory-1938} de Hardy et Wright, le cours \cite{Serre_arithmetique_1970} de J.-P. Serre et d'autre \paragraph{Références.} très mal assimilées \cite{DiaShu_modular-forms_2005,Kob_elliptic-modular-forms_1984}).
+% Polya plausible reasonings volume I et II
+
+% En L3 j'ai lu beaucoup d'arithmétique, entre autres l'introduction \cite{HardyWright_intro-number-theory-1938} de Hardy et Wright dans lequel j'ai apprécié en particulier les parties sur les fractions continues, la géométrie des nombres et les séries de Dirichlet. Puis le cours \cite{Serre_arithmetique_1970} de J.-P. Serre que j'ai lu comme une machine, et d'autre références très mal assimilées comme \cite{DiaShu_modular-forms_2005,Kob_elliptic-modular-forms_1984}. Je n'avais pas l'intuition géométrique et pensait d'avantage du point du vue combinatoire ou de l'esthétique des formules et des identités entre fonctions génératrices.
+
+Rupture avec l'arithmétique et découverte de la géométrie (avec Rota \cite{Rota_integral-geometry_1997} sur la géométrie intégrale, puis la Géométrie Vivante \cite{Berger_geometrie-vivante_2009} de Marcel Berger, mal assimilés aussi), puis lecture de la Promenade \cite{Ghys_promenade_2017} d'Etienne : découverte d'un intérêt pour la topologie.
+
+Diagrammes de cordes et topologie (Sossinsky Noeuds \cite{Sossinsky_noeuds_1999}; début de Chmutov, Duzhin et Mostovoy \cite{ChmuDuMo_vassiliev_2011} sur les invariants de Vassiliev), groupe modulaire et dessins d'enfants (Conway sur les formes quadratiques \cite{Conway_sensual-quadratic_2015}, un papier \cite{ShabatVoevod_drawing-curves_2007} de Shabat et Voevodsky : Drawing Curves Over Number Fields).
+
+Dans la même veine, courbes dans les surfaces (polynôme de Fricke, courants géodésiques de Bonahon \cite{Bonahon_currents_1988}),
+topologie des noeuds (j'ai dévoré le livre de Rolfsen \cite{Rolfsen_knots_1976}, la papier de Milnor infinite cyclic coverings \cite{Milnor_infinite-cyclic-coverings_1968}).
+
+Orbifolds de dimension $2$ et géométrisation des $3$ variétés (papier de Scott \cite{Scott_geometries-3-manifolds_1983} sur la géométrisation des $3$ variétés), graphes de groupes (Scott Wall \og Homology of groups\fg{}, faisant suite à un groupe de travail sur \cite{GhysHarpe_groupes-hyperboliques-gromov_1990} les groupes hyperboliques de Ghys et de la Harpe).
+
+En dernière année j'ai un peu réfléchi à l'automne sur la topogie des fibrés en tores (Ghys Ranycki \cite{GhysRanicki_signatures_2016} sur la signature, et la thèse \cite{Bourrigan_these-tresses-blanchfield_2016} de Maxime Bourrigan) ; au printemps sur les
+variétés des caractères (crochet de Goldman \cite{Goldman_invariant-functions_1986}, compactification des variétés de caractères).
+
+Je n'ai pas évoqué les choses que je mets entre paren(thèse) pendant ma thèse, à savoir la topologie et la combinatoire des singularités de courbes algébriques réelles, ou ls questions sur la topologie de l'image réciproque de $\R\P^1$ par une fonction sur $\C\P^1$.
+
+\section{Résumé de mes activités et recherches en 2019-2020}
+
+\subsection*{2019 Juin}
+
+J'ai annoncé que je souhaitais travailler en thèse sur deux questions d'Etienne concernant les noeuds modulaires : comprendre la composition de Gauss du point de vue topologique et l'enlacement du point de vue arithmétique.
+%
+Plus précisément :
+
+1) La composition de Gauss et les relations d'équivalences apparaissant dans les diverses entrées du dictionnaire entre formes quadratiques, irrationalités quadratiques, matrices de $\PSL_2(\Z)$, mots de Lyndon, géodésiques dans la surface modulaire, noeuds modulaires dans le tangent (complémentaire du noeud de trèfle), fibrés en tores comme :
+
+\begin{itemize}
+    \item a) formes quadratiques de même genre
+    \item b) courbes ayant même polynôme de Fricke (fonction trace sur la variété des caractères)
+    \item c) noeuds modulaires isotopes
+    \item d) noeuds modulaires ayant même fonction d'enlacement
+    \item e) fibrés en tores ayant même forme d'enlacement
+\end{itemize}
+
+2) Etienne a montré que l'enlacement d'un noeud modulaire avec le noeud de trèfle est égal à la fonction de Rademacher de la matrice associée. Il a posé le problème de l'enlacement des géodésiques de la surface modulaire sous ses diverses manifestations, guidé par le théorème omnibus d'Atiyah sur la fonction de Rademacher :
+
+\begin{itemize}
+    \item a) défaut de signature des fibrés en tores
+    \item b) fonction de Rademacher sur les classes de conjugaison de $\PSL_2(\Z)$
+    \item c) unique classe de cohomologie bornée sur $\PSL_2(\Z)$
+    \item d) sommes de Dedekind
+    \item e) enlacement avec le noeud de trèfle
+\end{itemize}
+
+\paragraph{Références.}
+Jean Barge, Etienne Ghys : Cocycle d'euler et de Maslov \cite{BargeGhys_cocycle-euler-maslov_1992} (consulté, mais à relire au moment oportun).
+Ghys Ranicki : linking \cite{GhysRanicki_signatures_2016} (lue et relue, mais ne fait pas de mal de relire).
+Atiyah : The logarithm of the Dedekind eta function \cite{Atiyah_dedekind-eta-function_1987} (regardé en diagonale, mais elle m'a effrayé, y revenir plus tard).
+Duke Imamoglu Toth : Modular cocycles and linking numbers \cite{Duke-Imamoglu-Toth_modular-cocycles-linking_2017} (à lire).
+
+\subsection*{2019 Juillet \quad (cerner le sujet, élucubrations sur le fibré tautologique)}
+
+J'ai passé une semaine chez Patrick : nous avons relu l'article d'Etienne et Jos sur le flot modulaire et la fonction de Rademacher. Nous avons cerné les questions, trouvé des références, et initié quelques pistes. Patrick a mis le doigt sur l'idée de généraliser la question de l'enlacement dans les fibrés de Seifert qui sont des singularités de Brieskorn (généralisant le complémentaire du trèfle qui fibre en cercles sur l'orbifold $(2,3, \infty)$. 
+Cette perspective de généralisation me plaît pour deux raisons : elle montrerait que c'est en termes du groupe Fuchsien $\Z/2*\Z/3$ qu'il faut penser l'enlacement, et que la méthode devrait être généralisable à des amalgames ou groupes Fuchsiens plus généraux ; par ailleurs elle fait le lien avec la théorie des singularités (généralisant $y^2=x^3$), une des spécialités de Patrick.
+
+\paragraph{Références.} Les scans des notes de Patrick prises pendant cette semaine. Ses notes sur les exposés d'Etienne d'il y a 30 ans, sur eta de Dedekind, et les fibrés en tores (lues mais à reconsulter).
+
+De retour chez moi j'ai un peu essayé de comprendre le fibré tautologique au dessus de la surface modulaire ou plutôt au dessus de son tangent (complémentaire du noeud de trèfle). Je souhaitais voir dans cette même structure tous les fibrés en tores munis de trivialisations du tangent, les cobordismes plongés entre ces objets, et comprendre la multiplication de Gauss des réseaux \og fibre à fibre\fg{}. En essayant de formuler cela proprement j'ai cru entrevoir l'importance de la variété $(\SL_2(R)\times \SL_2(\R))/\SL_2(\Z)$ où le quotient est par l'injection diagonale, et de sa géométrie (fibrations et cobordismes plongés : elle fibre au dessus de toutes les surfaces modulaires de Hilbert).
+
+Ensuite, en vue de comprendre l'enlacement dans le complémentaire du trèfle, j'ai lu le papier de Milnor \cite{Milnor_link-groups_1954} sur les link-groups et les enlacements d'ordre supérieur. Je manquais cependant de point d'accroche et d'attaque pour appliquer proprement ces idées au problème de l'enlacement, et ne produisais que des chimères.
+
+\paragraph{Référence.} Milnor Link groups \cite{Milnor_link-groups_1954} (lue presque en entier, cf résumé par mail).
+
+\subsection*{2019 Aout \quad (une formule combinatoire pour l'enlacement)}
+
+J'ai donc repris à la base, en dessinant les géodésiques sur le patron de Lorenz comme je l'avais appris dans le mémoire de Pierre Dehornoy. En découpant le patron prolongeant la ligne de branchement vers la passé (une idée déjà présente dans le papier de Birman Williams sur le patron de Lorenz), j'ai trouvé une formule pour l'enlacement sous la forme d'une série à priori infinie (mais qui se termine). Elle a une saveur différente à la formule algorithmique de Pierre, et n'est pas aussi pratique du point du vue algorithmique, mais factorise la matrice d'enlacement en extrayant une sorte de racine carré. Les troncatures de la série fournissent des approximations successives de la mesure de proba à intégrer sur l'espace produit des courants géodésiques. Ma preuve n'étais alors que \og visuelle\fg{} comme le sont parfois celles de topogie géométrique : c'est clair en regardant le patron. J'ai plus tard trouvé (en décembre) une manière de prouver l'équivalence avec la formule de Pierre, chacune correspondant à une manière différente de regarder le patron.
+
+Je ne l'ai toujours pas écrit, mais cela ferait une joli section. A postériori il me reste encore des question en suspens. D'abord retrouver l'auto-enlacement du flot géodésique $\pi^2/6$ à partir de cette matrice (un calcul d'espérance me donne le bon résultat, mais je triche, car j'approxime certaines quantités en supposant l'indépendance là ou il n'y en a pas, cependant asymptotiquement la corrélation disparaît en moyenne). Ensuite de manière plus ambitieuse pourvoir parler d'invariants telle que signature de cette matrice symétrique, cette dernière question fait suite à des explications plus générales de la part Etienne (mais plus tard dans l'année, en novembre).
+
+A l'heure où je reprends ces notes, début septembre 2020, j'ai profité du CSI pour rédiger la preuve de cette formule d'enlacement. J'ai réalisé que retrouver l'auto-enlacement du flot géodésique $\pi^2/6$ par cette formule sommatoire n'est pas une bonne idée : on se retrouve à passer par la formule de Pierre, qui elle même n'est pas très approprié pour cela, et j'abandonne donc cette curiosité qui n'a pas grand intérêt.
+
+\paragraph{Référence.} Pierre Dehornoy, mémoire M2 noeuds de Lorenz \cite{Dehornoy_noeuds-lorenz_2011} (lu et relu).
+
+\subsection*{2019 Septembre-Octobre \quad (classes charactéristiques)}
+
+J'ai rencontré Youssef, avec qui nous avons commencé à se rencontrer régulièrement pour parler de classes caractéristiques. Mon but était de trouver une expression de l'enlacement en termes de classes caractéritiques d'un cobrodisme entre les fibrés en tores, analogue à la formule d'Atiyah-Singer reliant le défaut de signature à l'invariant de Rademacher.
+
+J'ai donc passé du temps à lire characteristic classes \cite{Milnor-Stasheff_characteristic-classes_1974} de Milnor-Staheff, à peu près en entier (avec des passages de flottement). L'objectif suivant était de comprendre la formule de la signature d'Atiyah Hirzebruch, sur lequel on est passé en un éclair avec Youssef (trop rapidement pour l'assimiler). Je me suis un peu laissé emporter dans la théorie et n'ai pas réfléchi assez sérieusement à l'appliquer à mes fibrés en tores.
+
+Je n'ai fait qu'une brève tentative pour appliquer ce que j'avais appris au calcul de l'enlacement en terme des classes caractéristiques de fibrés en tores, pour cela il fallait comprendre les cobordismes entre fibrés en tores. La meilleure piste consiste à poursuivre l'approche initiée dans \cite{GhysRanicki_signatures_2016} exprimant la signature d'un fibré en tores sur un pantalon dont les bords sont les fibrés en tores de monodromie $A$, $B$ et $AB$. \emph{C'est une piste à reprendre, absolument !}
+
+\paragraph{Références.} 
+Milnor Stasheff, charactersitic classes \cite{Milnor-Stasheff_characteristic-classes_1974} (cf notes latex résumes et réflexions).
+Thèse de Maxime Bourrigan \cite{Bourrigan_these-tresses-blanchfield_2016} (plusieurs fois lu le début, avant les cocycles bornés)
+Ghys, Ranicki : linking  \cite{GhysRanicki_signatures_2016} (lue et relue, mais ne fait pas de mal de relire...)
+
+
+\paragraph{} Pendant ce temps, Patrick m'encourage à écrire le dictionnaire, ce que je commence en octobre. Je n'aime pas la référence de Cohn \og Advanced number theory\fg{} alors je prends le parti de comprendre tout à partir de zéro. J'ai plein de problèmes avec la correspondance formes quadratiques vs matrices de $\SL_2$ car je partais avec une fausse idée en tête. Les échanges avec Patrick me permettent progressivement de préciser et d'approfondir ma compréhension du dictionnaire.
+
+\subsection*{2019 Novembre \quad (distances chirurgicales)}
+
+De fil en aiguille j'en suis arrivé à reprendre mes réflexions sur les distances chirugicales entre trois variétés, l'objectif étant de pouvoir présenter quelques petites choses au goutelas en l'honneur de Bruno.
+
+En reprenant mes notes, j'ai mieux compris les subtilités concernant le framing des chirurgies, quand est ce qu'on peut parler de chirugies de Morse de coefficient $\pm 1$. Les difficultés du problème du graphe chirurgical, et les questions qui m'intéressent sur les fibrés en tores, m'ont poussé vers l'étude d'un sous graphe donné par les fibrés en surfaces sur le cercle avec chirurgies de coefficient $\pm 1$ dans les fibres. J'ai expliqué comment cela ramène le problème à un graphe de Cayley du mapping class group engendré par les twist de Dehn (éléments paraboliques). J'ai eu lors de mon séjour à Lyon des discussions avec Etienne et Jean-Claude qui m'ont également appris des choses sympas concernant les formes différentielles sur les trois variétés, les classes de cohomologie et les fibrations en surfaces sur le cercle. Cela m'a permis de réaliser que les fibrés en surfaces forment une grosse proportion des trois variétés pourvu que l'on s'autorise de les considérer à revêtement fini près.
+
+J'ai trouvé un autre résultat sur la structure générale du graphe chirugical, il n'est pas très compliqué (et inutile en pratique) mais je le trouve beau tout de même. Il utilise les décompositions de Heegaard des trois variétés pour exprimer le graphe chirugical (le vrai, le très compliqué), comme une une limite inductive de certains graphes reliés au mapping class groups (des complexes de multicoubes lagrangiennes dans l'esprit du complexe des courbes d'Ivanov). On pourrait également parler directement d'un complexe de multicourbes lagrangiennes \og stables\fg{} dans une surface de genre infini.
+
+J'avais également eu l'idée par le passé (fin 2018 en lisant la thèse de Maxime Bourrigan), de définir un graphe sur les classes de Witt de formes d'enlacement (les arêtes étant définis comme les \og cobordismes algébriques\fg{} de Barges Lannes Latour) et d'utiliser le théorème de Lannes Latour disant que les cobordismes topologiques entre $3$-variétés donnent lieu à des cobordismes algébriques entre les classes de Witt des formes d'enlacement afin de projeter le graphe chirurgical des $3$-variétés sur ce graphe de Witt. L'avantage est que ce graphe de Witt est plus petit et maniable du point de vue de l'algèbre linéaire, bien sur il n'encode que les données sur les formes d'enlacement, en particulier les sphères d'homologie sont envoyées sur un point et leur distances invisible dans ce graphe de Witt. 
+
+En y repensant, et inspiré par ce que j'avais appris sur les classes caractéristiques, j'ai aussi entrevu au fil d'une discussion avec Youssef comment minorer les ditances chirurgicales en pensant à Chern-Simons comme une \og fonction de Morse rationnelle\fg{} pour les cobordismes entre trois variétés. Je me souviens que c'est une idée qui m'avait marquée, mais pas du cheminement qui m'y a mené.
+
+Bref : ces trois derniers paragraphes montrent que je m'étais écarté des questions sur l'enlacement et le défaut de signature des fibrés en tore. De plus je touchais à des concepts difficiles, que j'avais appris bien trop rapidement pour en avoir une intuition bien fondée. C'est pourquoi au retour du goutelas en l'honneur de Bruno, j'ai écrit l'essentiel de ces idées avant de me recentrer sur les sujets de ma thèse.
+
+Cela veut dire reprendre mes notes sur le dictionnaire tout en lisant le livre de Cohn \og an invitation to algebraic numbers and class fields\fg{}, et Patrick me propose également de faire part de mes avancées au séminaire (de géométrie des espaces singuliers) de novembre à février. J'ai toujours du mal avec la correspondance formes quadratiques vs matrices, à cause de la misconception $Q(v)=\det(v,Av)$, et c'est en février que je comprends alors que si on divise par le $\operatorname{pgdc}$ des coefficients alors la correspondance devient toute jolie. Plus tard, l'introduction d'un article de Sarnak \cite{Sarnak_class-numbers_1982} me convaincra que c'est en fait ce que tout le monde faisait, expliquant le décalage initial entre mes réflexions et ce que je lisais dans les livres et articles.
+
+\paragraph{Références.} 
+Cohn : Algebraic numbers and class fields \cite{Cohn_algebraic-numbers-class-field_1978} (j'aime assez mais d'écriture vieillotte, lu jusqu'au chapitre 14).
+Une référence qui m'a beaucoup aidée pour le dictionnaire, de Gilles Lachaud : Continued fractions, binary quadratic forms, quadratic fields and zeta functions (1988) \cite{Lachaud_quadratic_1988}.
+L'article de Sarnak : Class numbers of indefinite binary quadratic forms \cite{Sarnak_class-numbers_1982}.
+
+\subsection*{2019 Décembre \quad (programmes python, sommes  Dedekind, $q$-déformations)}
+
+Je suis également revenu (motivé par une discussion avec Etienne sur l'enlacement des champs de vecteurs) au point de vue plus élémentaire à la base de l'enlacement : la formule combinatoire que j'avais obtenue sur le patron de Lorenz (en le fendant vers le passé en en sommant l'enlacement dans les régions qui apparaissent successivement). 
+
+J'ai codé des petites choses sur les classes de conjugaison en python afin de vérifier, et me rendre compte qu'elle était fausse. Cela m'a permis, en plus de la corriger, de mieux la comprendre (réalisant qu'on peut en simplifier la forme) et d'en prouver l'équivalence avec la formule de Pierre. Mes programmes modifiés en conséquence renvoyaient toujours des résultats faux mais j'étais convaincu de la preuve, donc j'ai un peu mis les programmes de côté (avec une certaine amertume), je les ais corrigés plus tard vers le mois de février.
+
+J'ai ensuite essayé de pousser les liens entre mots de Lyndon et fractions continues pour extraire des formules sommatoires en termes des irrationalités quadratiques. Le but est d'aboutir à une expression dans l'esprit des sommes de Dedekind pour la fonction de Rademacher : j'ai des expressions qui s'en rapprochent mais rien de satisfaisant, \emph{donc c'est à suivre}.
+
+Voici une idée qui a germé progressivement concernant les $q$-déformations des objets du dictionnaire. La représentation d'inclusion de $\SL_2(\Z)$ dans $\SL_2(\R)$, c'est à dire l'unique de covolume finie (donnant le tangent unitaire à l'orbifold modulaire) peuvent être déformées. Il y a, à conjugaison près, une famille à un paramètre de déformations données par la distance entre les centres des rotation d'ordre $2$ et $3$ images de $S$ et $H$. On peut considérer plus généralement la variété des caractères de $\SL_2(\Z)$ dans $\SL_2(\C)$, qui est la droite affine sur $\C$, donc l'algèbre des caractères vaut $\C[q]$. On peut trouver une autre façon de paramétrer les déformations, de la façon suivante : on factorise la classe de conjugaison $A$ dans $\SL_2(\Z)$ en produit de $H^{\pm 1}$ et $S$ (ou de $R$ et $L$) et on remplace $H$ par son conjugué $H_q$ par le flot géodésique en temps $\log(q)/2$ (ou $R$ et $L$ par $R_q$ et $L_q$ avec $q$ et $1/q$ sur la diagonale) pour obtenir une classe $A_q$ dans $\SL_2(\Z[q^{\pm 1}])$ modulo conjugaison par $\SL_2(\Z)$. La trace de $A_q$ est le polynôme de Fricke de $A$.
+
+Cette déformation peut se propager aux autres entrées du dictionnaire : on obtient des $q$-formes binaires entières, qui sont des formes quadratiques binaires à coefficients dans $Z[q^{\pm 1}]$, des fractions continuées périodiques d'entrées à valeurs dans $\Z[q^{\pm 1}]$ donc des $q$-nombres quadratiques et caetera. Ces déformations m'intéressent pour transporter aux autres entrées du dictionnaire la relation avoir même polynôme de Fricke.
+
+\subsection*{2020 Janvier}
+
+J'ai donc réfléchi un peu au polynôme de Fricke, en termes de géodésiques dans la surface modulaire, avec les outils que j'aime bien à savoir la décomposition dans la base des courbes simples (ici il en reste essentiellement une, celle qui entoure le cusp, autrement dit le polynôme de Fricke est un élément de $\Z[q^{\pm 1}]$ avec $q$ la courbe qui entoure le cusp). Ces méthodes sont liées aux polynômes de Tutte des graphes (ces histoires qui ont fait mon bonheur quand j'ai compris des liens entre fonctions traces, crochet de Kauffman et polynômes de Tutte lors de mon séjour en amérique, et qui m'ont suivi jusque maintenant).
+
+J'ai tenté de comprendre quels invariants numériques ont pouvait extraire du polynôme de Fricke en essayant de montrer que même Fricke impliquait même genre, ou même Rademacher ; et après avoir raconté (comme d'habitude) suffisamment de bêtises, j'ai repris les codes python (avec l'aide d'un ami informaticien), pour expérimenter avec le polynôme de Fricke, ses liens avec Rademacher et les genres. J'en ai également profité pour corriger mon programme calculant l'enlacement.
+
+\paragraph{} Voici l'essentiel des résulats informatiques que j'ai, l'un d'entre eux anticipe sur la suite des évènements. 
+%
+Deux résultats positifs sur l'enlacement : mes deux formules pour l'enlacement (la formule combinatoire obtenue sur le patron, et la formule sommatoire en termes de discriminants de crochets de Lie obtenue en Février) semblent correctes.
+%
+Une série de résultats négatifs concernant les liens entre Fricke, le genre, les mots $L\&R$, l'enlacement.
+
+Les deux mots de Lyndon $A=L^5TL^4T$ et $B=L^7T^2LT$ de trace $40$ ont même Fricke mais mais leurs noeuds modulaires sont $T(2,9)$ et $T(2,3)$, leurs fonctions de Rademacher sont $\Rad(A)=7$ et $\Rad(B)=5$ ; l'une est ambiguë mais pas l'autre l'autre non.
+%
+En particulier, pour deux classes de conjugaison de $\PSL_2(\Z)$, même polynôme de Fricke n'entraîne pas:
+%
+\begin{itemize}
+    \item être le même élément
+    \item avoir même Rademacher (même en valeur absolue
+    \item avoir des noeuds isotopes dans $\S^3$
+    \item avoir les même ensembles d'exposants de $L$ et $R$
+    \item même ambiguïté
+\end{itemize}
+%
+Voici des questions qui restent en suspens :
+%
+\begin{itemize}
+    \item même Fricke $\implies$ même genre ? (c'est algébriquement plausible)
+    \item même Fricke $\implies$ même nombre de syllabes (je crois que oui)
+\end{itemize}
+%
+N'ont pas été invalidés :
+%
+\begin{itemize}
+    \item même Fricke et $\lvert \Rad \rvert$ $\implies$ égaux modulo symétrie $V4$
+    \item même Fricke et $\lvert \Rad \rvert$ $\implies$ même genre
+\end{itemize}
+
+C'est aussi à ce moment là que j'ai relu le papier de Funar \cite{Funar_torus-bundles-TQFT_2013} sur les fibrés en tores au dessus du cercle. Il montre (dans le language des TQFT que je ne maitrises pas, encore moins au moment où j'ai lu l'article pour la première fois) que la triple donnée de certains invariants $\SU_2$ (qui me semble-t-il reviennent au polynôme de Fricke enrichis d'une torsion qui revient à la fonction de Rademacher) et aux invariants $\operatorname{U}_1$ (des sommes de Gauss qui permettent de retrouver la forme d'enlacement ou presque) ne distinguent pas les classes d'homéomorphismes de fibrés en tores, et même qu'on peut trouver une infinité de paires de fibrés non homéomorphes. La preuve consiste à dire qu'il y a une infinité de groupes de classes de discriminant positif ayant deux classes distinctes qui sont toutes deux ambiguës et réciproques et de même genre. \emph{Il faudrai que je m'en fasse une relecture à la lumière de ce que je comprends aujourd'hui.}
+
+J'ai continuer à fouiller des références investiguant la topologie des 3 variétés, en particulier de leurs formes d'enlacement en termes des invariants TQFT et de leurs présentations chirurgicales, par exemple de Raymond Lickorish ou François Deloup. Il y en a aussi de Patrick Gilmer ou Lisa Jeffrey que je n'ai pas lu, mais j'ai été un peu découragé par le language TQFT.
+
+\paragraph{Référence.} 
+Louis Funar : Torus bundles not distinguished by TQFT invariants \cite{Funar_torus-bundles-TQFT_2013}.
+
+\subsection*{2020 Février-Mars (Géométrie hyperbolique dans le modèle projectif de Klein)}
+
+J'ai repris des réflexions concernant une tentative de voir la composition de Gauss en termes de la géométrie dans l'algèbre de quaterions $\M_2(\R)$ (dont je n'ai pas encore parlé mais que j'avais mentionné à l'automne durant nos rencontres régulières avec Patrick). Encore une fois (comme pour l fibré tautologique $\SL_2(\C)^2/\SL_2(\Z)$), cet objet a l'avantage de contenir tous les ordres quadratiques, et leurs idéaux. J'ai alors poussé dans cette direction en m'appuyant sur ce que je savais des quaternions de Hamilton (c'était deux semaines de bonheur, et pour la première fois je me sentais vraiment géomètre).
+
+\paragraph{Références.}
+
+Ivanov : sur l'interprétation d'Arnold de la forumle de Jacobi pour $\Sl_2$ \cite{Ivanov_jacobi-arnold_2011} (excellent).
+%
+Tomihisa : formules à $5\& 6$ termes faisant intervnir des crochet dans $\Sl_2$ and $\So_3$ et leur interprétation géométrique \cite{Tomihisa_projective-plane-poisson_2009} (éléments intéressants).
+%
+Tabachnikov : skewers, sur les théorèmes de configuration de l'espace projectif et les identités de Lie \cite{Tabachnikov_skewers_2016} (divin).
+
+\paragraph{} Initialement je souhaitais comprendre la géométrie des axes géodésiques de matrices hyperboliques $\PSL_2(\Z)$ dans le modèle projectif de Klein du plan hyperbolique, afin de relier la composition de Gauss à une composition du type \og courbe elliptiques\fg{} en termes de configurations de Poncelet (d'ou la recherche du lien entre des théorèmes de configurations dans le plan projectif et les géodésiques modulaires). Je n'ai pas abouti car \emph{pas assez poussé cette piste mais elle mérite d'être poursuite}. J'ai à ce moment là également intuité un lien entre un théorème de Ptolémé qu'il faudrait adapter pour les quadrilatères idéaux du plan hyperbolique, et la relation de trace dans $\SL_2$.
+
+A l'heure où je reprends ces notes, début septembre 2020, j'ai fais quelques progrès sur le sens géométrique de la composition, traduisant cela en terme de distances entre le cône et certains plans, mais c'est pour l'instant très arcane, et ne ressemble en rien aux théorèmes de configurations géométriques que l'on pourrait espérer.
+
+L'autre objectif était de comprendre l'enlacement des géodésiques modulaires en termes du crochet de Poisson pour les formes quadratiques ou du crochet de Lie pour les matrices associées dans $\Sl_2$. Je suis parvenu a réinterpréter la formule algorithmique de Pierre pour l'enlacement en termes de la géométrie dans le modèle de Klein (en reformulant l'enlacement en terme d'intersection de géodésiques, donc en terme de discriminant du crochet de Lie d'après l'interprétation géométrique du discriminant donné par les formules de Thurston combiné à celle d'Arnold-Jacobi). J'ai donc abouti à un formule sommatoire dont les termes sont les déterminants des crochets de Lie $[a_j,b_j]$ dans $\Sl_2$ (où la somme est sur certaines géodésiques $a_j$ correspondant aux permutations cycliques du mot de Lyndon $a_0$, c'est à dire sur les formes quadratiques (quasi) réduites au sens de Gauss dans la classe de $A$, je dis certaines car il faut que les $a_i$ et $b_j$ soient confluentes, c'est à dire ne commencent pas par la même lettre). 
+
+J'ai rédigé tout cela proprement à l'occasion du rapport pour le CSI.
+
+\subsection*{2020 Avril + Mai \quad (Variétés de caractères, valuations, nombres d'intersection)}
+
+J'ai été invité pour un exposé au séminaire de géométrie complexe à Nancy pour parler des travaux avec Julien concernant les variétés de caractères de surfaces compactes sans bord. Je souhaitais en profiter pour relire les références suivantes, et les exposer régulièrement pour Arthur, Patrick et Youssef. Malheureusement le confinement est passé par là, je suis resté fidèle à mon projet en lisant attentivement et préparant des notes pour les exposés.
+
+\paragraph{Références.}
+Goldman : symplectic nature of surface groups \cite{Goldman_symplectic_1984}, difficile en première lecture, mais contient plein de choses intéressantes, je n'ai lu que la moitié.
+Goldman : invariant functions on Lie groups \cite{Goldman_invariant-functions_1986}, excellent de bout en bout.
+Bonahon : geodesic currents \cite{Bonahon_currents_1988}, j'adore.
+Otal : compactifications of character varieties after Morgan Shalen \cite{Otal_compactification-varietes-representations_2015}.
+J'ai terminé par l'introduction de Stillwell à sa traduction de l'article de Dedekind et Weber \cite{Stillwell-Dedekind-Weber_2012}.
+
+
+\paragraph{} L'objectif était multiple. D'abord revenir sur mes références favorites avant de préparer l'exposé pour Nancy, et relier ces connaissances à mes recherches concernant les géodésiques dans l'orbifold modulaire. Ces choses peuvent sembler à priori assez éloignées des questions de la composition et de l'enlacement mais elles sont fortement reliées pour plusieurs raisons. En particulier je pense que l'enlacement des géodésiques dans le fibré tangent à une orbifold hyperbolique est donné par une formule sommatoire (comme au dessus) faisant intervenir le crochet de Goldman Poisson des fonctions traces dans la variété des caractères. Je penses aussi pouvoir le relier à certains volumes mixtes dans l'espace des laminations mesurées.
+
+En effet, nous savons identifier dans la compactification de la variété des caractères d'une surface compacte sans bord par les valuations, un sous espace des valuations simples qui correspond à la compactification de Thurston par les laminations mesurées. Ce dernier est une variété $PL$ entière symplectique (nous essayons actuellement de faire sens de cette structure symplectique en termes des valuations). Les points entiers de $ML$ correspondent aux multicourbes simples. Par ailleurs, une courbe quelconque donne lieu à une fonction trace (élément de l'algèbre des caractères) et son support consiste en un ensemble fini de valuations simples dont on peut considérer le \og polytope dual\fg{} pour l'appariement d'intersection géométrique. Il se trouve que les invariants naturels de ces polytopes (volumes, nombre de points entiers,...) encodent des données géométriques  sur les courbes correspondantes (idem pour les paires de courbes et paires de polytopes) que je crois reliées à (l'auto) intersection ou enlacement. Je n'ai pas encore d'affirmations concrètes, \emph{mais il faudra que je reprenne cette piste} une fois que nous aurons approfondi avec Julien notre compréhension \og valuative \fg{} de la structure symplectique au bord.
+
+J'en ai également profité pour reprendre et enrichir mes notes sur les espaces de Teichm\"uller, laminations mesurées, variétés de caractères, valuations (que j'avais initié pour expliquer comment retrouver certaines constantes \og de Mirzakhani-Rafi-Souto\fg{} associés à une courbes en termes du volume du polytope dual à sa fonction trace). Je voulais partager tout cela avec Patrick, Arthur et Youssef, ce qui nécessitait de mieux ficeler le tout pour les rendre compréhensibles à une tierse personne.
+
+Comme le contexte qui m'intéresse en thèse c'est l'orbifold modulaire, j'ai pris le parti d'écrire ces choses de manière à pouvoir en percevoir la généralisation aux orbifolds que j'appelle Fuchsiens, et pour mieux cerner le contexte qui m'intéresse j'ai passé un moment à classifier dans une première partie les réseaux de $\PSL_2(\R)$. 
+%
+Il y a un autre point qui m'a poussé à considérer les orbifolds Fuchsiens de type fini en général, outre le fait que  le groupe modulaire est le groupe fondamental de l'orbifold modulaire : le groupe $\SL_2(\Z)$ est le mapping class group du tore troué (ou avec une singularité orbifold par exemple d'ordre $2$) ainsi que de la sphère moins $4$ trous (ou avec $4$ singularités orbifolds d'ordre $2$ : le quotient d'un tore par l'involution hyperelliptique). De plus ces deux dernières surfaces on pour groupe fondamental $F_2$ (ou un quotient pas le carré d'un commutateur) et $F_3$ (ou un quotient).
+
+Bref, ces notes constituent mon principal travail écrit du confinement, j'y ai référé comme ma \og statue\fg{}, parce que j'y a passé du temps, comme Boileau nous l'enseigne dans son \textit{Art poétique} (Etienne m'a envoyé ces vers en 2017, t j'en avais gardé l'idée qu'il s'agissait d'une statue).
+
+\begin{quote}
+Hâtez-vous lentement, et, sans perdre courage\\
+Vingt fois sur le métier remettez votre ouvrage :\\
+Polissez-le sans cesse et le repolissez ;\\
+Ajoutez quelquefois, et souvent effacez.
+\end{quote}
+
+\paragraph{} J'avais également commencé à lire le survey Kuno Massuyeau Tsuji \og generalized Dehn twists\fg{} que m'avait envoyé Julien en réponse à un long mail où j'essayais entre autres de voir le groupe fondamental d'une surface comme l'algèbre de Lie de son mapping class group, et de comprendre l'intersection et l'enlacement des géodésiques en termes du groupe. \emph{C'est un papier à reprendre une fois que mes idées auront mûri dans cette direction}.
+
+Dans le même ordre d'idée, Etienne m'a échangé quelques réflexions concernant des revêtements de surfaces qui permettent de simplifier (enlever les intersections) de courbes, pour la topologie de la composition de Gauss. Ces réflexions m'ont rappelé deux papiers de Duke-Immamoglu-Toth dont nous avait parlé Nicole Rolfsen que j'ai partiellement lu (j'ai interrompu la lecture car je n'avais pas l'impression qu'ils disaient des choses nouvelles qui ne soit pas de la retranscription évidente du dictionnaire formes vs géodésiques) \emph{mais qu'il faudrait que je reprenne}.
+
+\paragraph{Références.}  
+Kuno Massuyeau Tsuji : Survey on generalized Dehn twists.
+Duke Imamoglu Toth : Geometric invariants for real quadratic fields \cite{Duke-Imamoglu-Toth_geometric-quadratic-fields_2016}.
+
+\subsection*{2020 Juin (Arithmétique : composition des genres et des formes quadratiques)}
+
+Lecture et résumé du Hatcher chapitre par chapitre. J'ai bien compris les genres et les premiers qu'ils représentent, et me sens désormais plus au point sur la composition de Gauss du point de vue des formes et des idéaux.
+
+C'était l'occasion de reprendre le calcul de Lagrange Gauss d'après Weil : il est curieux de voir qu'il devient très naturel si l'on connaît la factorisation par les idéaux de Dedekind, c'est comme si Lagrange s'appuyait sur ce fait (peut être en analogie avec le cas des entiers de Gauss) en remplaçant (ou sautant) les étapes de factorisation pour n'utiliser que des \og identités remarquables entières\fg{}.
+
+Suite une vidéo d'une conférence de R. Taylor \og Reciprocity laws\fg{}, je vous ai partagé quelques élucubrations concernant les genres, la réciprocité et la factorisation de certaines séries $L$. Nous avons alors échangé de longs mails précieux à propos de la notion des \og lois de réciprocité\fg{}, du point du vue des anciens (Legendre, Gauss,...), de l'époque contemporaine (Artin, Chebotarev,...) et moderne (Weil, Wiles,...). J'ai entamé un autre mail pour répondre à Patrick quand au lien avec les courbes dans la surface modulaire. Il faut que je le termine, mais l'essentiel des idées proviennent de Stopple \og A Reciprocity Law for Prime Geodesics\fg{}, \emph{que je lirai à l'occasion de la complétion du mail}.
+
+Ensuite j'ai lu Kaplanski \og composition of binary quadratic forms\fg{} qui généralise la composition de Gauss des formes quadratiques (ou des modules) sur un anneau principal quelconque. Cette lecture est motivée par l'idée de comprendre le lien entre le polynôme de Fricke et la composition de Gauss (mais aussi l'enlacement). Je vous enverrai un mail à ce sujet, mais voici des mots brefs à ce sujet, l'idée est de pousser la q-déformation susmentionnée en termes plus algébriques.
+
+On a vu que les déformations de $\SL_2(\Z)$ dans $\SL_2(\R)$ ou $\SL_2(\C)$ dépendait d'un paramètre $q$. En termes de variétés des caractères, la surface modulaire a pour anneau des fonctions $\Z[q^{\pm 1}]$, ou $\Q[q^{\pm 1}]$ si l'on veut travailler sur $\Q$. Les traces des courbes dans la surface modulaire donnent lieu à la représentation tautologique $\SL_2(\Z)$ vers $\SL_2(\Z[q^{\pm 1}])$ puis dans $\SL_2(\Q[q^{\pm 1}])$ ce que l'on préfère car $\Q[q^{\pm 1}]$ est principal (c'est une courbe). Les classes de conjugaison de $\SL_2(\Q)//\SL_2(\Q)$ s'injectent donc (par cette déformation) dans les classes de conjugaison $\SL_2(\Q[q^{\pm 1}])//\SL_2(\Q)$ qui se quotiente à son tour $\SL_2(Q[q^{\pm 1}])//\SL_2(\Q[q^{\pm 1}])$. On a la même chose sur $\Z$, mais à priori il n'y a pas de groupes de classes connus sur $\SL_2(\Z[q^{\pm 1}])//\SL_2(\Z[q^{\pm 1}])$ car $\Z[q^{\pm 1}]$ non principal. Bien sûr on peut imaginer chercher le défaut d'exactitude de l'extension des scalaires via ses groupes de cohomologie mais ne précipitons pas. 
+
+Voici les choses que j'espère tirer de ce point de vue. D'abord voir si l'on ne peut pas en déduire de ces suites exactes une relation entre même Fricke et même genre et que dans le genre principal, les Fricke équivalents forment un sous groupe. On constate aussi que $\M_2(\Q(q^{\pm 1}))$ est une algèbre de quaternions sur $\Q(q^{\pm 1})$ dont les points entiers sont $\M_2(\Q[q^{\pm 1}])$ or si je parviens à comprendre la composition de Gauss et l'enlacement pour $\M_2(\R)$, alors je peux essayer d'étendre ces idées pour celle là.
+%
+A l'heure où je reprends ces notes, début septembre 2020, je pense ne pas être loin de comprendre la composition dans $\M_2(\R)$ ; j'ai fait un calcul que je voudrai vous montrer, et j'ai l'idée suivante, mais n'ai pas encore pris le temps de la vérifier sur le papier ; voir la section sur le mois d'aout.
+
+Par ailleurs, je suis certain que la méthode de relever les matrices de $\Sl_2$ à $\SL_2$ en résolvant l'équation de Pell se prolongera car je sais (et cette curiosité m'obsède) que les polynômes de Chebychev $T$ et $U$ de première et seconde espèce (fortement reliés aux fonctions traces), résolvent l'équation de Pell $T^2-U^2 D = 1$ pour $D = X^2+1$ ; c'est forcément là que je trouverai l'explication de ce double lien entre fonctions traces, Chebychev, équation de Pell. Enfin l'enlacement est lié au crochet de Lie dans $\Sl_2(\R)$ donc on peut espérer une $q$-déformation de l'enlacement. A l'heure où je reprends ces notes, j'en ai parlé avec Etienne qui me confirme que les formules que j'obtiens pour ces $q$-déformations ressemblent aux familles à un paramètres de cocycles bornés pour le déformations de $\SL_2(\Z)$ dans $\SL_2(\R)\subset \operatorname{Homeo}(\S^1)$, on peut en trouver les formules dans son article avec J.-M. Gambaudo Braids and signatures \cite{GambaudoGhys_braids-signatures_2005}.
+
+Ensuite, j'ai jeté un oeil aux articles des Japonais qu'a envoyé Patrick, ceux qui ont fait le logiciel pour $\PSL(2,\Z)$. Les articles sont très tautologiques du point de vue des résultats mathématiques : ils ne font que répéter la classification des formes en termes du topographe ; quand à l'algorithme de réduction je ne sais pas dire. J'ai essayé de télécharger leur logiciel mais sans succès : je préfère de toute façon reprogrammer ce dont j'ai besoin moi même, avec l'aide d'un ami et éventuellement de l'équipe PARI de Bordeaux.
+
+Enfin j'ai relu le début et terminé le papier Geometry and the Gauss product de Penner. Il y a beaucoup de choses intéressantes, nottament la composition des formes ayant un même corps quadratique, et donc une structure de monoide sur la limite directe des groupes de classes $\operatorname{Cl}(df^2)$ pour $d$ fondamental. Cependant le résultat final de composition des formes de discriminant négatif est très insatisfaisant pour moi : d'une part il est géométrique et pas topologique, de l'autre il est hautement inutilisable en pratique, on n'y comprends pas grand chose, et laisse un arrière goût d'inachèvement.
+%
+Patrick m'a envoyé un \og article fondateur de Smith \fg{} \cite{Smith_equations-modulaires_1877} qu'il a trouvé suivant un échange avec Catherine Goldstein qui s'intitule Mémoire sur les équations modulaires, en me citant la phrase :
+
+\begin{quote}
+    On tire de là ce résultat remarquable que si, sans penser aux formes quadratiques de déterminant D, on trace la courbe modulaire, on aura sous les yeux une image exacte du système complet de ces formes ; de sorte que, par un simple dénombrement des spirales, et des différentes spires dont chaque spirale se compose, on pourra déterminer (1) le nombre des classes non équivalentes ; (2) le développement en fraction continue, propre à chaque classe, développement qui donne, comme on sait, le système complet de formes réduites, représentantes de la classe.
+\end{quote}
+
+à comparer avec les hypercycles de Penner.
+Je ne l'ai toujours pas lu, mais c'est sur mon agenda...
+
+\paragraph{Références.}  
+Hatcher : Topology of Numbers \cite{Hatcher_topo-numbers_2020}.
+Conférence de R. Taylor \og Reciprocity laws\fg{} \cite{Taylor_reciprocity_2012}.
+Stopple : A Reciprocity Law for Prime Geodesics \cite{Stopple_reciprocity-geodesics_1988}.
+Penner : Geometry and the Gauss product \cite{Penner_geometry-gauss_1996}.
+Kaplanski : composition of binary quadratic forms \cite{Kaplansky_gauss-composition_1968}.
+Gambodau Ghys : Braids and signatures \cite{GambaudoGhys_braids-signatures_2005}.
+Smith : mémoire sur les équations modulaires \cite{Smith_equations-modulaires_1877}.
+
+\subsection*{2020 Juillet \quad (algèbres de quaternions, lecture de Shafarevich)}
+
+J'ai préparé les exposés sur les algèbres de quaternions réelles et complexes et participé à notre semaine de \og colloque amical\fg{} qui s'est très bien passée. Je prévois désormais d'en rédiger les notes, car cela fait partie du contrat amical, mais aussi parce que ça va m'aider à me clarifier les idées là dessus, et vous les partager.
+
+Juste avant notre week end j'ai cru voir un lien entre la formule pour l'enlacement et la formule pour l'intersection : si l'on prend la formule de Pierre, on trouve l'enlacement en sommant sur toutes les permutations circulaires d'un mot $L\&R$ qui sont confluentes. Je me suis longtemps demandé quel sens avaient ces représentants \og privilégiés\fg{}, pour la classe de conjugaison (on factorise dans le monoide engendré par L et R et on prend les mots réduits mais géométriquement ou arithmétiquement ce n'était pas clair). 
+%
+J'en explique un interprétation géométrique dans mon rapport pour le CSI, en comparant les formes réduites de Lyndon et les formes réduites de Gauss (qui commencent par un $R$ et terminent par un $L$ ou le contraire).
+%
+Dans un cas on considère les géodésiques qui intersectent positivement l'axe de $0$ à $\infty$, dans l'autre, celles qui de plus intersectent positivement l'axe de $-1$ à $1$ (cette distinction correspond à la différence entre l'algorithme d'Euclide lent et rapide). C'est un lien que je trouve curieux. Je pensais initialement avoir montré un lien avec l'intersection des courbes dans des surfaces (orbifold modulaire et tore troué), mais je m'étais trompé donc c'est une interprétation qui reste à trouver (si elle existe).
+
+Pendant ce mois j'ai également commencé le Basic notions of algebra de Shafarevich. 
+%
+Je suis en particulier tombé sur un exemple qui m'encourage à investiguer le pendant arithmétique des algèbres de quaternions réelles, suivant les mêmes lignes l'approche que j'ai initiée pour en étudier le pendant géométrique.
+%
+Il sagit de l'exemple 2 du chapitre 7 décrivant les anneaux $\Z[\sigma]/(\sigma^2=1)$, que j'aimerai généraliser aux $\Z[A]/(A^2-tA+1)$, et en approfondir l'étude arithmético-géométrique (modules projectifs et K-théorie), pour interpréter la multiplication de Gauss dans $\M_2(\R)$.
+%
+Je prévois donc une suite à mon document (encore inachevé) sur la géométrie des algèbres de quaternions réelles et complexes qui s'intitulerait "arithmétique des algèbres de quaternions réelles et complexes".
+
+J'ai également appris de Shafarevich pas mal de choses en rapport avec la composition de Gauss.
+%
+Notament le chapitre 11 sur les algèbres à division, le théorème de Hasse qui décrit par un procédé local-global les algèbres à division sur $\Q$, donnant donc une description du groupe de Brauer de $\Q$, qui est une sorte de groupe des genres universel.
+%
+J'ai donc cherché s'il existait dans la littérature des analogues du groupe de Brauer sur $\Z$, pour avoir une sorte de groupe des classes universel, et je suis tombé sur trois vidéos de J. Lurie intitulées "chromatic homotopy theory", la première étant la plus intéressante pour moi.
+%
+Il y explique comment définir des groupes de Brauer pour des catégories tensorielles (les algèbres d'Azumaya modulo Morita equivalence pour le produit tensoriel, bref... des choses abtraites mais qu'il explique très bien), et surtout il applique au cas de la catégorie des modules sur un anneau, par exemple sur $\Z$, donc il existe bien un tel groupe, et je suppose qu'il encode tous les groupes de classes. 
+%
+Mais c'est pas fini : il annonce que Grothendiek s'y était intéressé et avait montré que ce groupe n'est rien d'autre que la torision du $H^2_{et}(\operatorname{Spec}(\Z);\mathbb{G}_m)$ le $H^2$ étale de $\operatorname{Spec}(\Z)$ à valeur dans le schéma en groupes multiplicatifs, qui vaut $(\Z/p)^*$ aux premiers $p$ finis. Donc en fin de compte, les groupes de classes sont des $H^2$.
+
+\paragraph{Références.} Shafarevich, basic notions in algebra.
+%
+Lurie, vidéos Brauer Groups in Chromatic homotopy Theory 1/3 \cite{Lurie_brauer_2016}.
+
+\paragraph{} Tout cela semble à la fois s'écarter des considérations topologiques que je me suis fixées comme objectif, très abstrait, et bien connu des experts, donc pas un terrain de recherche pour la thèse, bien qu'en avoir les idées aide à guider mes réflexions.
+%
+En effet, chaque nouvelle incaranation au fur et à mesure, j'ai pris du recul sur la composition de Gauss, pour réaliser que ce n'est qu'un produit tensoriel de représentations de $\PSL_2(\Z)$ modulo les représentations "principales" (j'explique ensuite), et j'ai désormais de plus en plus confiance dans mon approche topologique susmentionnée au mois de juin (l'algèbre de quaternions sur l'anneau $\Q[q^{\pm 1}]$).
+
+J'ai commencé un mail sur le point précédent mais j'ai peur de trop vous en envoyer... donc je m'expliques très brièvement (ou plutôt j'énonce quelques mots clés en référant au mail qui viendra pour plus de détails), et ce toujours grâce à j'ai appris de Shafarevich mais cette fois sur la théorie des représentations (il ne parle presque pas des groupes infinis discrets comme $\PSL_2(\Z)$, mais on peut raisonner par analogie).
+
+En fait la composition de Gauss est comme un produit tensoriel de représentations de rang $2$ pour $\PSL_2(\Z)$ modulo les représentations "élémentaires" (correspondant aux algèbres matricielles ou aux formes principales selon le contexte), on le voit quand on fait le produit tensoriel des algèbres centrales simples, ou encore le produit tensoriel des modules projectifs sur un anneau $\Z[A]/(A^2-tA+1)$. La remarque finale sur la K-théorie confirme cette intuition. 
+
+Ces représentations s'étudient en comprenant la structure de l'algèbre de groupes $\C[\PSL_2(\Z)]$.
+%
+L'algèbre des caractères $\C[X(\PSL_2(\Z)]$ n'est rien d'autre que le centre de cette algèbre de groupe, elle est linéairment engendrée par la base des multicourbes simples qui dans le cas présent sont réduites à un certain nombre $n$ de copies de la courbe périphérique, donc $q^{\pm n}$. 
+Je pense à une courbe simple comme à une représentation irréductible, je ne sais pas si c'est correct mais en tout cas les représentations de $\SL_2$ sont indéxées par les entiers naturels donc ici c'est cohérent.
+%
+La somme et le produit dans l'algèbre des caractères (fonctions traces) correspondent à la somme et au produit des représentations associées.
+%
+Le produit tensoriel de deux représentations (par exemple irréductibles) n'est pas forcément irréductible mais se décompose en somme d'irréductibles, ainsi le produit de deux fonctions traces (par exemple de multicourbes simples) se décompose en combinaison linéaire de multicourbes simples.
+
+L'algèbre sur les multicourbes s'appelle souvent souvent l'algèbre skein, le produit étant donné par la \og résolution skein \fg{} des croisement dans l'union des courbes.
+%
+En fait cet algèbre est une algèbre de Poisson pour le crochet de Goldman.
+%
+Donc le produit skein des courbes correspond au produit dans cette algèbre de caractères mais il existe des versions "quantizées" de ce produit de skein, qui sont des extension non commutatives dont le commutateur récupère le crochet de Poisson, et je pense que ce ne sont que des relevés partiels du produit dans l'algèbre de groupe non commutative $\C[PSL_2(\Z)]$.
+
+\emph{En conclusion : il faut absolument que je comprenne les $\C[\PSL_2(\Z)]$-modules projectifs du point de vue topologique (algèbre skein et de Goldman), c'est non seulement la meilleure piste que j'ai pour la composition de Gauss du point de vue des courbes, mais également d'y voir les $q$-déformations dans le lot.}
+
+Pour finir, Shafarevich explique dans son dernier chapitre sur la K-théorie algébrique que j'ai lu tout récemment (début septembre), que le $\Tilde{K}_0$ de l'anneau des entiers d'un corps de nombres, qui est essentiellement le groupe de Grothendieck des classes stables de modules projectifs sur l'anneau, munis de la somme directe (le noyau du morphisme dimension vers $\Z$), est le groupe des classe de l'anneau ! Cela renforce le lien entre représentations de $\PSL_2$, fibrés plats sur l'obifold modulaire, $\C[\PSL_2(\Z)]$-modules projectifs, groupes de cohomologie étales et donc en finalement groupes de Brauer !
+
+\subsection*{2020 Août (enlacement et déformations)}
+
+J'ai profité de la rédaction du rapport de CSI pour rédiger proprement les quelques petites choses que je savais montrer sur l'enlacement, à savoir d'une part la formule combinatoire (comment la voir en découpant le patron vers le passé et sa preuve depuis la formule algorithmique de Pierre) et d'autre part la formule de sommation sur les conjugués de Lyndon confluents du signe des discriminants du crochet de Poisson des formes quadratiques associées (ou des formules analogues en termes de traces des commutateurs des crochets de Lie, ou encore des ordres cycliques sur $\R\P^1$ des points fixes des matrices hyperboliques).
+%
+J'ai mentionné une série de pistes que souhaite poursuivre dans la troisième partie du rapport, notamment le lien avec les crochets de Poisson dans l'algèbre de Lie Goldman, ou encore la relation "avoir même fonctions d'enlacement sur une sous famille de noeuds modulaires".
+
+En voici une autre que j'évoque ici, et qui fut le motif d'un certain nombre de mails échangés pendant le mois d'août.
+%
+Je souhaites étudier comment ces dernières formules se comportent lorsqu'on déforme la représentation. En fait je conjecture (et pense avoir prouvé) que la représentation de Burau-Squier $\SL_2(\Z) \to \operatorname{Sp}_2(\Z[t^{\pm 1}])$ revient essentiellement à la représentation tautologique $\SL_2(\Z) \to \SL_2(\Z[q^{\pm 1}])$ pour la variété des caractères de $\SL_2(\Z)$.
+%
+J'en ai parlé avec Etienne qui me confirme que les formules que j'obtiens pour ces $q$-déformations ressemblent aux familles à un paramètres de cocycles bornés pour le déformations de $\SL_2(\Z)$ dans $\SL_2(\R)\subset \operatorname{Homeo}(\S^1)$ qu'il obtient à partir de la représentation de Burau dans son article avec J.-M. Gambaudo Braids and signatures \cite{GambaudoGhys_braids-signatures_2005}. 
+
+Cette identification "Burau = tauto" aurait (mais cette fois c'est un conditionnel d'incertitude) des conséquences curieuses sur le rapport entre d'une part les polynômes de Jones des noeuds modulaires (que je crois essentiellement donnés par le polynôme de Fricke des géodésiques modulaires, donc par la trace de la déformation tautologique, mais ça il faudrait que je le prouve) et d'autre part les polynômes d'Alexander de la cloture des tresses de Lyndon (données par le mot cyclique en $L\&R$).
+
+C'était entre autres dans l'optique de comprendre ce lien entre les polynômes de ces différents noeuds que j'ai essayé de trouver une construction topologique qui permette de passer des clotures des tresses de Lyndon aux noeuds modulaires.
+%
+Pour le moment je sais passer de la clotue des tresses de Lyndon aux fibrés en tores sur le cercle de même monodromie (c'est juste une histoire de revêtement double), mais tout ce que j'ai raconté sur les noeuds modulaires est faux.
+
+En rédigeant ces mails j'ai également essayé de comprendre ce qu'il en est du polynôme d'Alexander des clôtures de tresses de Lyndon, en étudiant leurs monodromies.
+
+En particulier je pense qu'il serait intéressant de comprendre la situation topologique dans laquelle on a un entrelacs ayant deux composantes qui sont des noeuds fibrés $k_1,k_2$, par exemple un noeud modulaire et le trèfle, ou deux noeuds modulaires, ou deux clotures de tresses de Lyndon.
+%
+Un tel entrelacs formé par deux noeuds fibrés $k_1$, $k_2$ de fibres $F_1$, $F_2$ sur la base $\S^1_i$ et de monodromies $M_1$, $M_2$ donne lieu à deux quadruplets de la forme :
+\begin{itemize}
+    \item un groupe : $\pi_1(F_i/M_i)$ \\
+    avec un élément de ce groupe donné par projection de $k_j$ dans la fibre
+    \item un groupe : $\pi_1(\S^1_i)=\Z$ \\ avec un élément de ce groupe donné par projection de $k_j$ égal à $enl(k_i,k_j)$
+\end{itemize}
+
+La seconde ligne est une symétrie au sens où les deux éléments valent l'enlacement. On peut se demander quelle genre de réciprocité/dualité/symétrie on aura pour la première ligne.
+
+
+\newpage
+
+\appendix
+
+\section{Prévision pour 2020-2021}
+
+
+\subsection{Programme pour l'automne 2020}
+
+A court terme, c'est-à-dire à l'automne 2020, j'aimerai poursuivre et concrétiser mes réflexions sur l'enlacement, en particulier du point de vue des représentations de $\PSL_2(\Z)$, la géométrie symplectique de la variété des caractères et l'algèbre de Goldman, approfondir le lien \og Bureau = Tauto\fg{}.
+%
+En parallèle j'ai prévu de dédier un certain temps ces mois d'automne à travailler avec Julien sur la géométrie symplectique du bord des variétés de caractères ; ce sont des idées proches et l'interaction sera en synergie avec mes préoccupations sur l'enlacement.
+%
+Par ailleurs je compte lire d'ici décembre les articles d'Etienne sur l'enlacement et les cocycles de nature symplectique.
+%
+J'aimerai montrer que l'enlacement s'obtient de ce point de vue en regardant $\SL_2(\Z)$ comme groupe des difféotopies du tore troué.
+
+\subsection{Programme pour le printemps 2021}
+
+Je pense qu'à l'arrivée du printemps, il sera temps de changer mon fusil d'épaule et repenser à nouveau à la composition de Gauss.
+%
+J'aurai beaucoup d'enseignements, et un cours sur les 
+
+Une première chose que j'aimerai terminer c'est mon document sur la géométrie des algèbres de quaternions réelles. Ce serait peut être également le bon moment pour entamer la suite sur l'arithmétique des algèbres de quaternions réelles, comme expliqué dans la section sur le mois de juillet.
+%
+J'aimerai ensuite compléter mon calcul sur la composition de Gauss dans $\M_2(\R)$, et le pousser pour en étudier les déformations, c'est-à-dire le comportement du produit tensoriel des représentations de $\SL_2(\Z)$ dans le groupe $\SL_2(\C(q^{\pm 1}))$ des unités l'algèbre de quaternions $\M_2(\C(q^{\pm 1}))$, ou de ses points entiers $\SL_2(\Q[q^{\pm 1}])$.
+
+Si je suis réaliste je pense qu'il serait raisonnable de repousser le groupe de lecture sur le livre de Borevich et Shafarevich sur l'introduction à la théorie des nombres pour l'automne 2021.
+
+\subsection{En vrac}
+
+\paragraph{Les pistes entamées que j'ai laissé en pause.}
+
+Le point de vue Poncelet dans le modèle de Klein et $\C\P^1$ pour la composition des géodésiques.
+%
+Dans le même genre d'idées, penser à l'histoire des systèmes triple orthogonaux que m'a raconté Etienne.
+
+Revisiter Funar pour comprendre du point de vue des fibrés en tores avoir même Fricke et Rademacher (invariants $\SU(2)$, et du point de vue des classes de conjugaison "mappings tori ont même forme d'enlacemement" (invariants $\operatorname{U}(1)$).
+
+\paragraph{Programmation}
+
+J'ai prévu de programmer un peu avec deux objectifs en tête : voir si même Fricke donne un sous groupe, et observer les diagrammes de Gauss des courbes dans la surface modulaire, puis leur interlace graph et enfin leur décoposition de Cunningham. Je fantasme sur le fait que les Z/2-mutations du diagramme de Gauss qui en préservent l'interlace graph correspondent aux involutions associés aux symboles de Legendre du groupe de classe, par exemple avoir même classe ssi avoir même diagramme, et avoir même genre ssi avoir même interlace graph. J'espère également retrouver le polynôme de Fricke de la courbe comme polynôme de Tutte du graphe (à changement de variables près).
+
+
+
+%%%%%% Plan thèse %%%%%%
+
+% Part 0 : Modular knots : a dictionary
+%
+% Matrices, Quadratic forms, surds, geodesics, knots, bundles
+%
+% Part 1 : Modular knots and linking
+%           a) Combinatorial formula
+%           b) Geometric formula and topological interpretation
+%               (Intersection torus, Goldman bracket)
+%           c) Deformations : gometric and topological
+%               (Burau = Tauto ; Fricke = Jones ; Alexander)
+%
+% Part 2 : Modular knots and composition
+%           a) Geometry of real quaternion algebras
+%           b) Arithmetic their Integer points
+%           c) Gauss composition and multipling trace(A|cone)
+%           d) Deformation : composing Fricke polynomials
+%
+% Part 3 : Modular knots and modular surfaces 
+%           a) Torus bundles and Hirzebruch singularities
+%           b) (H^2 x R^2)/PSL_2(Z)
+%           c) Automorphic functions
+%           d) Continued fractions
+
+% Appendix : Modular knots and combinatorics
+%           a) Cunningham decomposition
+%
+
+\newpage
+\bibliographystyle{alpha}
+\bibliography{CRT.bib}
+
+\end{document}
+

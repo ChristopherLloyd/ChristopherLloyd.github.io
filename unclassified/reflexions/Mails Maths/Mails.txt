@@ -1,0 +1,146 @@
+01/06/2017 ENVOYE
+
+(1) diagrammes cordes
+
+J'ai de nouveau remis le nez dans ces histoires de lien entre diagrammes de cordes et dessins d'enfants histoire de bien me clarifier la construction du dessin à partir du diagramme.
+
+J'y ai repensé parce que Moira découpe ses surfaces selon un ensemble de courbes pour en faire un polygone et pouvoir paramétrer ensuite les classes d'homotopie libre de courbes, et un tel découpage c'est pareil qu'un diagramme de corde.
+
+Il y a en fait deux façons d'obtenir un dessin à partir d'un diagramme, les deux surfaces sont les mêmes et les dessins sont des graphes duaux l'un de l'autre.
+
+Dans la première il n'y a qu'un sommet et cela ressemble au dessin page 239 de ton livre. Il suffit de prolonger les traits noirs le long des cordes et les faire se rejoindre "par derrière" au centre du polygone. Si cela fait toujours sens d'interpréter les cordes comme les branches de la courbe algébrique, alors elles s'intersectent toujours toutes au même point donc la singularité n'est pas "résolue". Dans la seconde il n'y a qu'une face et les arêtes sont les traits selon lesquels tu coupe dans ta preuve page 248.
+
+Je pense (certain) que la multiplication des diagrammes de cordes (bien définie modulo la relation à 4 termes) correspond tout simplement à la somme connexe des deux surfaces munies de leur dessins. Je n'ai pas encore réfléchi à la signification de la relation à 4 termes via les dessins. Je vais aussi regarder ce que donnent les opérations élémentaires d'ajout d'une corde ou de décomposition en jumeaux pour voir quels sont les dessins analytiques.
+
+(2) je délire ?
+
+Je me demande s'il est possible de dire quelles sont les courbes définies sur Q barre (donc celles qui admettent un dessin) en terme de coordonnées de Fenchel Nielsen pour l'espace de Teichmuller.
+
+J'ai cette image dans la tête (mais je ne sais pas du tout si elle est correcte) qu'étant donnée une décomposition de notre surface en pantalons, un revêtement de la sphère ramifiée en trois points correspondrait à planter une broche dans la surface de manière à ce qu'elle la perce à l'antre jambe et ensuite d'identifier les points du pantalon donnés par antipodie par rapport à cette broche. Il y aura donc une ramification à l'antre jambe. Et puis en faisant cela plusieurs fois on tombe sur plus qu'un seul pantalon dont toutes les ramifications sont situées au milieu des coutures.
+
+Si cela est correct, afin que ces quotients puissent avoir lieu il devrait y avoir certaines relations entre les longueurs des coutures, et peut être que ces conditions (j'en sais rien par exemple toutes contenues dans une extension finie de Q une fois multipliées par un même facteur adéquat).
+
+Les dessins d'enfants seraient alors des diagrammes encodant quelles sont les antipodies possibles. C'est certainement n'importe quoi mais c'est quand même fondé sur l'image "brochette de donut" que m'avait donné Bruno du revêtement de la sphère par le tore ramifié en 4 points.
+
+Cette idée est elle un poil correcte ?
+
+Mais si c'est le cas l'action de Galois absolu doit pouvoir se voir sur les longueurs de certaines courbes dans une métrique hyperbolique de la surface...
+
+Sais tu si nous connaissons es liens entre le groupe du cartographe du dessin, le groupe des automorphismes de l'extensions de corps associée ?
+
+(3) question
+
+Est ce possible de définir le lieu réel d'annulation d'un polynôme définissant une courbe projective complexe comme un courbe réelle au sein de la surface de Riemann. Si oui à quoi ressemble-t-elle, est ce qu'elle dépend beaucoup du polynôme définissant la courbe ? 
+
+PS: N'hésite pas à me gronder si mes mails sont pénibles à cause de la largeur d'écran, je ne pense pas toujours à la réduire, mais peut être que le nouvel éditeur gère cela mieux.
+
+
+
+
+RECU GHYS : 24/02/2017
+
+Alors, je te propose un thème de recherche, peut-être à long terme,
+mais qui pourrait être fécond.
+
+Prend une courbe algébrique dans le plan réel, par d’un point
+singulier et suis la courbe.
+A chaque fois que tu arrives à un point singulier, tu traverses en
+suivant la branche.
+Au bout d’un certain temps tu te retrouves au point de départ. Tu
+n’as peut-être pas décrit toute$la courbe
+alors tu prends une autre branche et c’est reparti. Au bout du
+compte la courbe algébrique
+te donne un nombre fini de cercles, un nombre fini de points dessus,
+et sur chacun d’entre eux
+un diagramme analytique. Quelles sont les combinatoires possibles ?
+C’est un mélange du
+chapitre sur les courbes de Gauss dans le plan et sur l’étude
+locale des diagrammes analytiques.
+En clair, à quoi ressemble une courbe algébrique topologiquement ?
+
+[En toile de fond, le 16 ème problème de Hilbert, mais seulement en
+toile de fond]
+
+
+Me: 02/06/2017 to Etienne
+
+Bonjour Etienne,
+
+J'ai reçu sans grande surprise un mail très sympas de Dierk (quoique toujours rempli de "mathematical celebrities" même s'il a presque compris que ça m'agaçe plus qu'autre chose) dans lequel il propose en effet de publier l'article dans le mathematical monthly: "I would think that this upcoming Special Issue would be most appropriate for so many reasons, many of them you can imagine. And it’s considered a very good journal.".
+
+Je ne sais pas trop quoi lui dire à part le fait que nous avions déjà décidé de le publier dans Astérixe parce que c'est aussi un très bon journal, certainement plus adapté pour un tel résultat qui à la fois requiert une "validation" de la part de la communauté mathématique et qui se destine à un lectorat véritablement intéressé par la topologie des courbes algébriques réelles. Ou alors je peux tourner cela en disant que le papier sera technique et pas une lecture agréable accompagnant le café du matin. Mais même si je manque un peu de tact il serait poli de ma part de lui répondre surtout que c'est au fond une bonne intention de sa part.
+
+
+
+En ce qui concerne les dessins d'enfants analytiques : je vois désormais à quoi correspond la relation à 4 termes pour les dessins d'enfants, ce qu'est la somme connexe des dessins (correspondant à la multiplication des diagrammes de cordes) ainsi que ce que donnent les opérations élémentaires de duplications d'une corde ou d'ajout d'une corde isolée/en fourche. Mais tout cela est finalement une traduction quasi littérale de ce qu'il se passe dans les diagrammes de cordes.
+
+J'ai donc essayé de voir à quoi ressemblent les dessins interdits. Avec la représentation la plus simple (l'une est duale de l'autre), il n'y a qu'un sommet, et un certain nombre de polygones que l'on recolle le long des bords des cordes. Voici une "description":
+
+House est une surface de caractéristique -2 qui est le recollement d'un carré et d'un hexagone.
+Gem est une surface de caractéristique -2 qui est le recollement d'un triangle et d'un heptagone.
+Domino est de caractéristique -4 avec un seul 12-gone.
+n-cycle est de caractéristique :
+3-n si n est impair, recollement de deux n-gones
+4-n si n est pair, recollement d'un n-gone et de deux (n/2)-gones
+
+Je ne sais pas trop quoi faire de tout cela, c'est à moitié décevant car on dirait que ça s'arrête là. Ca veut aussi dire (et ça c'est encourageant, ou plutôt motivant disons), qu'il y a encore du travail pour trouver une meilleure façon de voir les choses.
+
+Je réalise que je ne comprends toujours pas vraiment le lien direct entre ces motifs interdits et les courbes algébriques. J'ai l'impression que le plus proche qu'on ai été c'est les liens entre la structure (propriétés d'hyperbolicité, et l'existence d'un sommet pendant, jumeaux etc.) des collapsable graphs et des séries de Puiseux solutions d'un même équation. Si on prend un grand nombre d'équations algébriques singulières "au hasard" et qu'on trace les zéros, à quoi ressemble le dessin ? Dans ma tête je vois bien l'hyperbolicité avec des becs d'oiseaux de partout mais j'ai pas fait l'expérience et j'ai appris à douter de mes images à priori :)
+
+J'ai repensé à ma question du lien entre les groupes du cartographe et le groupe de Galois de l'extension : je connais déjà la réponse. Cartographe = Galois du revêtement = Galois de l'extension. Il y a quelque chose de bizarre : le groupe de Galois de l'extension est cyclique et doit permuter les branches (mais pas forcément dans l'ordre circulaire). Le groupe du cartographe a l'air lui de pouvoir être bien plus compliqué. Il agit sur les extrémités des cordes et est engendré par la permutation circulaire des sommet autour du diagramme ainsi que par l'involution sans points fixes donnée par les cordes. Peut-être que les conditions pour retomber sur un groupe cyclique sont exactement les règles de diagrammes analytiques...
+
+
+
+Bon j'accroche ces digrammes de cordes au mur pour l'instant et je me mets aux courants géodésiques !
+
+Christopher
+
+
+Moi à Etienne le 11/06/2017
+
+Bonjour Etienne !
+
+
+1) lire et faire des maths
+
+...
+
+C'est aussi une chose que tu m'as reproché, de lire trop vite, et j'y fais attention depuis. Ou plus exactement j'apprends à prendre le temps pour méditer sur les choses avant de passer à la suite, de vraiment comprendre le décor, les cas spéciaux, les généralisations, les implications de certains théorèmes.
+
+J'ai l'impression que lorsqu'on lis trop vite ou que l'on ne travaille pas un cours, on apprends des théorèmes parfois super puissants sans se rendre compte de ce qu'ils permettent de résoudre, à quoi ils répondent, quelles sont leurs retombées, pourquoi on est arrivé à la formulation d'un tel résultat etc.
+
+Je pense que c'est aussi dans un esprit similaire que tu m'invites à apprendre des maths: avec un certain problème en vue. Les théories, théorèmes etc. se motiveront d'elles mêmes pour approcher et répondre à certaines questions.
+
+En somme, qualité plutôt que quantité et penser à regarder le paysage devant dessous et autour de soi avant de continuer à grimper.
+
+...
+ 
+3) Pour ce qui est des maths:
+ 
+Je comprends la topologie des courbes de niveau d'une fonction harmonique sur une surface trouée aux lieu de singularité, c'est essentiellement comme pour les polynomes sur C. Après leur topologie globale doit dépendre de la surface...A suivre, surtout après Klein !
+ 
+J'arrive aussi mieux à imaginer pourquoi les analytic chord diagrams continennent isolated chord, fork ou twins en imaginant ce que donne les lieux des zéros d'un polynome dont les coefficients varient pour faire augment ses singuarités et les ramener en zéro.
+ 
+Autrement dit les changements dans la courbe des zéros à mesure que le polynome s'enfonce dans des strates de plus en plus profondes du discriminant.
+ 
+Une question à toi: est-il possible de définir l'ensemble des zéros réels d'une courbe complexe P(x,y)=0 comme une courbe dans la surface de riemann ? Et si oui sa classe d'homotopie dépend-t-elle du polynome choisi ?
+ 
+Moira m'a demandé si je connaissais une description des diagrammes de gauss de courbes planes. Je lui ai conseillé ton chapitre "Gauss is back" avec ta preuve homologique que j'ai relu (un véritable régal !) de la caractérisation des plane Gauss diagrams et que je comprends désormais entièrement :) 
+ 
+Je me suis donc posé plein de questions un plus ou moins autour. Ta preuve semble adaptable au genre supérieur. Et de fil en aiguille entre autres ces questions (à moi):
+ 
+...
+
+on connait les noeuds toriques, qu'un est il des noeuds dessinables sur le plongement standard de surface de genre n ?
+
+une courbe orientée dessinée dans le plan (ou une famille de courbes) définit une paire d'applications sur l'alphabet des lettres utilisées pour indexer les points doubles : on envoie une lettre sur la suivante, ou sur la précédente. Quels sont les couples possibles? Et d'abord comment ces couples changent-ils en transformant la courbe (mouvements de Reidemeister)
+
+D'ailleurs voici un endroit ou apparaissent des graphes de matrices : si on associe à chaque singularité d'une courbe réelle la matrice d'incidence de son diagramme de cordes alors on a un graphe de matrices (mais pas forcément toutes de même taille).
+Ce graphe de matrices est un objet combinatoire auquel on peut associer des invariants plus simple que l'on ajouterait (si c'est un nombre) à un polynôme traversant le discriminant.
+ 
+Mais je pense que ta motivation est différente et plus géométrique, le fait que toutes aient la même dimension me fait penser à des matrices de formes d'intersection au sein d'une variété de dimension n fixée. C'est aussi certainement un cadre plus naturel pour regarder les signatures...
+
+ 
+Bien à toi,
+ 
+Christopher

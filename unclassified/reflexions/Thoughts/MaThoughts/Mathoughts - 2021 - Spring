@@ -1,0 +1,1261 @@
+\documentclass[12pt]{report}
+
+%%% ENCODING AND LAYOUT PACKAGES %%%
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[all]{xy}
+\usepackage{listings}
+% \usepackage{listingsutf8}
+% \usepackage{fontspec}
+\\
+\lstdefinestyle{mystyle}{
+    %extendedchars=true,
+    %inputencoding=utf8,
+    basicstyle=\ttfamily,
+    breaklines=true,
+    literate=%
+    {à}{{\`a}}1
+    {é}{{\'e}}1
+    {è}{{\`e}}1
+    {ê}{{\^e}}1
+    {ï}{{\"o}}1
+    {ù}{{\`u}}1
+    {ö}{{\"o}}1
+    {ç}{{\c{c}}}1
+}
+\lstset{style=mystyle}
+
+\title{MaThoughts 2021}
+\author{Christopher-Lloyd Simon}
+\date{January 2021}
+
+\newenvironment{env2}[2]
+{\par\vspace{\baselineskip}
+\noindent \textbf{#1 (#2).}}
+{\par\vspace{\baselineskip}}
+
+\newtheorem*{definition}{Définition}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{lemma}{Lemme}
+\newtheorem*{theorem}{Théorème}
+\newtheorem*{corollary}{Corollaire}
+\newtheorem*{remark}{Remarque}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\B}{\mathbb{S}}
+\newcommand{\D}{\mathbb{P}}
+
+\renewcommand{\P}{\mathbb{P}}
+\renewcommand{\S}{\mathbb{S}}
+\renewcommand{\H}{\mathbb{H}}
+
+\newcommand{\BB}{\mathcal{B}}
+
+\DeclareMathOperator{\Proj}{\mathbb{P}}
+\DeclareMathOperator{\Spher}{\mathbb{S}}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Out}{Out}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\Rad}{Rad}
+
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+
+\DeclareMathOperator{\Sl}{\mathfrack{sl}}
+\DeclareMathOperator{\So}{\mathfrack{so}}
+
+\newcommand{\op}[1]{\ensuremath{\operatorname{#1}}}
+\newcommand{\var}[1]{\ensuremath{\mathrm{#1}}}
+
+\begin{document}
+
+\maketitle
+
+\chapter*{02/01/2021 : Trace moi un réseau}
+
+Cher Etienne,
+
+\paragraph{}
+
+\begin{quote}
+    C'est donné par des fonctions thêtas etc. donc assez explicites, donc en principe tu dois pouvoir calculer ?
+\end{quote}
+
+Tu dis qu'on peut uniformiser les tores troués hyperboliques par les fonctions theta, c'est les fameuses fonctions théta Fuchsiennes de Poincaré ?
+
+En tout cas je ne suis pas absolument certain qu'une réponse transcendante me satisfasse : je veux comparer les topographes des représentations et des formes, c'est-à-dire une correspondance aussi concrète que possible entre le spectre marqué des longueurs des courbes simples dans un tore troué hyperbolique et dans le tore plat qui lui est conforme.
+
+Je n'y ai pas beaucoup réfléchi depuis, et je profite de cette réponse pour expliquer le peu que je pense avoir compris : tu pourras me corriger ou confirmer ?
+
+\section*{1) La cubique de Markov revêt l'obifold modulaire}
+
+Une classe de représentation $[\rho]$ du groupe libre $F_{a,b} = \langle a,b,c\mid abc=1\rangle$ dans $\SL_2(\R)$ dont le quotient $\H / \operatorname{im}(\rho)$ est un tore troué, est uniquement déterminée par les traces de trois matrices $A,B,C\in \SL_2(\R)$ avec $ABC = 1$ telle que $\tr [A,B] = -2$. Si on note $x,y,z$ ces traces, cette dernière relation s'écrit $x^2+y^2+z^2 = xyz$, et décrit la surface cubique de Markov dans la variété des $\SL_2(\C)$-caractères $\C^3_{x,y,z}$ du groupe $F_2$.
+
+Les points réels de cette cubique correspondent aux classes de représentations à valeurs dans $\SL_2(\R)$ ou $\SU_2$. Les unes forment $4$ composantes irréductibles non bornées homéomorphes à des disques, tandis que les autres forment $1$ composante irréductible bornée homéomorphe à une sphère qui intersecte chacun des $4$ disques en un point ; pas vrai ?
+
+Donc l'espace des tores troués hyperboliques munis d'un couple de courbes simples $a, b$ non orientées qui s'intersectent une fois (donné par une base du groupe fondamental ou du $H_1$), correspond aux $4$ composantes composantes non bornées du lieu réel de la cubique de Markov. Les permutations de $a$ et $b$ regroupent ces composantes connexes deux par deux : appelons $\H$ ce quotient, qui ressemble à un hyperboloide à deux nappes. Un changement d'orientation de a ou b échange les deux nappes.
+
+Le groupe $\Out(F_{a,b}) = \GL_2(\Z)$ agit sur la base $a, b$ et donc sur la cubique de Markov, c'est l'action du groupe des homéotopies du tore troué sur les paires de courbes simples qui s'intersectent une fois. Les orbites sont les classes de conjugaison de réseaux $F_2$ dans $\PSL_2(\R)$ dont le quotient est un tore troué (le terme réseau signifie qu'on oublie la base $a,b$). Notons $M$ le quotient $\H/\SL_2(\Z)$ qui donne deux copies du quotient $\H/\GL_2(\Z)$.
+
+Tu confirmes ces histoires d'involutions qui regroupent les composantes ?
+
+Maintenant M est isormorphe à deux copies de la surface modulaire (je les imagine se rejoignant au cusp). Or on sait que celle-ci paramétrise les $\SL_2$ orbites de formes quadratiques binaires réelles de déterminant $1$ et définies (si l'on se restreint aux formes définies positives ou négatives on obtient une l'une ou l'autre des composante). Elle paramétrise aussi les $\GL_1(\C) = \C^*$ classes de réseaux $\Z^2$ dans $\C$ (ou devrais je dire $\SO_2 x \GL_1(\R)$ classes de réseaux isomorphes à $\Z^2$ dans $\R^2$ ?).
+
+\paragraph{Question.} Je me demande si la correspondance entre l'espace des modules de tores troués hyperboliques et l'espace des modules des courbes elliptiques complexes :
+
+\begin{itemize}
+    \item $\SL_2(\R)$ classes de réseaux $F_2$ dans $\SL_2(\R)$ avec quotient un tore troué
+    \item $\C^*$ classes de réseaux $\Z^2$ dans $\C$
+\end{itemize}
+
+se relève en une correspondance entre $\H$ (les $2 \times 2$ composantes non bornées du lieu réel de la cubique de Markov appariées par l'échange des éléments de la base), et le demi-plan hyperbolique :
+
+\begin{itemize}
+    \item $\PSL_2(\R)$ classes de réseaux marqués $F(a,b)$ dans $\PSL_2(\R)$ avec quotient un tore troué
+    \item $\C^*$ classes de réseaux marqués $\Z u+\Z v$ dans $\C$
+\end{itemize}
+
+
+
+\paragraph{Réponse.}
+Naivement j'ai envie de dire que c'est évident du point de vue topologique : qu'on prenne deux courbes simples qui s'intersectent une fois dans un tore troué ou pas troué, c'est pareil ! Autrement dit ils ont des $H_1$ canoniquement isomorphe. D'accord ?
+
+
+\begin{remark}
+Je trouve curieux qu'on interprète les points réels de cette cubique de Markov comme une surface complexe ! Tu me diras, on fait pareil pour l'identification des tores hyperboliques avec les tores complexes... le plus étrange c'est qu'on observe (encore !) le même phénomène au niveau des objets que de leurs espaces de modules !
+\end{remark}
+
+On a une correspondance SL_2(Z) équivariante entre
+
+    Les bases d'un réseau F_2 de SL_2(R) modulo SL_2(R) qui est cotorique, cad les paires de matrices A, B de SL_2(R) avec tr(A,B,C) > 2 et tr [A,B] = -2 modulo SL_2(R) ou les solutions (x,y,z) à l'équation de Markov avec x,y,z > 2
+
+    Les bases d'un réseau Z^2 de C modulo C^* qui est cotorique, cad les paires u, v de C^* avec im(u), im(v), im(u/v) > 0 modulo C^* ou encore (par restriction de la norme complexe au réseau) les formes quadratiques réelles modulo R^* (ou d'aire 1).
+
+Elles se quotientent modulo PSL_2(Z) en une correspondance entre les tores troués hyperboliques et les tores plats, qui sont paramétrés par deux copies de la surface modulaire M, une pour chaque orientation, donc par l'invariant j (et un signe).
+\end{conclusion}
+
+Reformulation de la question initiale : comment expliciter ces correspondances ? On peut bien sur transiter par j : cela revient à transiter par des fonctions theta dans un sens puis des fonctions elliptiques dans l'autre ? Peut être qu'en restant "en haut", on peut court circuiter ces transcendantes via des fonctions plus simples (eg trigonométriques).
+
+Intuition : On dirait qu'on prend le logarithme pour tomber dans l'algèbre de Lie et qu'on projectifie, ou plutôt dans l'autre sens on prend l'exponentielle du sous groupe à un paramètre. Je réalise que je suis peut être en train de mettre le doigt sur cette identification entre sl_2 et la variété des caractères de F_2 (je l'avais suggérée par le passé dans l'optique de reformuler la composition de Gauss comme un théorème de géométrie donnant l'égalité entre un produit de deux fonctions distances au cone isotrope).
+
+A postériori une partie de tout cela m'a l'air bien classique et j'ai encore l'impression de "retrouver" des choses que j'ai pu lire en diagonale sans l'assimiler sur le moment, tant mieux ça me permet de les clarifier et de me les approprier :) Par contre je n'ai jamais rien vu qui parle de la correspondance [rho] <=> Q susmentionnée...
+
+2) Topographes de formes et de représentations
+
+Si on a une fonction de P(Z^2) = QP^1 vers un ensemble, alors son topographe est la donnée du complexe de Farey dont les faces sont décorrées par les valeurs de cette fonction.
+
+Le topographe d'une représentations rho comme ci-dessus s'obtient en évaluant tr rho(p/q) où p/q dénote l'unique classe de conjugaison de courbe simple de pente p/q dans H_1. Le topographe d'une forme quadratique binaire réelle Q de déterminant 1 s'obtient en l'évaluant sur les vecteur primitifs p/q du réseau Z^2.
+
+On est donc en train de considérer le spectre marqué des longueurs des courbes simples respectivement dans un tore troué hyperbolique et dans un tore plat d'aire 1. L'équivalence [rho] <=> Q correspond à l'équivalence conforme entre ces familles de tores.
+
+Dans ces topographes, les valeurs x,y,z autour d'un sommet doivent vérifier :
+
+    pour trace(rho) la relation de Markov : x^2 + y^2 + z^2 = xyz
+    pour la forme Q la relation de Héron : (x^2+y^2+z^2)^2 - 2(x^4+y^4+z^4) = 4 
+
+Cette dernière est donnée par la condition que Q soit de déterminant 1, cad que le réseau associé Z^2 de C soit d'aire 1. C'est pour cela que je l'appelle la condition de Héron : on applique sa formule au triangle formé par les trois vecteurs du réseau correspondant aux régions décorées par x,y,z.
+
+Remarque : Cette correspondance Markov et Héron m'excite pas mal pour trois raison. D'abord je ne l'ai jamais vue (tout comme les comparaisons de topographes curieusement). Ensuite, si la correspondance entre tr rho et Q est rationelle voire entière, alors on a une correspondance entre les points rationnels de ces surfaces arithmétiques. Mais à l'inverse, si on trace les surfaces, alors peut être qu'on peut deviner une correspondance birationelle entre les deux ! Ca te saute aux yeux ?
+
+Ensuite il y a les relations concernant les 4 valeurs w,x,z,y autour d'une arête, avec x,y de part et d'autre de l'arête, et w,x devant et derière l'arête :
+
+    pour trace(rho) la relation de Cayley-Hamilton : w+z = xy
+    pour la forme Q la relation du parallélogramme : w+z = 2(x+y)
+
+En utilisant ces relations d'arête pour propager celle d'un sommet on en déduit que que les topographes sont uniquement déterminés par trois valeurs x,y,z autour d'un sommet.
+
+Notons que la relation de Cayley Hamilton s'interprète en termes de courbes comme la relation skein.
+
+amitiés, christopher
+
+
+
+
+
+
+
+\chapter*{04/01/2021 : Braids and signatures}
+
+Cher Etienne, 
+
+\paragraph{}
+
+Je lis à nouveau Braids and Signatures, ton papier avec Jean Marc (et je ne m'en lasse pas, mais cette fois je crois que j'aurai presque tout compris :). J'espère qu'à la fin je serai suffisamment familier avec l'indice de Maslov et le cocycle de Meyer pour pouvoir l'identifier avec les termes de ma formule pour l'enlacement, et pas que.
+
+J'en profite pour te faire part de quelques pensées en passant. Je poses beaucoup de questions, quelques unes que tu n'aimeras pas car elles sont de nature technique, mais suivant ton conseil "il faut toujours réfléchir un peu", je finis souvent par y répondre ou presque, donc tu n'auras qu'a confirmer ou à dire "essaye autrement" :) Parfois je cite des endroits précis de ton papier, mais à posteriori tu n'as pas besoin d'y référer.
+
+\section*{1) Distance Gordienne sur les classes de concordance}
+
+L'espace métrique Knots avec la distance Gordienne pourrait être "quotienté" de la manière suivante. Considérons l'espace des classes d'isotopie des noeuds, et construisons une semi-distance en déclarant que un "crossing" coûte $1$ et qu'un "saddle move" coûte $2$. Le plus grand quotient séparé a pour points les classes de concordances de noeuds, et la distance est donné par le nombre de croisements, appelons la donc la \emph{distance de congordance} :). L'origine est formée par tous la classe des noeuds slice.
+
+Alors votre théorème sur le plongement quasi isométrique d'espaces euclidiens à l'air encore valable pour cet espace congordien, puisque les signatures factorisent par les classes de concordance.
+
+\begin{remark}
+La distance gordienne est plus grande que la distance pour les chirurgies de Morse. Il suffit d'appliquer l'astuce Rolfsen : une chirurgie le long d'un petit noeud trivial qui entoure un croisement échange le croisement.
+\end{remark}
+
+\paragraph{Conjecture.} Soient $A$ et $B$ hyperboliques de $\SL_2(\Z)$. La distance entre $T^3_A$ et $T^3_B$ pour les chirurgies de Morse le long de courbes contenues dans les fibres est égale à la gordienne entre les clôtures des tresses $L\&R$-quasi-homogènes associées à $A$ et $B$ induite par le sous espace formé par les clôtures de tresses à trois brins.
+
+
+\paragraph{Explication.}
+Une chirurgie de Morse le long de courbes dans les fibres correspond à faire un twist de Dehn selon une courbe simple, or c'est exactement l'opération qui va prendre deux brins d'une tresse et leur faire un croisement. Cette explication n'est pas une suggestion floue, c'est quelque chose que l'on voit bien en dessinant une courbe simple dans le disque à trois trous.
+
+
+\paragraph{Remarque.} La raison pour laquelle je n'écrit pas "proposition-preuve" c'est qu'il manque un argument : il faut s'assurer que dans le graphe gordien induit par les tresses à trois brins, on peut toujours trouver un plus court chemin qui préserve la verticalité des brins. C'est clairement faux en général, mais ici on travaille avec des tresses quasi-homogènes et je me demande s'il existe des résultats de "réécritures géodésiques" pour les clôtures de tresses ayant une écriture minimale (dans la lignée de Patrick Dehornoy).
+
+
+\paragraph{Question.} La restriction aux clôtures de tresses à 3 brins est plus sérieuse. Est ce que dans le graphe gordien, on peut toujours trouver entre deux clôtures de tresses sur 3 brins, un plus court chemin qui reste dans les clôtures de tresses à trois brins ? Cela permettrait d'éviter de parler du sous graphe induit par ces tresses.
+
+
+\paragraph{Corollaire (sous l'hypothèse de la question).} La distance de Morse est supérieure ou égale à la distance de congordance. En particulier tous les invariants de concordance (signatures) normalisées pour qu'ils changent d'au plus 1 par croisement.
+
+
+\paragraph{Remarque.} On peut évidement introduire des fonctions qui intègrent le saut des valeurs absolues des invariants de signature normalisés (variation totale), mais cela enlève l'intérêt de leur calculabilité et algébricité.
+
+
+\paragraph{Remarque.} Il est possible que pour les tresses quasi-homogènes à trois brins, la distance gordienne et congordienne soient presque pareil : je ne sais pas à quel point les saddle moves permettent de court-circuiter.
+
+
+\paragraph{Généralisation.} Les arguments sont les mêmes pour les fibrés en surfaces (du moins de monodromie pseudo Anosov).
+
+
+\paragraph{Pour clore la discussion:}
+\begin{itemize}
+    \item[a] Pour relier le graphe de Morse des 3 variétés avec le graphe Gordien il est souvent préférable de passer par la présentation chirurgicale de Dehn Lickorish et les corps en anses plutôt que les fibrés en surfaces. J'avais (très mal) exposé des arguments (et deux résultats) dans cette direction au goutelas pour Bruno.
+    \item[b] L'approche la plus prometteuse pour étudier la géométrie à grande échelle (et pas que) du graphe de Morse et du graphe Gordien semble être celle déjà évoquée plusieurs fois : on les projette sur le graphe de cobordisme et congordance respectivement, puis sur "le graphe de Witt".
+\end{itemize}
+
+
+\begin{lstlisting}
+
+2) cohomologie à valeurs dans les groupes de Witt
+
+En fait on dirait que la philosophie générale, qui semble être celle abordée par Maxime à la fin de sa thèse, c'est celle de la "cohomologie des groupes de tresses (voire même des groupes d'homéotopie de surfaces) à valeurs dans les groupes de Grothendieck-Witt de formes hermitiennes".
+
+Est ce qu'on peut/doit faire sens d'une telle cohomologie "bornée" ? Dans ce contexte, les "quasi morphismes" de signatures généralisées (au sens classes de Witt) seraient les primitives des "cocycles bornés" de Meyer-Blanchfield.
+
+Il y a une formule dans ton papier braids and signatures pour la signature d'une tresse, comme une somme de cocycles de Meyer où l'on ajoute les lettres successivement : persiste-elle pour avec un cocycle de Meyer-Blanchfield à valeurs dans WT(S_Q) ?
+
+Je supposes que oui et ça me donne donc un calcul pour ces formes de Blanchfield, une alternative au calcul diagrammatique d'une forme de Seifert pour la surface de la tresse dans lequel je ne me suis pas lancé (c'est un somme du Murasugi de deux surfaces sur laquelle on connaît les monodromies, et pour Pierre ca doit être facile de calculer sa linéarisation par un calcul diagrammatique).
+
+Ou peut être que je dis les choses à l'envers, et que c'est un calcul diagrammatique par récurrence qui donne votre formule sommatoire ?
+
+3) Petite question sur les revêtements ramifiés
+
+J'ai bien compris comment construire les surfaces F_n^k introduites page 11, revêtements ramifiés de degré k au dessus de n points du disque (pour la monodromie évidente) : on recolle une pile de k d'assiettes avec n trous le long de n fentes reliant les trous au bord, et puis on recolle des disques sur les composantes au dessus des trous. On voit bien l'action de Z/k, et pour trouver les courbes simples disjointes le long desquelles sigma_j agissent par Dehn twist, il faut relever les courbes qui entourent deux trous consécutifs dans la base : on obtient ainsi n courbes simples disjointes (qui intersectent chaque feuillet en exactement 1 ou 2 composantes connexes slon que k soit pair ou impair).
+
+Maintenant j'aimerai visualiser les F_n^k de la même façon que F_n^2 comme le bord d'un corps en anses plongé dans l'espace. Initialement j'imaginais quelque chose comme les F_n^2 mais avec k anses au lieu de 2, disposées circulairement, on voit bien l'action de Z/k et les courbes simples sont de deux types : soit elles entourent une anse, soient elles passent par deux anses consécutives. Le problème c'est qu'au lieu de gcd(n,k) composantes de bord comme se doit, cette construction en a 1 ou k selon que n soit impair ou pair, donc ce n'est pas la bonne en général.
+
+Question : est ce que c'est la bonne si k est impair et premier à n ? comment visualiser en général ?
+
+4) Sur l'indice de Maslov
+
+Dans la formule pour l'indice de Maslov omega(x2,y1) page 16 on prend la forme symplectique sur deux triplets (x1,x2,x3) et (y1,y2,y3), mais dans le calcul en bas de la page 18 où l'on travaille avec deux triplets de couples, vous faites comme si ceux du milieu sont égaux au même couple (v,v) cad x2 = y2 : pourquoi c'est possible ?
+
+Autrement dit je ne comprends pas pourquoi lors du calcul du cocycle de Meyer de deux symplectomorphismes linéaires a et b dans Sp(E,w), on peut se restreindre au sous espace E_{a,b} égal à l'intersection des images de a-1 et 1-b.
+
+J'ai l'impression que l'argument serait quelque chose comme ça : on décompose E en la somme de E_{a,b} et de son orthogonal symplectique, et on montre que la forme de Maslov se restreint en une forme hyperbolique + nulle sur l'orthogonal. Pour cela il faudrait bien sur utiliser la condition de barycentre nul des trois vecteurs.
+
+Dans le dessin pour trois droites dans un plan (qui pour des raisons de dimension ne sont donc pas des graphes de symplectomorphismes !), prenons L1 l'axe y=0 et L3 l'axe x=0 puis L2 l'axe x=y ou x=-y (ce sont les deux seules configurations topologiques possibles et c'est tout ce qui importe pour la signature), je vois qu'avec la condition de barycentre O, l'une des coordonnées détermine les trois autres (et au passage que la forme quadratique de Maslov mesure un tiers de l'aire algébrique du triangle, c'est donc de là que viennent ces tiers ! et sa signature, l'indice de Maslov, donne le signe de l'aire, ie l'ordre cyclique des trois droites).
+
+(Je me rappelle encore la première fois que tu m'as expliqué l'indice de Maslov, comme ordre cyclique de trois droites : c'était au téléphone, à l'automne 2018 alors que je sortais du tram t2 pour récupérer mon vélo à la casse :)
+
+Généralisons en dimension quelconque, la propriété que l'une des coordonnée de L1+L2+L3 détermine les trois autres grâce à la condition de barycentre. On décompose l'espace E en somme directe orthogonale de plans symplectiques (possible d'après la diagonalisation des matrices antisymétriques). Il faut s'assurer qu'un Lagrangien va intersecter chaque tel plan en une droite (pour des raisons de dimensions et d'isotropie versus non dégénérescence de la forme symplectique !), et maintenant en restriction à chaque plan, une coordonnée détermine les deux autres par l'argument qui précède. En particulier la forme quadratique de Maslov mesure la somme des aires algébriques des triangles en restriction à chaque plan, et sa signature vaut le produit des signes, c'est génial !
+
+Et du coup maintenant je réalise qu'en bas de la page 18 vous calculiez directement la forme quadratique associée à la forme bilinéaire introduite page 16, et c'est pour ça qu'ils ont la même coordonnée du milieu : c'est le même vecteur ! Maintenant tout est clair :) Tout ça vaut bien sur dans le cas générique où les trois lagrangiens sont deux à deux en somme directe (non orthogonale bien au contraire).
+
+En fait pour les graphes de symplectomorphismes c'est tout bête : si gamma2 n'a pas 1 comme valeur propre alors v1 détermine v2 en appliquant (gamma2-id)^-1 (gamma1-id) (v1) et ensuite à eux deux ils déterminent v par v = -v1-v2. J'aurai pu voir ça plus tôt... mais bon au moins ça m'aura fait réfléchir à Maslov !
+
+Enfin, cette propriété qu'une des composantes détermine les deux autres montre qu'on a une forme quadratique sur E, et c'est pour cette raison que la signature est majorée par dim(E)/2 et pas seulement par 3 dim(E)/2 comme vous l'indiquez dans votre papier.
+
+5) Question sur les signes : homologie versus cohomologie
+
+Votre article contient pas mal d'astuces et de subtilités, j'espère ne pas en avoir loupé, et j'en liste quelques unes ici pour ne pas les oublier et pour poser quelques questions.
+
+J'ai enfin fait le calcul pour vérifier les matrices pour l'anti-représentation de Burau, donc en homologie, sa duale en cohomologie est la transconjuguée. J'ai aussi vérifié les orientations des courbes du pantalon pour le cocycle de Meyer. Mais pourquoi le cocycle de Meyer change de signe selon qu'on regarde l'action en homologie ou en cohomologie ?
+
+Le théorème d'additivité de Novikov Wall contient une hypothèse un peu cachée : le fait que le résultat du recollement soit une variété à bord mais sans coins implique que la surface qui forme le bord des trois 3-variétés est égale à la totalité du bord de chacune d'entre elles : c'est important pour trouver des sous espaces lagrangiens.
+
+J'aime bien l'astuce qui permet de regarder les signatures à quantité bornée près, et simplifier les calculs. Vous l'utilisez dans les preuves du lemme 3.3 page 22 pour vous ramener à un fibré en surfaces compactes sans bord afin de pouvoir appliquer le théorème de Meyer en toute rigueur. Juste pour m'exercer : collons sur le fibré P^4_2(a,b) et le long la partie du bord qui est un fibré en cercles sur le pantalon, un fibré en disques sur le pantalon. Le fibré en disques est trivial donc de signature nulle, et il n'y a pas de coins dans le recollement donc le défaut de signature est nul : l'additivité de Novikov-Wall montre que la signature du fibré P^4_2(a,b) en surfaces F_n,2 à bord S^1 vaut exactement -Meyer(a,b), correct ?
+
+6) Une coquille me bloque
+
+A la page 28 vous explicitez pour a, b deux éléments de SL_2(R) la forme quadratique Q_{a,b} de Meyer dont la signature nous donne le cocycle. Je suis d'accord avec votre formule, et d'ailleurs si on la pense a, b en terme des formes quadratiques Q_a=det(v,av) et Q_b=det(v,bv) alors Q_{a,b} = Q_a/(ta-2) + Q_b/(tb-2) est presque un barycentre.
+
+Par contre l'expression que vous annoncez pour son discriminant 4(tr(ab)-2) / (ta-2)(tb-2) dont le calcul est laissé au lecteur me pose problème. Elle comporte nécessairement une coquille pour des raisons de signe : si on relève des éléments hyperboliques a,b de PSL_2 avec des traces positives alors le signe de ce discriminant est toujours positif.
+
+Quand je fais le calcul je trouve :
+(ta+2)/(ta-2) + (tb+2)/(tb-2) + (2tatb)/(ta-2)(tb-2) - 4 (tr(a/b)-2)/(ta-2)(tb-2)
+et c'est surtout la présence du b^-1 dans le dernier terme qui fait que la formule peut prendre les deux signes.
+
+Si je t'embête avec ce détail sans importance dans votre papier (mais qui explique peut être pourquoi les exemples que vous traitez juste après ont l'air très particuliers ?), c'est parce que cette formule est peut-être une façon d'identifier le cocycle de Meyer avec les termes de ma somme pour l'enlacement.
+
+Maintenant que je comprends mieux le cocycle de Meyer, je jetterait toutes ces formules à la poubelle pourvu que l'on revienne sur une question à laquelle tu m'avais répondu positivement par le passé, mais de manière plus précise : notons s(a,b) le signe du discriminant de cette forme quadratique, qui est relié au cocycle de Meyer c(a,b) par la formule s = 1-|c|/2, c'est à dire s = 1 ssi c = 0 (la forme q_ab est indéfinie) et s = -1 ssi |c| = 2 (la forme q_ab est définie positive ou négative).
+
+Soient a, b hyperboliques de PSL_2(Z) : est il vrai que pour s(a,b) vaut 1 si les axes hyperboliques se croisent à l'intérieur, 0 s'ils s'intersectent au bord (axes parallèles) et -1 sinon (ils s'intersectent à l'extérieur dans le modèle de Klein) ?
+
+Votre papier avec Jean Barge contient certainement tout ce qu'il faut pour que je sois en mesure d'y répondre tout seul mais je n'en suis pas encore là...
+
+7) Soft question : quels sont tes articles préférés ?
+
+Je ne l'ai pas tout à fait terminé, mais c'est pour l'instant mon préféré de tes articles du point de vue mathématique (non pas que je n'apprécie pas les autres mais tout simplement parce que c'est celui avec lequel j'aurai passé le plus de temps, et qui m'aura donc le plus appris, inspiré :).
+
+Bien sur il y a aussi l'article en ligne avec Jos Leys, c'était le sujet de notre première discussion ! et j'aime également celui avec Andrew Ranicki, mais je l'ai moins bien pratiqué... d'ailleurs il faudrait que j'aille jeter un oeil à votre chapitre sur Maslov. Certainement que d'autres s'ajouteront à la liste (comme celui avec Jean Barge, car il me faut encore des lectures pour le digérer !).
+
+Quand tu regardes tes articles, je supposes qu'il évoquent tous des souvenirs aux saveurs différentes, mais tu en as des préférés, et qui le resteront indépendamment de la saison ? Tu m'avais parlé de celui sur les triangles, le premier que t'as écrit en arrivant à Lyon.
+
+amitiés, christopher
+\end{lstlisting}
+
+
+
+
+
+\chapter*{05/01/2021 : Cocycles de Maslov et groupe symplectique}
+
+
+\begin{lstlisting}
+Cher Etienne,
+
+J'ai rapidement survolé votre chapitre 5 sur Maslov dans le papier avec Andrew (pour la première fois !). A nouveau, je fais part de quelques pensées sur la route. Cette fois il y a plus de rêverie :)
+
+1) Projection du complexe des pantalons sur les points entiers de l'espace symétrique pour Sp(2g)
+
+La citation de Weinstein "Everything is a symplectic manifold" a collisionné avec les discussions concernant d'une part la structure symplectique sur l'homologie des surfaces, et d'autre part celles sur l'espace symétrique pour Sp(2g) des sous espaces lagrangiens de R^2g.
+
+Le complexe des pantalons d'une surface de genre g est un graphe dont les sommets sont les décompositions en pantalons d'une surface de genre g et dont les arêtes relient les décompositions en pantalons qui ne diffèrent que d'une courbe simple. Autrement dit la distance de graphe mesure le nombre de mouvements consistant à enlever une courbe simple et à la remplacer par une autre qui l'intersecte une fois et pas les autres.
+
+Ce graphe se projette sur les sous espaces lagrangiens du réseau H_1(S_g;Z), autrement dit sur les points entiers de l'espace symétrique pour Sp(2g). Quelles sont les propriétés de cette application de projection ? Et lorsqu'on la prolonge en une application l'espace des laminations mesurées ML vers le H_1(S_g, R) ? Y a t-il de manière analogue, une application de l'espace de Teichmuller vers l'espace symétrique Lambda_g des Lagrangiens de R^2g ?
+
+Remarque sur le lien entre la dernière question et les précédentes : Dans une surface fermée de genre g>0, les points entiers de l'espace des laminations mesurées sont les multicourbes. Une telle multicourbe définit un feuilletage sous-Lagrangien de l'espace de Teichmuller (pour la structure symplectique de Weil Petersen), en prenant les champs de vecteurs dérivant des twist de Goldman le long des composantes de la multicourbe. En particulier les sous variétés Lagrangiennes sont données par les décompositions en pantalons.
+
+2) Approximation Diophantienne des éléments de ML
+
+Voici une "motivation" pour ce qui précède.
+
+Ca m'amuse parce que je réfléchis de temps en temps à généraliser la notion de fraction continuée des éléments de RP^1 aux laminations mesurées des surfaces de genre g. Dans le tore courbes simples et décompositions en pantalons c'est la même chose, mais en genre plus grand ce n'est pas clair quelle est la meilleure chose à faire pour avoir de l'unique approximation à cause des relations dans le mapping class group. Je précise.
+
+Si on se donne une famille de twist de Dehn le long d'une certain sous ensemble de multicourbes, alors on peut considérer les points du bord ML qui sont les points fixes attractifs d'une composée (infinie) de nos éléments paraboliques. Si l'on choisit de prendre tous les twist de Dehn, il n'y a pas une seule façon d'obtenir ainsi un point du bord, à cause des relations dans le mapping class group, autrement dit on n'a pas une unique écriture en fraction continuée. Mais si l'on ne s'autorise que des twists de Dehn selon les décompositions en pantalons, et ce tels que deux twists successifs n'aient pas la même orientation (ce qui a un sens pour des transvections symplectiques). Alors question : est ce qu'on peut atteindre tous les points du bord comme points fixes d'une telle composée (infinie) de ces éléments paraboliques ? La décomposition est elle unique ou presque ?
+
+Je me dit que le point de vue symplectique peut servir (à part définir de la notion d'orientation des transvections symplectiques) à prouver l'unicité en utilisant le fait que deux décompositions en pantalons transverses remplissent la surface (cela se reflète dans le caractère lagrangien des feuilletage associés sur l'espace de Teichmuller).
+
+Un de mes petits fantasmes c'est d'utiliser ce point de vue pour généraliser "l'arithmétique quadratique" des fibrés en tores de monodromie hyperbolique au cas des surfaces de genre g : les points fixes de difféomorphismes pseudo Anosov sont les analogues des irrationnels quadratiques, ceux dont l'écriture est périodique. On peut alors parler de longueur de la décomposition comme le nombre minimal de paraboliques dans l'écriture ci dessus, du nombre de tours à gauche moins le nombre de tours à droite et chercher plein d'analogues pour PSL_2.
+
+3) La condition de cocycle pour l'indice de Meyer et l'identité de Jacobi dans sp(2g,R)
+
+Est ce qu'il y a un lien entre la condition de cocycle pour l'indice de Meyer et l'identité de Jacobi dans sp(2g,R) ? Est ce que ce lien tient au niveau du cocycle de Maslov à valeurs dans les classes de Witt des formes quadratiques ?
+
+Ca m'intéresse dans le contexte des courbes dans les surfaces : si on prends deux décompositions en pantalons et un feuilletage, on peut regarder l'ordre cyclique aux points d'intersections des décompositions en pantalons avec la direction donnée par le feuilletage (c'est comme ça qu'on est en train de construire la valeur résiduelle du crochet de Poisson des fonctions traces de multicourbes en un point du bord ML de la variété des caractères). Je me demandes si dans ce contexte, la condition de cocycle pour l'indice de Meyer de deux multicourbes et une lamination ne correspondrait pas précisément à l'identité de Jacobi pour le crochet de Goldman "évalué à l'infini".
+
+4) Structure de poset sur l'espace symétrique des Lagrangiens
+
+Je vois désormais les origine motivant la question que t'avais une fois évoquée au sujet de la combinatoire du poset des formes quadratiques (je ne me souviens plus exactement de la question).
+
+Pour être sur de bien comprendre la nature du poset. Il est défini sur les cartes de Lambda_n formées par l'ensemble de lagrangiens transverses à un lagrangien fixé, autrement dit on a un poset local ; globalement ce poset peut avoir de la "monodromie", dont le "semi-groupe croissant" vaut N, le semi-groupe associé au pi_1(Lambda_n) = Z, n'est ce pas ?
+
+Est ce le genre de phénomènes que tu as en tête lorsque tu demandes à Filipe s'il est possible de trouver des courbes du plan de classe C^2 dont la famille des cercles osculateurs, qui suit localement un chemin temporel, peut boucler sur elle même ? Autrement dit, est-ce dans ce contexte lagrangien que travaille Filipe quand il se place dans l'espace des cercles du plan projectif ?
+
+amitiés, christopher
+\end{lstlisting}
+
+
+\chapter*{04/02/2021 : Sur les classes de Witt des formes de Blanchfield}
+
+% Cher Maxime, ça fait longtemps, j'espère que tu vas bien. Je te souhaite une très belle année 2021 ! pleine de santé, de courage, et d'émerveillement au quotidien :)
+%
+% J'essaie d'appliquer certains résultats de ta thèse à l'étude arithmétique des formes quadratiques d'un point de vue topologique, et j'ai une petite question à te poser.
+
+\subsection*{Classes de conjugaisons du groupe modulaire}
+Les classes de conjugaison de matrices hyperboliques $A\in \PSL_2(\Z)$ correspondent aux cycles de mots sur l'alphabet à deux lettres $L$ et $R$ dont chacune apparaît au moins deux fois : ces lettres correspondent aux matrices paraboliques qui agissent sur la droite projective $\P^1$ comme $L(z)=z/(z+1)$ et $R(z)=z+1$. 
+%
+Un tel mot cyclique correspond à la "période paire" de l'écriture en fractions continuées des points fixes attractifs des conjugués de la matrice $A$ (qui forment une $\PSL_2(\Z)$-orbite d'irrationnels quadratiques).
+
+\subsection*{Section privilégiée d'une extension centrale}
+
+Soit $p\colon B_2 \to \PSL_2(\Z)$ le morphisme défini par $\sigma_1 \mapsto R$ et $\sigma_2 \mapsto L^{-1}$ sur les générateurs d'Artin.
+%
+C'est une extension centrale de noyau $\Z$ engendré par $c = a^2 = b^3$ où $a = \sigma_1 \sigma_2 \sigma_1$ et $b = \sigma_1 \sigma_2$.
+%
+Comme pour toute extension centrale, la projection $p$ se restreint en un isomorphisme entre les sous groupes dérivés $\BB'_3 \eq \PSL_2(\Z)'$ (engendrés par les commutateurs). Donc on a une section naturelle $s$ de $p$ définie en restriction à $\PSL_2(\Z)'$. Comme c'est le noyau du morphisme d'abélianisation $\Z/2 * \Z/3 \to \Z/2 \times \Z/3$, il s'identifie au groupe fondamental d'un tore troué à symétrie hexagonale qui revêt $6$ fois l'orbifold modulaire et il est libre de rang $2$ (engendré par les projections $RL$ et $LR$ des commutateurs $\sigma_1\sigma_2^{-1}=[b^{-1},a]$ et $\sigma_2^{-1}\sigma_1=[b,a^{-1}]$). Cela nous donne le diagramme suivant, dans lequel les horizontales sont les morphismes d'abélianisation, et la verticale du milieu est l'extension centrale :
+
+\[
+\xymatrix{
+1 \ar[d] \ar[r] &  \ar[d] \Z \ar[r] & \ar[d] \Z \\
+\BB_3^{(1)} \ar[d] \ar[r] &  \ar[d] \BB_3 \ar[r] & \Z \ar[d] \\
+\PSL_2(\Z)^{(1)} \ar[r] & \PSL_2(\Z) \ar[r] & \Z/6\Z
+}
+\]
+
+Cette section peut être étendue à tout le sous monoide de $\PSL_2(\Z)$ engendré par $R$ et $L$ selon la règle $R\mapsto \sigma_1$ et $L\mapsto \sigma_2^{-1}$, et on en déduit un relevé privilégié de ces matrices hyperboliques $A$ qui sont un produit de $L$ et $R$ et en particulier un relevé préféré des classes de conjugaison hyperboliques dans les classes de conjugaison de $\BB_3$.
+
+La section de $\BB_3 \to \PSL_2(\Z)$ qui établit un isomorphisme entre les sous-groupes des commutateurs relève la matrice hyperbolique $A$ qui est un produit de $L\&R$ sur la tresse.
+
+Si $\beta \in \BB_3$ est une tresse, on peut définir son abélianisé $lk \colon \BB_3 \to \Z$, noté ainsi car il correspond à l'enlacement avec le noeud de trèfle $K_3 \subset \S^3$ quand on interprète $\BB_3 = \pi_1(\S^3 \setminus K_3)$.
+%
+On peut également définir $\sign(\hat{\beta})$ la signature de la clôture de la tresse.
+%
+Enfin, la fonction de Rademacher d'une tresse $\beta$ est celle de sa projection dans $\PSL_2(\Z)$. Rappelons que $\Rad \colon \PSL_2(\Z) \to \Z$ est invariante par conjugaison, et vaut $\Rad(A)=\#R -\#L$ sur une matrice hyperbolique $A$ écrite en produit de $L\&R$.
+
+Les fonctions de signature, d'abélianisation et de Rademacher sont reliées par : \[3 \times \sign(\beta) + 2 \times \lk(\beta) + \Rad(\beta) = 0 \]
+%
+En particulier pour la section privilégiée $A\mapsto \beta$, on a $\lk(\beta)= \Rad(A)$ donc $\sign(A) = -\Rad(A)$.
+
+\paragraph{Curiosité (Reprouver que Rademacher $= \pm$ enlacement avec le trèfle).}
+A un moment donné j'ai pensé que ce relevé privilégié donnait directement le théorème d'Etienne $\Rad(A)=\lk(k_A, k_3)$ pour l'enlacement des noeuds modulaires avec le trèfle dans le tangent à la surface modulaire. C'est entre autres pour ça que je me suis entêté à trouver un rapport entre les noeuds modulaires et les tresses modulaires, qui sont à priori deux choses différentes. Ca reste pour moi un mystère... à déceler !
+
+\paragraph{Orientations, signes, actions à gauche ou à droite.}
+Pour l'action de $\SL_2(\Z)$ sur $\Z^2$ les matrices $L$ et $R$ agissent par transvection symplectique tournant à gauche et à droite respectivement (au sens où $\det(v,Lv)>0$ et $\det(v,Rv)<0$ pour tout $v\in \Z^2$ non nul).
+%
+En revanche, pour l'action de $\PSL_2(\Z)$ par monodromie sur les arêtes orientées du graphe de Farey plongé dans le plan hyperbolique, les matrices $L$ et $R$ font tourner à droite et à gauche respectivement.
+%
+C'est la différence entre une action à gauche par automorphismes (donnée par la représentation naturelle $\SL_2(\Z) = \Aut(\Z^2,\det)$), et une action à droite par monodromie (donnée par une l'anti-représentation).
+
+Au passage je me d lié à la chiralité du noeud de trèfle qui apparait naturellement en prenant le tangent à la surface modulaire. J'ai essayé de la trouvr par des méthodes cut and paste, mais à chaque fois que j'y repense je change d'avis. Ma dernière idée pour le faire, qui n'est pas du cut and paste, serait de trouver sa chiralité comme la signture du fibré tangent unitaire sur la surface modulaire (à valeurs dans un bon système de coefficients approprié).
+
+\subsection*{Classe de Witt de Cloture de l'entrelacs}
+
+Soit $\beta \in \BB_3$ un produit de $L$ et $R$. Sa cloture est un entrelacs et la classe de Witt de sa forme de Seifert-Blanchfield vit dans dans $WT(S_{\Q})$ où $S_{\Q[t]} = \Q[t,1/t]/\Q(t,1/t)$. J'aimerai la calculer, disons en termes de l'écriture en $L\&R$.
+
+\paragraph{Question :} Que sais tu dire sur cette classe de Witt ?
+
+\paragraph{}
+
+amitiés, christopher
+
+\chapter*{04/02/2021 : Cohomologie à valeurs dans les groupes de Witt}
+
+Cher Maxime,
+
+Je précises mon précédent message.
+
+\subsection*{Signature équivariante des formes de Blanchfield}
+
+La signature de la forme de Blanchfield d'une tresse $\beta = \sigma_{i_1}\dots \sigma_{i_{n}}$ peut s'exprimer comme une somme de cocycles de $\operatorname{Meyer} \in H^2(\Sp_2(\Q(t^{\pm1})); \Q(t^{\pm1}))$ où l'on ajoute les successivement les images des générateurs d'Artin $\sigma_{i_k}$ par la représentation de $\operatorname{Burau} \colon \BB_3 \to \Sp_2(\Z[t^{\pm1}])$, comme suit :
+
+\[
+\operatorname{sign}(\beta)=-\sum_{k=2}^n 
+\operatorname{Meyer}(\operatorname{Burau}(\sigma_{i_1}\dots \sigma_{i_{k-1}}),\operatorname{Burau}(\sigma_{i_k})) \in \Q(t^{\pm1})
+\]
+
+\paragraph{Question : Peux tu confirmer ?}
+Cette formule extrapole celle qui est donnée par Etienne et Jean-Marc dans leur papier "Braids and signatures" pour les $\omega$-signatures de Levine Tristam au cas $\Z$-équivariant, c'est à dire en passant directement au revêtement infini cycique. C'est le cadre dans lequel tu te place dan thèse : peux tu confirmer / m'expliquer les subtilités derrière une telle généralisation équivariante ?
+
+
+\paragraph{Class de Witt des formes de Blanchfield.}
+
+Est ce qu'un telle formule existe avec un cocycle de Meyer à valeurs dans les groupes de Witt ? On aurait donc un calcul de la classe de Witt de la forme de Blanchfield d'une tresse compliquée comme une somme de cocyclces de $\operatorname{Meyer} \colon \Sp_2(\Q[t^{\pm1}]) \to WT(S_{\Q})$ ? Je supposes que oui et dans ce cas cela fournit une première réponse à ma question.
+
+Cela veut dire qu'on travaille dans un contexte de "cohomologie des groupes de tresses (voire même des groupes d'homéotopies de surfaces) à valeurs dans les groupes de Grothendieck-Witt de formes hermitiennes", et en rejetant un oeil au sommaire de ta thèse, je suppose que c'est ce que tu fais dans le dernier chapitre.
+%
+Est ce qu'on peut/doit faire sens d'une telle cohomologie "bornée" ?
+
+En tout cas si cette formule sommatoire se généralise, je serai déjà très content (pour qu'elle me soit utile il faudrait que je devienne à l'aise avec les calculs dans de telles cohomologies, mais ça viendra). Cependant, je suis surtout je suis surtout intéressé par la chose suivante qui s'inscrit dans la prologation naturelle de mes réflexions à ce sujet.
+
+\paragraph{Exprimer la classe de Witt.}
+
+Je penses que la forme de Blanchfield de la tresse associée à la matrice $A$, produit de $L$ et de $R$ s'obtient de la manière suivante. On déforme $L$ et $R$ en $L_q$ et $R_q$ avec un $q$ en haut à gauche et un $1/q$ en bas à droite où $q^2 = -t$.
+%
+Ca nous donne une matrice $A_q \in \Sp(\Z[q^{\pm 1}])$, et alors on peut poser la forme quadratique $Q(v)=\det(v,A_q v)$ sur le $\Q(t)$-l'espace vectoriel de rang $2$ auquel appartient $v$.
+
+Peux tu confirmer ?
+
+Je m'expliques, ça ne sort pas du chapeau : la variété des $\SL_2(\C)$-caractères de $\PSL_2(\Z)$ est essentiellement une droite affine $\C$, et on peut la paramétrer par $q$ pour avoir cette $q$-déformation (que j'aime bien pour des raisons arithmétiques et combinatoires). 
+
+La représentation $A$ donne $A_q$ est à valeurs dans $\SL_2(\C[q])$ où $\C[q]$ est l'algèbre des fonctions sur la variété des caractères de $\PSL_2(\Z)$.
+
+Comme la représentation de $\operatorname{Burau}_t$ nous donne aussi une telle représentation, je me suis dit qu'elles devaient être reliées par un changement de variables, et un petit calcul montre que c'est presque celui de Squier : $q^2=-t$.
+
+(En particulier que le polynome d'Alexander de la tresse vaut $(\tr(A_q)^2-4)$ multiplié par un inversible, égal à $q^2\operatorname{Rad}(A)$ dans la normalisation $\det(1-B_t(A))$ du polynôme d'Alexander).
+
+amitiés, christopher
+
+
+\chapter*{}
+
+Cher Etienne,
+
+Voici un petit mail avec des choses que m'ont évoqué l'article sur les conjectures de Milnor dans la gazette 166 de la smf dont on vient de parler.
+
+1) Concernant l'enlacement
+
+Il y a la formule de la proposition 6, qui est un peu comme si on décomposait une classe dans un anneau de cohomologie (gradué) comme somme de ses éléments homogènes.
+
+Cette somme ressemble beaucoup (et elle est certainement reliée), à ta formule avec Jean Marc Gambodau pour le calcul de la signature d'une tresse.
+
+J'évoque d'abord quelques points en vrac.
+
+
+
+
+\chapter*{}
+
+\begin{lstlisting}
+Chers Etienne, Frank, Patrick et Serge,
+
+Merci Serge pour tes explications manuscrites. J'y réponds point par point.
+
+1) Ok, merci pour la précision.
+
+Dans mon message je parlais à tort d'une composante du lieu réel de la surface de Markov correspondant aux représentations du groupe libre à deux générateurs à valeurs dans SO_2(R), or celles là n'auront par tr [a,b] = -2 mais tr [a,b] = 2 donc elle sont dans la cubique de Cayley ! C'est bien ça ?
+
+
+2, 3, 4), 5) Oui
+
+6) Non birrationalité de la correspondance
+
+Quand tu dis "les degrés des formules", tu veux dire que chaque élément du groupe (SL_2(Z) ou PSL_2(Z)) agit par transformations polynomiales de la surface (S_0^+ ou H) et que dans le second cas les degrés de ces polynômes sont uniformément bornés (donc par 1, ce sont des linear fractional transformations), mais pas dans l'autre car tu vois sur un exemple [2,1;1,1] qu'il y a des degrés >1 donc en composant les degrés explosent c'est ça ?
+
+Et cela prévient bien sur une correspondance algébrique équivariante entre les deux actions, ok.
+
+Je ne maitrise pas assez l'entropie pour bien comprendre l'autre argument qu tu suggères (mais visiblement la nullité de l'entropie serait préservé par "équivalence birationnelle de systèmes dynamiques algébriques" et c'est ce qui te permet de les différentier).
+
+8) L'inverse de l'uniformizante comme ratio de solutions d'une EDL
+
+"Il s'agit de trouver le groupe et les traces des générateurs"
+
+Le groupe c'est le sous groupe des commutateurs de F_2, donc un groupe libre à une infinité de générateurs, et par périodicité de la métrique sur l'image C \ L_z, algébriquement par Out(F_2)-symétrie, il y aura des relations entre les traces de sorte que les trois (souvent deux) plus petites non triviales suffisent à déterminer toutes les autres.
+
+Et la question c'est une formule pour leurs traces. Il faudrait que tu m'expliques ton argument de la dérivée Shchwarzienne, et comment tu en déduis (certainement en combinant avec des choses classiques sur les fonctions elliptiques) que l'inverse w de l'uniformisante est un quotient de deux solutions d'une telle équation différentielle (ou bien que je passes plus de temps à y réfléchir, voire que je lise le papier de Keen dont tu parles).
+
+Cela ressemble beaucoup à l'histoire des équations de Ricatti, qui s'expriment comme des quotients de solutions d'équations linéaires d'ordre un (sauf qu'on est ici en genre 1 et pas 0).
+
+7) Sur la transcendance arithmétique
+
+Considérons un point de l'espace des modules M et comparons les topographes (bien définis modulo action de PSL_2) associés au tore hyperbolique et à la forme quadratique, en se focalisant sur le caractère algébrique versus transcendant des valeurs qui apparaissent (tr(a), tr(b), tr(c)) d'une part et (Q(a), Q(b), Q(c)) de l'autre.
+
+Il y a d'abord le cas particulier du tore à symétrie hexagonale : les traces (tr(a), tr(b), tr(c)) de trois courbes simples qui s'intersectent sont précisément les solutions entières à l'équation de Markov. Il lui est associé la forme quadratique binaire entière x^2+xy+y^2 divisée par sqrt(3), la valeur absolue de son discriminant.
+
+Je ne sais pas dire grand chose de plus, à part que l'on a des correspondances entre l'équation de Markov x^2+y^2+z^2=xyz et l'équation de "Héron" (x^2+y^2+z^2)^2-2(x^4+y^4+z^4) = 4 de l'autre, mais voici quelques manières d'aborder le sujet de la transcendance arithmétique.
+
+Pour les autres tores, les traces ne seront pas entières : est ce qu'il y a des solutions rationnelles à l'équation de Markov qui ne sont pas entières ? Les dénominateurs sont-ils bornés ? A combien de tores correspondent-elles ?
+
+On peut aussi travailler dans l'autre sens : regarder les formes quadratiques binaires entières (qui correspondent au courbes elliptiques à multiplication complexe), ou bien seulement celles de Markov, c'est à dire dont les racines sont des irrationalités quadratiques de Markov.
+
+
+amitiés, christopher
+\end{lstlisting}
+
+
+\chapter*{Une construction ML symplectique pure souche}
+
+\begin{lstlisting}
+Cher Julien,
+
+Un petit mail pour mettre de l'ordre dans les idées concernant les implications et ce qu'il nous faudrait pour aboutir à une construction de ML symplectique pure souche (d'arbres de valuations).
+
+Commence par lire les paragraphes 2 et 3 avant le paragraphe 1.
+
+1] L'espace des valuations simples
+
+On part de l'ensemble de toutes les valuations Val de l'algèbre C[X]. Algébriquement ce sont les opposées de Krull archimédiennes (ie de rang 1) centrées à l'infini. En particulier elles correspondent à des Lambda-arbres pour Lambda dans R. On définit les simples comme celles qui sont "monomiales" par rapport à la base linéaire des multicourbes. La topologie est celle de la convergence uniforme.
+
+Le smoothing lemma se prouve par le lemme de Paulin (on a deux axes de translations qui s'intersectent le long d'un segment, et on regarde les deux résolutions, elles ont chacune longueur plus petite que la somme et l'une d'elle réalise l'égalité ; il faut juste distinguer les cas pour savoir s'ils correspondent à des axes de conjugués ou pas, ie si les axes se projettent sur la même courbe ou pas).
+
+On définit les strictes, on montre que cela équivaut à corps résiduel de dimension 1. On définit les acute et on montre l'équivalence valuations acute et arbres trivalents (plus laminations maximales).
+
+Après cela il faudrait des résultats sur la densité, G_delta densité, pleine mesure ou topologie PL des valuations strictes et acute.
+
+2] Ce qu'il faut pour le crochet de Poisson
+
+On a montré que la valeur résiduelle d'une fonction n'est bien définie qu'en une valuation v stricte. Pour définir la valeur résiduelle du crochet de Poisson on a besoin de l'inégalité v({a,b})<=v(a U b). La preuve de cette dernière inégalité nécessite le fait que v satisfasse le smoothing lemma.
+
+La section crochet de Poisson ne nécessite rien de plus, mais n'a aucun intérêt à moins de savoir que les strictes sont denses, voire un G_delta dense ou de mesure pleine, voire le complémentaire d'un PL submanifold de codim 1.
+
+Notre premier papier montre "strictes = complémentaire d'un codim 1 PL submanifold" avec les laminations. Pour s'en passer on peut travailler avec la topologie de la convergence ponctuelle dans l'espace des valuations simples, et alors la propriété la plus raisonnable à montrer semble être que les strictes forment un G_delta dense.
+
+Sinon on peut introduire la topologie (voire la structure PL) sur l'espace des arbres minimaux (c'est une chose que j'avais esquissée en réponse au dernier mail de Chris Leininger et j'ai rien à dire de plus depuis) mais on n'a pas de bonne description des valuations strictes en termes des arbres.
+
+3] Ce qu'il faut pour l'unitarité
+
+Par ailleurs pour montrer l'unitarité il faut savoir que l'intersection des strictes et des acute est dense. Il suffit de savoir qu'ils sont tous deux des G_delta denses ou de mesure pleine mais la densité seule ne suffit plus. A nouveau une telle preuve aboutirait peut être au fait que ce sont des complémentaires de PL submanifolds de codim 1.
+
+Pour le moment, on utilise l'identification des acutes avec les laminations maximales pour avoir la mesure pleine. Cette fois on peut éventuellement tirer parti de l'identification avec les arbres trivalents et introduire une topologie PL sur l'espacz des arbres pour montrer complémentaire d'un PL submanifold de codim 1.
+
+4] Remarques sur comment (ne pas) s'y prendre
+
+Il n'est pas difficile de retrouver la classe de Lebesgue de la mesure de Thurston sur l'espace des valuations simples car on sait d'une part décrire les valuations provenant de multicourbes et d'autre part définir la topologie sur l'espace valuations simples et la structure de cone réel : la mesure d'un ouvert U vaut la limite de 1/R^{6g-6} fois le nombre de valuations multicourbes dans RU.
+
+Je n'ai pas d'idées pour montrer que les strictes ou acute forment un G delta dense pour la topologie de la convergence uniforme, et il parait nettement plus ardu de montrer que l'espace des arbres trivalents (correspondant aux valuations acute) forme le complémentaire d'un PL submaifold de de codim 1.
+
+On n'est pas obligé d'utiliser les mêmes techniques, ou de montrer les mêmes propriétés pour les acute et strictes. Par exemple on peut essayer de montrer que les strictes sont de mesure pleine (pour la classe de Lebsgues sur l'espace des valuations simples susmentionnée), et montrer que les acute forment le complémentaire forment un G_delta dense en montrant que c'est le cas des arbres trivalents dans l'espace des arbres minimaux (dont la topologie est à définir).
+
+5] Quelle direction ?
+
+Quoi qu'il en soit ces propriétés de G_delta densité ou de mesure pleine semblent incontournables si l'on veut prétendre à une construction ML pure souche d'arbres de valuations. Elles ne semblent pas insurmontables à long terme mais ce sera certainement prise de tête avant de les trouver complètement, donc à moins d'un coup de chance ou de trouver de l'aide dans les références de Paulin du côté des arbres je pense que c'est une entreprise trop ambitieuse à court terme.
+
+Je trouve qu'on a déjà compris pas mal de choses sur les valuations en utilisant les laminations (par exemple stricte implique trivalente, ou l'unitarité), et que les résultats que l'on propose sur le point de vue valuatif gardent leur intérêt même si les bases empruntent au point de vue des laminations (et les liens sont un point fort pour unifier les points de vus).
+
+Il reste à trouver de la motivation du côté de ce qu'on sait montrer sur le crochet résiduel (qui est un objet nouveau), ou des polytopes dans l'espace des valuations ML (qui semblent aussi nouveaux), en exploitant l'unitarité et la non dégénérescence du crochet.
+
+On s'était dit que l'idéal serait d'avoir des propriétés algébriques qui se lisent du côté des valuations. Il faudrait que je demande à Patrick ce que ça lui évoque, ou peut être que Marco a des idées ?
+
+amitiés, christopher
+\end{lstlisting}
+
+
+%%%%%% %%%%%%
+
+Dessiner dans un octogone fondamental pour une surface de genre 2 deux courbes simples dont l'intersection géométrique n'a pas toujours le même signe homologique et regarder le polytope du produit.
+
+En déduidre des exemples de multiplication de fonctions (traces de multiloops ou pas traces) qui ont des simplifications innatendes.
+
+Essayer de décrire les cas du tore troué, du pantalon, du tore à 2 trous, de la surface de genre 2.
+
+
+%%%%%% %%%%%%
+
+
+\chapter*{8/10/2020 : Géométrie algébrique des formes quadratiques binaires entières}
+
+Cher Patrick,
+
+J'avais commencé à rédiger ce mail au début du mois d'octobre, pour reformuler certains des objets arithmétiques qui sont au coeur de mes centres d'intérêts dans un langage algébrico-géométrique (qui t'es certainement plus familier).
+
+Au départ je ne faisais pas ça dans le but d'appliquer les machineries de la géométrie algébrique à mes questions, mais plutôt comme une occasion pour m'initier à ce langage que tu parles couramment, et prendre un point de vue géométrique qui puisse guider l'intuition pour comprendre le sens de certaines notions. Aujourd'hui je me demandes s'il n'est pas un moyen d'éclaircir les liens entre fibré tautologique en courbes elliptiques et le fibré en ellipses au dessus de l'orbifold modulaire, mais je parlerai de ça vers la fin en gardant l'approche initiale.
+
+Il y a plein de choses qui ne sont pas claires pour moi, surtout dans les paragraphes 3, 5, 6 et j'espère qu'on pourra éclaircir ces points bientôt :)
+
+amitiés, christopher
+
+0) Plan
+
+Le premier objectif est d'étudier les formes quadratiques du point de vue géométrique, comme des coniques du plan projectif défini sur Z, ou comme des fibrés en droites (éventuellement singulières) sur des revêtements double de la droite projective sur Z, et les groupes de classes comme groupes de Picard de ces fibrés. Pour définir les variétés, revêtements et fibrés qui nous intéressent, j'ai besoin de me rappeler quelques bases de géométrie algébrique. Ces réflexions préliminaires débouchent sur une interprétation de la réciprocité quadratique qui fait l'objet d'un aparté.
+
+L'objectif est d'aboutir à une formulation qui présente la famille de toutes les coniques, pour les voir non pas comme des variétés individuelles, mais en familles. Je propose alors de comparer deux fibrés "tautologiques" sur l'orbifold modulaire, dont les fibres tantôt des courbes elliptiques tantôt des ellipses. Enfin, je me demandes si les billards de Poncelet ne définissent pas une loi de composition sur l'espace des coniques du plan projectif (qui permette de tracer des géodésiques dans l'espace des courbes elliptiques ou de jouer au billards dans l'espace des coniques... mais avant son aspect dynamique c'est la nature arithmétique de cette loi qui m'intéresse).
+
+1) Anneaux de Dedekind = Courbes connexes lisses
+
+Rappelons qu'un anneau de Dedekind A est un anneau intègre, de dimension de Krull 1 (les idéaux premiers sont maximaux) et intégralement clos (égal à sa clôture intégrale dans le corps des fractions). Comme il est réduit (sans éléments nilpotents, nilradical = 0), c'est l'anneau des fonctions régulières sur son spectre Spec(A) : un espace dont les points sont les idéaux premiers, muni de la topologie de Zariski pour laquelle l'adhérence d'un idéal est l'ensemble des idéaux qui le contiennent.
+
+Le spectre d'une anneau A de Dedekind spectre s'apparente à une "courbe connexe lisse". En effet, Spec(A) est une variété irréductible (ie "connexe") parce que A est intègre ; de dimension 1 (ie une "courbe") parce que les sous variétés fermées de Spec(A) sont les adhérences d'idéaux premiers, qui sont déjà maximaux (des points) ; et lisse parce qu'être intégralement clos entraîne qu'il n'y a pas de singularités de codimension 1 (explications plus loin), ce qui suffit à une courbe pour être lisse.
+
+La condition de clôture intégrale signifie que tout polynôme P à coefficients dans A qui est irréductible sur A, le reste par extension des scalaires au corps Frac(A) des fractions, ie lorsqu'on localise au point générique. Cela entraîne en particulier que les localisés de P aux autres points ("moins génériques") restent irréductibles aussi (réciproquement si les localisés à une infinité de points points non génériques sont irréductibles alors cela reste vrai au point générique par la propriété de Noetheriennité).
+
+Remarque : ton mail du 03/10/2019 "Eléments nuls" concerne une autre propriété sur la localisation qui ne nécessite pas la Noethériennité. Il montre qu'un élément non nul m d'un A module M (pour A anneau commutatif quelconque) reste non nul après localisation en certain point, et précisément aux points fermés dans la sous variété définie par son idéal annulateur. Autrement dit une section non nulle d'un fibré admet un germe non nul, et ce en tous les points de son support.
+
+En particulier, si un polynôme sur A est génériquement irréductible alors il est irréductible aux points fermés : c'est une condition de clôture pour l'irréductibilité ou pour le caractère intègre de A[x]/P(x). Géométriquement, considérons un revêtement Spec A[x]/P(x) de la courbe Spec(A) donné par l'inclusion de A dans A[x]/P(x) : si sa fibre générique est connexe alors ses fibres au dessus des points fermés le sont. On sent donc que tous les points fermés sont topologiquement comme le point générique ce qui évoque la non singularité.
+
+On peut aussi dire que l’intégrité de l'algèbre A[x]/P(x) mod p est une condition fermée sur p : elle passe du point générique p = 0 aux points fermés qui sont dans son adhérence. Cela justifie la terminologie "intégralement clos" ! Autrefois je m demandais si cela voulait seulement dire "contenir tous les entiers du corps des fractions", auquel cas le mot "intégralement" serait très mal choisi pour faire référence au mot "entiers du corps des fractions". Désormais je vois qu'il y a bien un lien avec l’intégrité et que la clôture est aussi topologique.
+
+2) Coniques dans le plan projectif sur Z
+
+Soit F = lx^2 + mxy + ry^2 un polynôme homogène de degré 2 en deux variables irréductible sur Z. C'est une forme quadratique primitive qui ne se factorise pas sur Z en produit de formes linéaires, cad primitive dont le discriminant n'est pas le carré d'un entier.
+
+Elle définit une conique non dégénérée C_F : z^2 = F(x,y) du plan projectif sur Spec(Z) que l'on note Proj^2(Z). Son anneau des fonctions est le quotient des polynômes homogènes Z_h[x,y,z]/z^2=F(x,y).
+
+Si l'on se place dans la carte affine z=1, ce qui revient à intersecter le cône z^2 = F(x,y) dans Z^3 par ce plan, on obtient une conique plane affine d'équation lx^2-mxy+ry^2=1, dont l'anneau des fonctions est l'anneau des polynômes quotient Z[x,y]/F(x,y)=1, une extension quadratique de Z[x].
+
+On pourrait considérer la conique z^2 = F(x,y) modulo l'action du groupe PSL_3(Z) de toutes les transformations du plan projectif qui préservent l'orientation. Dans le contexte qui m'intéresse, celui des formes quadratiques binaires modulo PSL_2(Z), je souhaite la considérer seulement modulo ces transformations projectives qui fixent la droite à l'infini z=0 et le point x=y=0, c'est-à-dire modulo l'intersection PSL_2(Z) de leurs stabilisateurs.
+
+On peut dire que je souhaite préserver la fibration sur l'axe des z, ou la séparation des variables (x,y) et z, cette dernière peut être interprétée du point de vue géométrique comme un paramètre de déformation, ou arithmétique comme les valeurs représentées par la forme quadratique (sa valeur n'a d'intérêt que modulo les carrés).
+
+Intersectons donc avec la droite à l'infini z=0 pour obtenir la sous-variété de dimension 0 de la droite projective Proj^1(Z) d'équation F(x,y)=0, dont l'anneau des fonctions vaut Z[x,y]/F(x,y). Dans la carte affine y=1 on retrouve l'anneau Z[x]/f(x) avec f(x)=F(x,1), une extension quadratique de Z.
+
+Les différents choix de bases projectives de Proj^1(Z) (des triplets de vecteurs de Z^2 à somme nulle dont deux d'entre eux forment une base) qui sont permutées par l'action de PSL_2(Z) correspondent à considérer les différentes formes quadratiques équivalentes à P sous l'action de PSL_2(Z).
+
+Question : Est ce qu'on note Proj^2(Z), ou P^2_Z ? et dit-on que C_F est une conique du plan projectif sur Z ?
+
+Remarque : Algébriquement on ne perd rien à passer de la conique de Proj^2(Z) à son intersection avec la droite à l'infini, ou même dans une carte affine, mais certaines intuitions et structures géométriques (eg les points sur la conique) sont désormais cachées dans la structure arithmétique (eg les valeurs prises par la forme quadratique).
+
+Dans dans quel espace a-t-on intérêt à penser les choses ? Est ce superflu de monter au plan projectif, et vaut il mieux réserver cette montée en dimension pour des constructions ultérieures ? Je pense si l'on travaille sur Z on ne pourra pas se passer de parler de la structure de Z-schéma (cf paragraphe suivant) donc autant rester dans Proj^1(Z), alors que si l'on travaille sur Q, on peut oublier cette structure arithmétique, mais en contrepartie travailler dans Proj^2(Q) pour interpréter géométriquement les symboles de Hilbert.
+
+3) Revêtements de courbes Spec Z[x]/f(x) --> Spec Z
+
+Dans ce paragraphe, on intersecte avec la droite à l'infini z=0 de Proj^2(Z) et on se place dans la carte affine y=1. On obtient la variété C_f : f(x) = 0 avec f(x) = F(x,1) = lx^2+mx+r, qui a la même dimension que la courbe Spec Z car f a degré de transcendance 0 sur Z. La projection p_f de la courbe Spec Z[x]/f(x) sur Spec(Z) donnée par l'inclusion Z dans Z[x] définit un revêtement de degré deg_Z(f)=2.
+
+Question : j'ai l'impression de dire quelque chose de travers là, tu peux confirmer / corriger ?
+
+Le "lieu de ramification" du revêtement p_f : C_f --> Spec(Z), est "l'ensemble" des premiers p de la base Spec(Z) où la réduction f(x) mod p se factorise en produit de deux facteurs, ce qui arrive ssi son discriminant Delta = 0 mod p. Donc les premiers ramifiés sont les diviseurs du discriminant Delta = m^2-4lr, et l'idéal de ramification correspond au radical du discriminant. Le lieu de ramification est un idéal radical dans l'anneau des fonctions sur la base.
+
+Remarque : Je ne sais pas s'il faut dire ensemble, idéal, ou diviseur de ramification, mais peu importe lorsqu'il s'agit d'un idéal radical. Je suppose qu'on sait définir le discriminant de la projection p_f : C_f --> Spec(Z) de manière à retrouver les multiplicités de chacun des nombres premiers ramifiés.
+
+La courbe algébrique peut être singulière si l'anneau Z[x]/f(x) n'est pas intégralement clos : c'est l'ordre de discriminant Delta dans le corps quadratique Q[x]/f(x) dont la cloture intégrale vaut l'anneau des entiers. En principe f(x) permet de récupérer non seulement l'ordre mais aussi l'idéal correspondant à la forme quadratique, et géométriquement je ne vois pas à quoi cela correspond...
+
+Question : Je suis donc soudain pris d'un doute : quelle information est réellement contenue dans l'anneau Z[x]/f(x) ? J'ai l'impression que je mélange singularité d'un germe de courbe plane et courbe abstraite...
+
+A suivre : J'ai en tête que si f = x^2-tx+1 alors les idéaux de l'ordre Z[x]/f(x) correspondent aux fibrés en droites sur C_f et on peut condiérer le groupe des classes de formes quadratiques primitives dont le discriminant vaut celui de f comme le groupe de Picard de cette courbe. Mais qu'en est il du cas f(x) = lx^2+mx+1 ?
+
+4) Apparté sur la réciprocité quadratique
+
+Dans ce langage, la réciprocité quadratique sur Z se formule de la manière suivante.
+
+On prend deux points p, q de Spec(Z). Alors, comme ils correspondent à des idéaux principaux, on peut aussi les voir (modulo un choix d'unité, ie de signe) comme des fonctions sur le spectre. On choisit souvent l'unique représentant positif, mais des fois il est malin de prendre l'unique représentant qui vaut 1 modulo 4. Il y là une réciprocité, entre points et fonctions, et on peut considérer les évaluations de p en q et de q en p : cela nous donne une valeur p mod q dans le corps résiduel en q et une valeur q mod p dans le corps résiduel en p.
+
+Alors on peut se demander quand est-ce que ces valeurs sont simultanément prises par une forme quadratique donnée, comme la fonction x^2 sur Spec Z, et plus généralement quelles formes quadratiques vont simultanément les représenter. Tu me diras pourquoi de telles questions ? La première revient à se demander si la fonction x^2 étant donnée, on pourra résoudre simultanément m^2 = p au point q ainsi que n^2 = q au point p. La seconde ressemble beaucoup à un problème d'interpolation : on cherche les formes quadratiques qui en deux points donnés prennent simultanément des valeurs données. C'est un peu le même genre de questions qu'on se pose sur R ou C lorsqu'on se demande quelles coniques passent par deux points, sauf que la question étant moins difficile on arrive rapidement au cas des courbes de degré supérieur.
+
+La réciprocité quadratique concerne la première question et décrit les corrélations de la forme quadratique x^2 : si l'on se donne un couple de points (p,q), alors on peut regarder la corrélation (p = m^2 mod q) et (q = n^2 mod p) : le résultat ne dépend que de leurs résidus modulo 4 et les points sont anti-corrélés ssi p=q=-1 mod 4.
+
+5) Fibrés tautologiques
+
+Fibré des courbes elliptiques E1 :
+
+L'équation y^2=x^3+ax+b, définit une sous-variété algébrique E1 de dimension 3 dans l'espace affine C^4_{x,y,a,b}. Sa projection sur le plan C^2_{a,b} a pour fibres des cubiques du plan C^2_{x,y} écrites sous forme de Weierstrass, dont le discriminant Delta = (a/3)^3+(b/2)^2 qui sont lisses au dessus de Delta=/=0.
+
+Le plan C_{a,b} est soumis à l'action quasi-homogène de t dans C^* qui envoie (a,b) sur (t^4a, t^6b) tout en préservant le lieu discriminantal Z(Delta) et le quotient vaut la courbe modulaire M. Cette action peut être prolongée à C^4 par (t^3y, t^2x, t^4a, t^6b) de manière à préserver E1 : on en déduit après passage au quotient le fibré tautologique en courbes elliptiques sur la surface modulaire.
+
+Remarques : D'abord je ne sais pas si, pour des raisons de bonne définitions, il vaut pieux se restreindre au complémentaire du discriminant avant de quotienter par l'action quasi homogène. Ensuite tu m'avais fait remarquer au cours d'une discussions que la paramétrisation des orbites de C_{a,b} pour l'action quasi-homogène (t^4a, t^6b) qui apparaissait en considérant l'isomorphisme des courbes elliptiques n'est pas minimale, et on s'était demandé "pourquoi". On voit ici que (t^3y, t^2x, t^4a, t^6b) est minimale : cela "répond-t-il au pourquoi" ?
+
+Fibré des ellipses E0 :
+
+Considérons désormais l'équation quasi-homogène z^2 = Q(x,y) où Q(x,y) = lx^2 + mxy + ry^2 forme quadratique binaire à coefficients réels qui définit une sous-variété E0 de l'espace R^6_{x,y,z;l,m,r}. La projection sur l'espace R_{l,m,r} a pour fibres des quadriques homogènes dont les projectivisés dans le plan des variables (x:y:z), c'est à dire considérées modulo l'action (quasi-)homogène de t dans R^* par t(x,y,z) dans les fibres, sont des coniques de discriminant Delta = m^2-4lr.
+
+L'action homogène de t dans R^* sur la base R^3 envoyant l,m,r sur t^2(l,m,r) préserve le discriminant, et le quotient du cône convexe Delta < 0 par cette action s'identifie à hyperboloïde à 2 nappes Delta = -1. Le groupe PSL_2(Z) agit également sur l'espace R^3 = sl_2(R) par conjugaison, en préservant le discriminant, et donc sur cet hyperboloïde. Le quotient du cone Delta < 0 par ces deux actions vaut deux copies de l'orbifold modulaire.
+
+Ces actions se prolongent toutes deux à l'espace R^6 en préservant E0 : on a d'une part l'action quasi-homogène donnée par (tx,ty,tz ; t^2l,t^2m,t^2r) et d'autre part celle de PSL_2(Z) qui change les variables (x:y:1) tout en conjuguant le triplet (l,m,r) interprété comme matrice de sl_2(R). Le quotient de E0 par ces actions donne le fibré tautologique en ellipses au dessus de la surface modulaire.
+
+Conclusion :
+
+On en déduit deux fibrés tautologiques sur la surface modulaire, celui en courbes elliptiques et celui en ellipses du plan affine modulo changement de variables entières (ce dernier n'est en fait rien d'autre qu'une reformulation de l'espace symétrique de SL_2(R) qui s'identifie à l'espace H de toutes les ellipses, quotienté par SL_2(Z), et il n'a peut être pas grand intérêt).
+
+En tout cas on peut extraire de ces variétés algébriques E1 et E0 essentiellement tous les fibrés naturels que l'on veut, sur le plan hyperbolique, sur son tangent PSL_2(R), sur la surface modulaire M = H/PSL_2(Z), ou sur son tangent TM = PSL_2(R)/PSL_2(Z), et les fibres seront tantôt des courbes elliptiques.
+
+La dynamique se voit bien dans E0, car tout est lié au groupe de Lie SL_2(R) et à son algèbre de Lie, par exemple le flot hyperbolique s'exprime très bien par des formules. C'est aussi là qu'on peut penser à Poncelet (cf §6). d'un autre côté tout ce qui a trait à la topologie des tresses, des fibrés en tores sur le cercle (sur lesquels on sait parler de la signature, de la forme d'enlacement et caetera) se trouve du côté E1.
+
+Comprendre les rapports entre ces deux fibrés tautologiques est je pense fondamentale. C'est aussi une façon de reformuler en termes d'équations, les questions que j'ai posées concernant le lien entre les tores troués hyperboliques et les tores plats.
+
+6) Poncelet comme loi de composition ?
+
+Considérons deux coniques du plan réel données par des formes quadratiques binaires définies F1(x,y)=1 et F2(x,y)=1. Cette fois on considère la paire modulo transformations linéaires SL_2(R). Par la construction de Poncelet, on en déduit une cubique munie d'une translation.
+
+Une cubique munie d'une direction c'est un réseau de C modulo R^* donc un point dans le tangent unitaire à l'orbifold modulaire, et si l'on se donne la longueur de la translation on a un élément du tangent à l'orbifold modulaire, donc une géodésique du plan hyperbolique munie en plus d'une longueur de translation, c'est à dire un élément de PSL_2(R).
+
+J'aimerai comprendre cette "loi de composition", d'abord comprendre précisément sur quel ensemble elle est bien définie, quelle est l'image et quelles sont les structures préservées, ensuite j'aimerai la voire géométriquement en termes de la surface modulaire, des géodésiques, de PSL_2(R).
+
+Je ne prétends pas quelle ait un quelconque rapport avec la composition de Gauss (mais on ne sait jamais).
+
+7) Brouillon sur le calcul du discriminant
+
+Soit f : X --> Y une application différentiable entre deux variétés différentielles. Un point x à la source est singulier si la différentielle de f n'y est pas de rang maximal. Précisément, on peut considérer les sous variétés J_r(f) de X localement définies par l'annulation des mineurs de rang r d'une matrice jacobienne quelconque pour df.
+
+Cela définit une stratification de X par sous variétés "de plus en plus singulières". La plus petite J_1(f) correspond au lieu très singulier df(x) = 0, et la plus grande non triviale est J_m(f) avec m = max{dim X, dim Y} définit l'ensemble de tous les points singuliers. Pour n > m on a J_m(f) = X.
+
+Une valeur y dans Y est singulière si elle admet une pré-image qui est un point singulier, c'est à dire qu'elle est dans l'image par f de la sous variété J_m(f). L'ensemble des valeurs singulières forme le lieu discriminantal de f. Un niveau f = y de la fonction f est une sous variété lisse de X ssi y est une valeur régulière ie non singulière.
+
+Si y est une valeur singulière, les points singuliers de la sous variété f = y sont ceux en lesquels df(x) n'est pas de rang maximal. Par exemple, les points singuliers de la courbe définie comme niveau d'annulation de la fonction P_{a,b}(x,y) = y^2-(x^3+ax+b) sont ceux en lesquels la différentielle dP(x,y) = 2ydy-(3x^2+a)dx s'annule. Ce sont donc les solutions de dP(x,y)=0 et P(x,y)=0.
+
+Or [dP(x,y) = 0 <=> y = 0 = (3x^2+a)] donc [dP = 0 et P = 0] <=> a/3 = -x^2 et b/2 = x^3 => (a/3)^2+(b/2)^2=0. On en déduit que si Delta = (a/3)^2+(b/2)^2 ne s'annule pas alors la courbe P(x,y)=0 est lisse ; s'il s'annule, elle admet des points singuliers dans une clôture algébrique.
+
+
+%%%%%% Mail de Patrick du 03/10/2019 objet "Eléments nuls" %%%%%%
+
+Cher Christopher,
+
+On n'a besoin d'aucune hypothèse de Noetheriannité pour démontrer que :
+
+PROP : Soit A un anneau commutatif et M un A-module. Supposons que l'élément m de M est non-nul. Alors l'un de ses localisés en un idéal maximal de A est non-nul.
+
+PREUVE : Notons par J l'annulateur de m, c'est-à-dire l'ensemble des éléments a de A tels que a m = 0. C'est un idéal de A. Le fait que m soit non-nul équivaut au fait que 1 n'est pas dans J, donc que J est différent de A (je dirai qu'il s'agit d'un idéal strict).
+
+Notons que par définition, un anneau commutatif n'est pas réduit à un seul élément, c'est-à-dire que l'on suppose que 0 est différent de 1, sans quoi tout ce qu'on dit tombe à l'0 = tombe à l'1 :)
+
+Donc, comme tout idéal strict de A, J est contenu dans un idéal P de A maximal pour l'inclusion (cela utilise le lemme de Zorn sur l'ensemble partiellement ordonné par l'inclusion de tous les idéaux stricts de A qui contiennent J). 
+
+C'est un exercice instructif de vérifier qu'un idéal maximal (par définition strict) est nécessairement premier. On va l'utiliser sous peu. 
+
+Revenons à P contenu précédemment. Je prétends que le localisé de m en P est non-nul. Ce localisé vit dans le localisé de M en P, qui est par définition le module de quotients (A-P)^{-1} M (j'ai noté par A-P la différence des deux ensembles). 
+
+C'est ici qu'on utilise le fait que P est premier : cela équivaut à dire que A-P est multiplicativement clos (donc un monoïde pour la multiplication, vu que 1 est dedans). La définition générale de la localisation est celle des modules de fractions S^{-1} M, où S est un sous-monoïde multiplicatif de A vu comme monoïde multiplicatif. 
+
+On va raisonner par l'absurde, en supposant que le localisé de m en P est nul. Par la définition de (A-P)^{-1} M, cela signifie qu'il existe un élément s de A-P tel que s m = 0. Donc s appartient à l'annulateur J de m dans A. Comme J est inclus dans P par construction de P, on déduit que s appartient à la fois à P et à A-P, ce qui est contradictoire. 
+
+*************************************
+
+Ce que la preuve précédente nous dit est qu'en fait les localisés de m en les idéaux premiers contenant J sont tous non-nuls. Ces idéaux premiers sont les points du spectre de A/J, qui est un sous-schéma du spectre de A. C'est un exercice de démontrer que tous les autres localisés en des idéaux premiers de A sont nuls. D'où le sens géométrique de l'annulateur J de m dans A : c'est un idéal de définition du support de m, c'est-à-dire de l'ensemble des points du spectre de A en lesquels les germes de m sont non-nuls. C'est à cette idée que correspond le fait de localiser un élément m de M en un idéal premier : m est pensé comme une section d'un ``fibré'' et son localisé en un point est le germe de la section en ce point. Tu noteras que nous n'avons à aucun moment évalué au point (en quotientant par P, ce qui en arithmétique se manifeste par exemple en réduisant modulo p), nous avons juste regardé des germes au voisinage des points. 
+
+Dis-moi s'il reste quelque chose qui n'est pas clair. 
+
+Bonne soirée, 
+
+Patrick
+
+
+\chapter*{20/01/2021 : Détente circulaire}
+
+Bonjour à toutes et à tous !
+
+Je remettrais ça volontiers, et je peux parler (pour rattraper cette catastrophe, mais mieux vaut attendre après le 7 février).
+
+Merci Patrick pour la référence. Cela permet de mettre un nom sur une des choses que j'ai péniblement essayé d'expliquer : le théorème de Beecroft.
+
+Voici un bref récapitulatif de ce que j'aurai voulu dire. J'espérais que ça en inspire certains ou certaines certaines pour des oeuvres de street art avec les Badernes d’Apollonius, à regarder tout ça dans l'espace des cercles, puis du point de vue infinitésimal (quand quatre cercles coalescent en un point), à lire la correspondance de Descartes, ou à chercher des analogues au théorèmes de Descartes en géométrie sphérique, hyperbolique, tropicale...
+
+\section*{1) Quadruplets cartésiens en géométrie conforme}
+
+On appellera quadruplet de Descartes dans une surface, quatre disques d'intérieurs disjoints et deux à deux tangents en des points distincts.
+
+Dans $\C\P^1$, le groupe de Möbius $\PGL_2(C)$ agit librement et transitivement sur les quadruplets cartésiens, en particulier il n'y a qu'un seul quadruplet cartésien à transformation conforme près.
+
+Les cercles circonscrits aux points de tangence trois à trois forment une nouvelle configuration de Descartes qui est lui est duale au sens où :
+\begin{itemize}
+    \item les cercles de l'une sont orthogonaux ou disjoints à ceux de l'autre,
+    \item et l'opération "prendre les cercles circonscrits" est involutive.
+\end{itemize}
+
+Ce duo de paires de configurations de Descartes (qui est unique à transformations conformes près) peut se visualiser en prenant les cercles inscrits à deux tétraèdres sphériques réguliers qui sont duaux, au sens où ils définissent des triangulations duales de la sphère.
+
+On trouve des images de cette configuration sur wikipédia ou qui peuvent aider à visualiser.
+
+\section*{2) Le théorème de Descartes en géométrie euclidienne}
+
+Pour un quadruplet de Descartes du plan euclidien, la somme-des-courbures au carré = deux fois somme des carrés des courbures.
+
+En formules, notant $c_j = 1/r_j$ est la courbure du cercle $C_j$ on a :
+
+$$(c_1 + c_2 + c_3 + c_4)^2 = 2\times (c_1^2 + c_2^2 + c_3^2 + c_4^2).$$
+
+J'ai une demi preuve qui consiste à appliquer la formule de Héron dans les quatre cercles de la configuration duale, pour montrer que la somme-des-courbures au carré est la même pour une configuration et sa duale.
+
+Il reste à identifier la somme des carrés des courbures pour chacune des deux configurations et le tour est joué, mais je n'ai pas trouvé (ou suffisamment cherché) une façon élégante de le faire.
+
+Un rapide coup d'oeil sur le net montre qu'il existe des preuves très calculatoires, mais j'en veux une sans trop de trigonométrie, et qui utilise la symétrie d'une configuration et de sa duale.
+
+Il semble que la lettre de Descartes contienne sa preuve.
+
+\begin{remark}
+Je pense que le théorème doit avoir une formulation très symétrique en terme des angles des deux tétraèdres duaux (qui cette fois sont dans le plan), j'imagine des formules comme celles de Thurston pour les angles d'un triangle sphérique et le triangle dual. (Il doit exister un théorème de Descartes sur une sphère ou un le plan hyperbolique.)
+
+A un moment je pensais qu'on pourrait peut être le lier au birapport, mais la première partie suggère fortement que c'est impossible.
+\end{remark}
+
+\section*{3) L'ARiThmét(r)ique de la Baderne d'Apollonius}
+
+Si l'on part d'une configuration de Descartes, et que l'on ajoute récursivement des disques tangents dans chaque espace triangulaire formé par trois disques tangents, on obtient à la limite une baderne d'Appolonius qui peut être un challenge de street art.
+
+A transformation conforme près il n'y en a qu'une seule,en voici une. On envoie l'un ds disques sur l'hémisphère sud. Il reste l'hémisphère nord que l'on identifie au plan hyperbolique, et pour chaque point rationnel $p/q$ dans le bord, on ajoute un disque horocyclique tangent à $p/q$ et de diamètre $1/q^2$. C'est le circle packing de Ford.
+
+Considérons une baderne d’Apollonius euclidienne : le théorème de Descartes entraîne que si l'on décore les cercles par les carrés des courbures, alors dès que $4$ cercles en configurations cartésienne ont des courbures entières (par exemple ceux dont on est parti pour commencer la construction), alors tous les autres cercles ont des courbures entières.
+
+On peut remplacer entière par n'importe quel anneau, et ce qui excite les arithméticiens c'est de savoir : quelles courbures peuvent apparaître dans une baderde d'Appollonius entière ?
+
+(Ce qui m'excite c'est de faire un lien entre les relations de Descartes, de Héron et de Markov. J'ai "ce qu'il faut" pour les deux dernières, et avoir une preuve de Descartes qui repose seulement sur Héron suggérerait une manière de lier les deux premières.)
+
+amitiés, christopher
+
+\paragraph{PS.} Pour quelqu'un qui aime interragir, c'est un comble que je m'exprime bien plus clairement à l'écrit qu'à l'oral (d'ailleurs ça n'a pas toujours été le cas) mais en tout cas pardon si la promenade était obscure :(
+
+Peut être qu'une solution à mes bafouillements serait d'envoyer de tels résumés avant l'exposé ? Et que viennent celles et ceux qui veulent que je le lise tout en dessinant ? Je ne sais pas...
+
+
+
+\chapter*{21/01/2021 : L'espace des hypersphères de la sphère conforme}
+
+J'ai repensé aux explications de Bruno pendant l'exposé, sur le coup elles me sont passées par dessus la tête mais elles m'ont rappelé juste après une superbe discussion avec Filipe pendant le goutelas. Ce qui est drôle c'est que ça fait le rapprochement entre certains objets au coeur de ma thèse (les géodésiques du plan hyperbolique) et d'autres au coeur de celle de Filipe (les cercles dans la sphère de dimension deux).
+
+\section*{I] Les hypersphères $\S^0$ de la sphère $\S^1$}
+
+\subsection*{I.1) L'espace}
+
+Pensons au modèle projectif, nommé d'après Cayley-Klein, pour le plan hyperbolique. C'est un disque $\D^2$ dans $\R\P^2$ dont le bord est (une conique donc) un cercle $\S^1$. On peut voir $\R\P^2$ comme le projectifié de $(\R^3, \langle,\rangle)$ avec la métrique Lorentzienne $\langle p,q \rangle$ de signature $(1,2)$, le disque $\D^2$ est la projection de l'hyperboloide $\H^2$ des éléments de norme $1$ tandis que son bord $\S^1$ est la projection du cone isotrope pour la forme quadratique.
+
+On peut identifier ce $(\R^3, \langle,\rangle)$ avec l'algèbre de Lie $\So(1,2) \simeq \Sl_2(\R)$ des matrices réelles de trace nulle munie de la forme quadratique déterminant $\det(a) = -\tr(a^2)/2$. On aurait également pu travailler avec l'algèbre de Lie des matrices symétriques, et elles sont toutes deux isomorphes à l'algèbre de Lie des formes quadratiques binaires réelles $ax^2+bxy+cy^2$ munies du crochet de Poisson mais je préfère le modèle $\Sl_2(R)$.
+
+L'espace des hypersphères $\S^0$ de $\S^1$ correspond à l'espace des géodésiques du plan hyperbolique (de même les hypersphères orientées sont les géodésiques orientées). Une hypersphère correspond à un point du plan projectif $\R\P^2$ à l'extérieur de $\D^2$, donc du projectifié de l'hyperboloide des éléments de $\det = -1$ dans $\sl_2(\R)$.  De manière terre à terre, on trace les tangentes à la conique $\S^1$ dans $\R\P^2$ aux points de l'hypersphère $\S^0$, elle s’intersectent un point. Réciproquement un point s’appuie sur un cone tangent à $\S^1$ en deux point qui en forment une hypersphère $\S^0$.
+
+De manière plus savante, une sphère $\S^0$ définit une droite de $\R\P^2$ qui intersecte le disque $\D^2$ en une géodésique hyperbolique, et la correspondance susmentionnée correspond à la polarité entre les points et les droites de $\R\P^2$ par rapport à la conique $\S^1$, ici restreinte aux droites qui intersectent la conique et aux points qui sont à l'extérieur.
+
+Pour penser aux géodésiques orientées en termes de points il faut prendre un revêtement double de l'extérieur de la conique (le complémentaire de l'adhérence du disque $\D^2$) dans le plan projectif $\R\P^2$, ce qui se voit en prenant le complémentaire de deux disques fermés et antipodiques dans la sphère $\S^2$. Autrement dit plutôt que projectifier l'espace $\R^3 = \sl_2(\R)$ en considérant l'espace des droites, on aurait pu le "sphériser" en considérant l'espace des demi-droites.
+
+\subsection*{I.2) Hypersphères tangentes}
+
+Dire que deux hypersphères $S_p$ et $S_q$ sont tangentes (ont un point $t$ en commun) signifie la droite qui rejoint les points polaires $p$ et $q$ est tangente au cercle $S^1$ (le point de tangence sera alors $t$ bien évidemment). Cela veut dire que les points $p$ et $q$ engendrent dans $\R^3 = \sl_2(\R)$ un plan sur lequel la restriction de la forme det est dégénérée, ou encore si on les choisi de norme $-1$ que leur somme est dans le cone, donc un vecteur isotrope. Par conséquent, un triplet d'hypersphères $S_p, S_q, S_r$ deux à deux tangentes en des points distincts correspond à un triangle circonstrict au cercle $\S^1$.
+
+La même chose vaut pour les hypersphères orientées en supposant que les orientations s'opposent aux points de tangence, on considère les bords d'intervalles $\D^1$ dans $\S^1$ qui sont orientés disjoints et tangents. Le triangle polaire est alors naturellement un triangle de la sphère $\S^2$, revêtement double de $\R\P^2$ qui est circonscrit à une seule composante $\S^1$ de la conique relevée.
+
+Proposition évidente : Si deux hypersphères $S_p$ et $S_q$ de $\S^1$ sont tangentes en un seul point, alors il existe une unique troisième hypersphère qui est tangente aux deux première. Preuve : étant donné deux points $p, q$ à l'extérieur de la conique tel que la droite $(pq)$ soit tangente à la conique, elles définissent un unique troisième point $r$ à l'intersection des deux autres tangentes à la conique passant par $p$ et $q$.
+
+A nouveau on a un énoncé similaire pour les hypersphères orientées et les triangles dans la sphère $\S^2$.
+
+Modulo les transformations du plan projectif qui préservent la conique $\S^1$, c'est à dire $\PGL_2(\R)$, il n'y a qu'une seul tel triplet d'hypersphères tangentes, et modulo $\PSL_2(\R)$ il y a deux triplets d'hypersphères orientées tangentes, qui diffèrent par l'orientation du triangle polaire.
+
+\subsection*{I.3) Hypersphères orthogonales}
+
+Maintenant qu'est ce que ça veut dire que les hypersphères $S_p$ et $S_{p'}$ s'intersectent orthogonalement ? Difficile à dire parce qu'elles ne s'intersectent pas... En revanche on peut déclarer que cela correspond à l'orthogonalité des droites qu'elles définissent (ie des géodésiques hyperboliques, en particulier les sphères $S_p$ et $S_{p'}$ sont enlacées dans $\S_1$). Cela revient à dire que si $L_p$ dénote la droite joignant les deux points de $S_p$ alors sa polaire p appartient à $L_{p'}$ et inversement. On peut aussi dire que le birapport des $4$ points $S_p \cup S_{p'}$ vaut $-1$, c'est à dire qu'ils sont en rapport anharmonique. Enfin on peut dire que $p$ et $p'$ se relèvent dans $\R^3 = \sl_2(\R)$ en des vecteurs orthogonaux pour la forme Lorentzienne déterminant $\det(p+p')-\det(p)-\det(p') = 2 \langle p\mid q \rangle = 0$. C'est pas génial ?!
+
+\paragraph{Théorème (facile).} Si on a une configuration de trois hypersphères $S_p, S_q, S_r$ orientées de sorte à border des disques disjoints, et deux à deux tangentes en trois points distincts, alors il existe une unique configuration duale $S_{p'}, S_{q'}, S_{r'}$ et les $3+3$ points de tangences forment un hexagone (qui modulo transformations de la droite projective n'est pas n'importe quoi : c'est décrit par les valeurs des birapports).
+
+
+\section*{II] Les hypersphères $\S^1$ de la sphère $\S^2$}
+
+On fait tout pareil...
+
+\subsection*{II.1) L'espace}
+
+On consièdère désormais la sphère $\S^2$, bord du modèle de la boule $\B^3$ pour l'espace hyperbolique, qui dans le modèle de Cayley-Klein se trouve dans l'espace projectif $\R\P^3$. Précisément ce $\S^2$ est une quadrique, c'est le projectifié du cone isotrope pour la métrique Lorentzienne de signature $(1,3)$, tandis que la boule $\B^3$ est le projectifié de l'hyperboloide à deux nappes $\H^3$ des éléments de norme $1$.
+
+\begin{remark}
+Dans le plan projectif réel, toutes les coniques non dégénérées sont projectivement équivalentes, en particulier leur topologie (du lieu réel) est la même, celle d'un cercle. Cela revient à dire que toutes les formes quadratiques non dégénérées indéfinies sur $\R^3$ sont, quitte à en changer le signe, congruentes (cad équivalentes modulo changement de base) et caractérisées par leur signature $(1,2)$.
+
+Une forme quadratique réelle indéfinie non dégénérée de rang $4$ a pour signature $(2,2)$ ou $(1,3)$, quitte à changer son signe, et les projectifiés de leurs cones isotropes donnent respectivement des tores et des sphères. Dans l'espace projectif réel il y a donc deux orbites de quadriques non dégénérées sous l'action du groupe projectif $\PGL_3(\R)$, qui sont différentiées par leur types topologiques : des sphères et des tores. Nous avons une sphère. 
+
+Notons qu'après l'opération de sphérisation (plutôt que projectification), les quadriques de $\S^3$ viennent avec des orientations naturelles, et là on peut distinguer les sphérisation des cones de formes de signatures $(1,3)$ et $(3,1)$ sous l'action du groupe $\PSL_3(\R)$.
+\end{remark}
+
+Notons que dans le groupe $\PSL_3(\R)$ des transformations de l'espace projectif qui préservent l'orientation, le sous groupe de celles qui préservent la quadrique $\S^2$ ainsi que son orientation est isomorphe à $\SO^+(1,3) = \PSL_2(\C)$ (on peut également dire que c'est le sous groupe de $\PGL_3(\R)$ qui préserve l'orientation de la direction temporelle (qui n'inverse pas le cone de lumière, ou les nappes de l'hyperboloide $\det = 1$), ainsi que $\S^2$ et son orientation.) Ce stabilisateur $\PSL_2(\C)$ est également le groupe des isométries de la boule hyperbolique.
+
+On peut identifier notre espace de Lorentz $(\R^4, \langle,\rangle)$ avec l'espace des matrices hermitiennes muni de la forme quadratique déterminant $\det(a)$. J'aurai préfèré un modèle donné par une algèbre de Lie réelle d'un sous groupe de $\PSL_2(\C)$ munie de sa forme de Killing, mais il n'y a pas d'algèbre de Lie dimension $4$ dont la forme de Killing soit non dégénérée (ie semi-simple).
+
+L'espace des hypersphères (orientées) de $\S^2$ correspond à l'espace des cercles (orientés) dans $\S^2$. Une hypersphère correspond à un point de l'espace projectif $\R\P^3$ à l'extérieur de $\B^3$, donc du projectifié de l'hyperboloide des éléments de $\det = -1$ dans $\R^4$. De manière terre à terre, on trace les tangentes à la quadrique $\S^2$ dans $\R\P^3$ aux points de l'hypersphère $\S^1$, elle s'intersectent en un point. Réciproquement un point est à la base d'un cone tangent à $\S^2$ en un cercle $\S^1$.
+
+De manière plus savante, une sphère $\S^1$ définit un hyperplan de $\R\P^3$ qui intersecte la boule $\B^3$ en un hyperplan hyperbolique, et la correspondance susmentionnée correspond à la polarité entre les points et les hyperplans de $\R\P^3$ par rapport à la quadrique $\S^2$, ici restreinte aux hyperplans qui intersectent la quadrique et aux points qui sont à l'extérieur.
+
+Pour penser aux cercles orientées en termes de points il faut prendre un revêtement double de l'extérieur de la quadrique (le complémentaire de l'adhérence de la boule $\B^3$) de l'espace projectif $\R\P^3$, ce qui se voit en prenant le complémentaire de deux boules fermés et antipodiques dans la sphère $\S^3$. Autrement dit plutôt que projectifier l'espace $\R^4$ en considérant l'espace des droites, on le "sphérise" en considérant l'espace des demi-droites. 
+
+\paragraph{Remarque (structure de groupe sur les cercles orientés).}
+Notons que l'espace des cercles orientés est donc un groupe ! Mais bien sur ! Si à un cercle $\S^1$ dans $\S^2$ on associe la rotation de $\S^2$ qui se restreint en une rotation du cercle $\S^1$ d'angle proportionel à son rayon, le coefficient de proportionnalité étant choisi de telle sorte qu'un grand cercle corresponde à un demi-tour, alors cela définit un morphisme de notre groupe vers $\SO(3)$ dont le noyau est $\Z/2$. 
+
+Topologiquement cette sphère $\S^3$ est obtenue en prenant le revêtement double du complémetaire de la boule $\H^3$ dans $\R\P^3$, pour obtenir le complémentaire de deux boules dans $\S^3$, puis en contractant chacune des deux composantes de bords (des sphères $\S^2$ correspondant aux cercles de rayon nul, qui donnent des rotations d'angle nul), sur un point.
+
+
+\subsection*{II.2) Cercles tangents}
+
+Deux cercles $C_p$ et $C_q$ sont tangents (ont un point t en commun) lorsque la droite projective qui rejoint les points polaires $p$ et $q$ est tangente à la quadrique $\S^2$, le point de tangence sera alors $t$ bien évidemment. (Cela veut dire que les points $p$ et $q$ engendrent dans $\R^4$ un plan sur lequel la restriction de la forme $\det$ est dégénérée.) 
+
+De même trois cercles tangents en des points distincts lorsque leurs points polaires définissent un triangle non dégénéré dont chaque segement est tangent à la quadrique (ce qui est plus fort que de dire que le plan qui les contient est tangent à la quadrique). Enfin, un quadruplet de cercle $C_p, C_q, C_r, C_s$ tangent en des points distincts correspond à un tétraèdre (non dégénéré) circonstrict à la quadrique $\S^2$.
+
+La même chose vaut pour les cercles orientées en supposant que les orientations s'opposent aux points de tangence, on considère les bords de disques $\D^2$ dans $\S^2$ qui sont orientés, disjoints et tangents. Le tétraèdre polaire est alors naturellement un tétrèdre dans la sphère $\S^3$, revêtement double de $\R\P^3$ qui est circonscrit à une seule composante du relevé de la quadrique $\S^2$.
+
+\begin{proposition}
+Soit $C_p$ un disque non réduit à un point de $\S^2$. L'ensemble des disques de $\S^2$ qui lui sont disjoints et tangents est un cône dans l'espace des cercles. Dans $\R\P^3\setminus \H^3$ c'est le cone centré en $p$ tangent à la quadrique $\S^2$.
+\end{proposition}
+
+\begin{corollary} Si trois disques $C_p, C_q, C_r$ disjoints de $\S^2$ sont deux à deux tangents en trois points distincts, alors il existe exactement deux quatrièmes disque $C_s$ et $C_t$ qui sont disjoints et chacun disjoints et tangents aux trois premiers. 
+\end{corollary}
+
+\begin{proof}
+Il s'agit de montrer qu'étant donné trois points $p, q, r$ à l'extérieur de la quadrique tels que les côtés du triangle $(pqr)$ sont tangents à la quadrique, on peut compléter ce triangle en exactement deux tétraèdres $(pqrt)$ et $(pqrt)$ qui sont circonscrit à la quadrique. Les points $s$ et $t$ doivent donc se trouver à l'intersection des trois cones tangents à la conique passant par $p, q et r$. Chaque paire de cones définit un cercle, et on cherche l'intersection de trois cercles $\Gamma_{pq}, \Gamma_{qr}, \Gamma_{rp}$ dans $\R\P^3$. D'après l'hypothèse de tangence des cercles $C_p, C_q, C_r$, les intersections des cercles $\Gamma_{ij}$ sont deux à deux non vides et il suffit de se trouver à l'intersection de deux des cercles $\Gamma_{}ij$ pour être sur le troisième également, autrement dit ils snot concourants et ce en exactement deux points.
+\end{proof}
+
+On appellera quadruplet de Descartes dans $\S^2$, quatre disques d'intérieurs disjoints et deux à deux tangents en des points distincts.
+
+Modulo les transformations de l'espace projectif qui préservent la quadrique $\S^2$, c'est à dire $\PSL_2(\C)$, il n'y a qu'un seul tel quadruplet de disques tangents, et modulo $\PSL_2(\C)$ il y a deux quadruplets de cercles orientées tangents, qui diffèrent par l'orientation du tétraèdre polaire.
+
+\subsection*{II.3) Cercles orthogonaux et configuration duale}
+
+Deux cercles $C_p$ et $C_{p'}$ s'intersectent orthogonalement ssi le point $p'$ appartient au plan projectif contenant $C_{p}$ ou inversement, ssi $p$ et $p'$ se relèvent dans $R^4$ (matrices hermitiennes avec le déterminant) en des vecteurs orthogonaux pour la forme Lorentzienne déterminant $\det(p+p')-\det(p)-\det(p') = 2 \langle p|q \rangle = 0$.
+
+\begin{theorem}
+Considérons un quadruplet de cercles dans la quadrique $\S^2$ qui sont en configuration cartésienne, et définissant donc en tout $\binom{4}{2}=6$ points de tangence.
+
+Les $\binom{4}{3}=4$ cercles circonscrits aux points de tangence trois à trois forment une nouvelle configuration de Descartes qui est lui est duale au sens où d'un part les cercles de l'une sont orthogonaux ou disjoints à ceux de l'autre, et d'autre part l'opération "prendre les cercles circonscrits" est involutive.
+\end{theorem}
+
+\begin{proof}
+Il s'agit de prendre le tétraèdre dual.
+\end{proof}
+
+
+Ce duo de paires de configurations de Descartes (qui est unique à transformations conformes près) peut se visualiser en prenant les cercles inscrits à deux tétraèdres sphériques réguliers qui sont duaux, au sens où ils définissent des triangulations duales de la sphère.
+
+\chapter*{31/01/2021 : Réponse à Bruno sur l'espace des cercles de la sphère}
+
+Bonsoir Bruno et Filipe ! Reprenons la réponse de Bruno point par point.
+
+\begin{quote}
+\textit{
+Pour commencer, j'aime bien les coordonnées $(a,b,c)$ dans $\R\times \R^2\times \R$ sur l'espace $E$ des équations de cercles (ou inéquations de disques) $a\lvert x\rvert ^2/2-b.x+c=0$ (ou $\leq 0$).
+%
+Une forme quadratique naturelle est $Q=-(ar)^2$ où $r = 2c/a -|b/a|^2$, de signature $(1,3)$.
+}
+\end{quote}
+
+Allons-y, mettons les équations, il le faudra bien un jour ou l'autre. J'aime bien ces coordonnées, mais je me demandes s'il n'y a pas un coquille, donc je vais les retrouver en repartant le cas plus élémentaire de l'espace des hypersphères $\S^0\subset \S^1$.
+
+\subsection*{Géodésiques hyperboliques et matrices symétriques}
+
+On peut faire correspondre les géodésiques, pensées comme demi-cercles du plan complexe orthogonaux à l'axe réel, aux formes quadratiques binaires réelles $C(x,y) = ax^2+2bxy+cy^2$ de discriminant $\Delta = (2b)^2-4ac = 4$, ou encore aux matrices symétriques de déterminant $-1$:
+\[
+C = 
+\begin{pmatrix}
+a & b\\
+b & c
+\end{pmatrix}
+\quad 
+\mathrm{avec}
+\quad
+C(x,y) = {}^t \! v C v
+\quad 
+\mathrm{pour} 
+\quad
+v = {}^t \! (x,y)
+\]
+de la manière suivante. L'espace des matrices antisymétriques réelles est un $\R^{1,2}$ pour la forme quadratique déterminant et l'hyperboloide à une nappe $\det = -1$ correspond par orthogonalité aux hyperplans qui intersectent l'hyperboloide à une nappe.
+
+En formules dans le modèle du demi-plan hyperbolique $\H \subset \C$, la géodésique qui correspond à $C$ a pour équation $a\lvert z \rvert^2 + 2\Re(\Bar{b}z) + c = 0$ en la variable $z\in \H$. Bien sûr $\Bar{b} = b$ mais c'est pour suggérer la suite. Un tel cercle a pour diamètre la différence des points intersections du cercle avec le cercle réel, c'est à dire la différence des racines de la forme quadratique, soit $$2r = \frac{-2b+\sqrt{\Delta}}{2a} - \frac{-2b-\sqrt{\Delta}}{2a} = \frac{\sqrt{\Delta}}{a}= \frac{2}{a}.$$
+
+Notons que l'égalité $\Delta = (ra)^2$ permet de généraliser la quantité $r$ à une forme quadratique, matrice symétrique, ou équation de cercle $C$ comme tu le suggères (à un facteur $2$ près ? on verra).
+
+\subsection*{Cercles de la droite complexe et matrices hermitiennes}
+
+Je propose donc, suivant ton approche, de prendre les coordonnées $(a,b,c) \in \R \times \C \times \R$, et de faire correspondre l'espace matrices complexes \emph{hermitiennes} de déterminant $-1$ : 
+\[
+C = 
+\begin{pmatrix}
+a & b\\
+\Bar{b} & c
+\end{pmatrix}
+\]
+à celui des cercles du plan complexe $\C$ d'après l'équation $a\lvert z \rvert^2 + 2\Re(\Bar{b}z) + c = 0$. Le terme de gauche de cette équation peut également s'écrire : 
+\[
+C(z,1) = v^* C v
+\quad 
+\mathrm{avec} 
+\quad
+v = {}^t\! (z,1)
+\]
+et dans les coordonnées homogènes sur le plan $(z,w)\in \C^2$ on peut penser à $C$ comme une forme hermitienne sur ce plan d'après la formule $v^* Cv = \Bar{z}az + \Bar{z}bw + \Bar{w}\Bar{b}z + \Bar{w}cw$
+avec $v = (z,w)$ et $v^*$ la transconjuguée. %
+Dans le plan complexe $w=1$, un tel cercle a-t-il pour rayon $r = \sqrt{\Delta}/a$ ?
+%
+En tout cas je suis d'accord avec le fait que le cercle de rayon nul centré à l'infini correspond à la forme $C(z,w)=c\lvert w \rvert ^2$ soit $(a:b:c)= (0:0:1)$.
+
+Ce contexte hermitien généralise donc le précédent, au sens où l'on a complexifié le plan et la droite projective, et on est passé des formes quadratiques aux formes hermitiennes.
+%
+Souvenons nous qu'étant donné trois cercles du plan, on peut toujours en trouver un qui soit orthogonal aux trois, et l'envoyer sur l'axe réel, donc toutes les quantittés ou formules qui font intervenir les équations d'au plus trois cercles peuvent être déduites "par complexification" du cas où les $b$ sont dans $\R$ et les cercles sont des géodésiques hyperboliques, n'est ce pas ? Peut-on formuler mieux ce "principe de complexification" ?
+
+\begin{quote}
+\textit{
+Dans $\Proj(E)$ (ou $\Spher(E)$, son revêtement double pour les disques), Q=0 définit la sphère des "cercles points", y compris $\infty=(0,0,1)$, point à l'infini d'équation $1=0$, et $Q<0$ (qu'on peut normaliser à $Q=-1$) au "vrais cercles" (y compris les droites par le point à l'infini). $Q>0$ est l'espace hyperbolique de dimension $3$.
+}
+\end{quote}
+
+
+L'espace de toutes les matrices complexes hermitiennes est un espace de Lorentz $\R^{1,3}$ pour la forme déterminant. 
+%
+Les cercles de $\S^2 = \C\P^1$ correspondent à la projection des matrices de $\det<0$ qui contient l'hyperboloide à une nappe $\det = -1$ revêtissant deux fois l'espace des cercles non orientés. Ils constituent donc l'extérieur de la quadrique $\S^2$ dans $\R\P^3$ qui correspond à la projection du cone isotrope de la forme déterminant.
+%
+Cette quadrique $\S^2$ correspond également à l'espace des cercles points, dont les équations sont donnée par les (multiples de) formes hermitiennes dégénérées. 
+%
+L'intérieur de la quadrique est la boule hyperbolique $\B^3$, projection des matrices hermitiennes de déterminant $\det > 0$ (on peut référer à ces points comme à des cercles de rayon $\sqrt{\det}/a$ purement imaginaire mais je ne sais pas ce que ça apporte).
+
+\begin{quote}
+\textit{
+Le produit scalaire est $C.C'=ac'+a'c-b.b'$.
+%
+Pour deux cercles $C, C'$, $C.C'=0$ est leur orthogonalité, et pour un cercle-point $X$, $C.X=0$ est l'appartenance de $X$ à $C$. Quant à la tangence, c'est $(C.C')^2=C^2.C'^2$ ($\iff$ matrice de Gram dégénérée) ou en normalisant $C^2=C'^2=-1, C.C'= 1$ pour la tangence extérieure, $-1$ pour l'intérieure dans le cas des disques (et $C \pm C'$ représente le point de tangence).
+}
+\end{quote}
+
+Super ! Je reformule tout ça dans l'espace des formes hermitiennes. Le produit scalaire est :
+\[
+\langle C_1, C_2 \rangle = \frac{1}{2}\left(\det(C_1+C_2)-\det(C_1)-\det(C_2)\right)= \frac{1}{2}\left(C_2 C_1^\# + C_1 C_2^\#\right) = \tr(C_1 C_2^\#)
+\]
+en utilisant les relations $\det(M) = MM^\#$ et $M+M^\# = 2\tr(M)$ avec $C^\#$ la transcomatrice qui satisfait $(AB)^\# = B^\# A^\#$. On retrouve bien le produit scalaire que tu proposes :
+\[
+\langle C_1, C_2 \rangle = \tr(C_1 C_2^\#) = a_1 c_2 - 2\Re(b_1 \Bar{b}_2)+ c_1 a_2.
+\]
+%
+Mon précédent mail donne une description de la tangence et de l'orthogonalité géométrique en terme de cones tangents à la quadrique $\S^2$ et de la dualité par rapports à cette quadrique.
+
+\paragraph{Question.}
+Comment interpréter les "cosinus" : \[\cos(C_1,C_2) = \frac{\langle C_1,  C_2 \rangle}{\sqrt{\langle C_1,  C_1 \rangle \langle C_2,  C_2 \rangle}}\] 
+en termes de géométrie des cercles euclidiens ?
+%
+On a bien $C_1 \perp C_2 \iff \cos(C_1,C_2)=0$ et d'après ce que tu dis sur la matrice de Gram on aurait $C_1$ et $C_2$ tangents $\iff \cos(C_1,C_2)=1$.
+%
+Est ce que ce cosinus mesure l'angle euclidien entre les cercles du plan complexe ?
+
+
+Si l'interprétation du cosinus est vraie on récupère à la fois l'orthogonalité des cercles ainsi que leur tangence. L'appartenance évoque plutôt de la tangence qu'à de l'orthogonalité, mais peu importe : les deux équations coincident lorsque l'un des cercles est un point.
+%
+Je suis d'accord qu'avec la normalisation $\langle C, C \rangle = -1$ on a bien la condition de tangence donnée par $\langle C_1,C_1 \rangle = \pm 1$ selon que la tangence soit intérieure ou extérieure, et que la projectification (ou normalisation) de la quantité $C_1 \pm C_2$ retrouve le (représentant normé du) point de tangence.
+
+\begin{quote}
+\textit{
+Dans un premier temps ça montre que la matrice de Gram pour $4$ cercles extérieurement tangents est à diagonale de -1, avec des 1 partout ailleurs $(-2I_4+J_4)$. Son spectre est $(2,-2,-2,-2)$. Et comme $PO(1,3)=O(1,3)/\pm1$ est exactement le groupe des transformations conformes (directes et indirectes), ça montre que la configuration est unique à transformation conforme près.
+}
+\end{quote}
+
+Je suis d'accord avec la reformulation de la configuration de Descartes en termes de matrice de Gram $-2I_4+J_4$, ainsi que du calcul $-2\times (1,1,1,1)+(4,0,0,0) = (2,-2,-2,-2)$ pour son spectre (quand deux endomorphismes commutent, chacun préserve les sous espaces propres de l'autre, et les valeurs propres sur chaque espace se combinent comme des scalaires).
+
+Ah ! Et c'est ainsi ça que tu retrouves l'unicité de la configuration de $4$ cercles tangents ! Le groupe d'isométries de cette forme de Gram est précisément le groupe des transformations de l'espace dans lequel on se trouve à savoir $\operatorname{PO}(1,3)$ (naturellement isormorphe au groupe des transformations conformes). Pas mal du tout !
+
+\begin{quote}
+\textit{
+La formule de Descartes revient à montrer que les $\infty.C_i=a_i$, $i=1,2,3,4$ vérifient $(\sum_i a_i)^2=2\sum_i a_i^2$ soit encore que l'application $v \mapsto \sum_i (v.C_i) C_i$  est conforme dans $E$ i.e. dans $GO(1,3)$. Ca vient après calcul de ce que $-2I_4+J_4$ a son carré scalaire (cf le spectre plus haut).
+}
+\end{quote}
+
+Alors tu sous entends que $\langle \infty , C \rangle = 1 \times a$ est (proportionnel à) la courbure du cercle d'équation normalisée $C = (a,b,c)$ dans le plan complexe ayant pour $\infty$ le cercle point à l'infini, et c'est effectivement cohérent avec la formule plus haut pour le rayon d'un cercle d'équation quelconque : $$(ra)^2 =  \Delta = -4\det(C).$$ 
+
+\textbf{
+On peut donc reformuler Descartes comme l'égalité entre le carré de la norme du vecteur $\infty$ décomposé dans la base des $C_j$ de $\R^{1,3}$, soit $\sum(\langle \infty , C_j \rangle)^2$ 
+%
+% termes des quantités $1/r_j = a_j/\sqrt{\Delta_j}=\frac{\langle \infty , C_j \rangle}{\langle C_j , C_j \rangle}$.
+%
+Et ensuite, coup de baguette magique, il suffit de prouver que la transformation de l'espace des cercles l'hyperboloide $E\to E$ définie par $v \mapsto \sum_i (v.C_i) C_i$ est conforme, c'est à dire respecte les 
+}
+
+\begin{quote}
+    \textit{Mais il y a sûrement une meilleure façon de le dire.}
+\end{quote}
+
+Est ce que la formulation hermitienne vous inspire ? (Je l'aime bien parce qu'elle part du contexte des formes quadratiques et des géodésiques hyperboliques qui m'est plus familier, et à l'origine de la généralisation.) En tout cas elle se combine parfaitement avec les calculs.
+
+L'approche de Bruno pour montrer Descartes intrinsèquement c'est du golden Gram !
+
+Il y a certainement là du potentiel pour faire des choses sympas. Nottament qu'est ce que vous pensez de la "structure de groupe" sur l'espace des cercles ? Je pense que ce revêtement double des cercles orientés me semble moins anodin qu'il n'y parait.
+
+
+C'est sympas de voir comment les trois géométries à courbures constantes (euclidienne, hyperbolique et sphérique) se rencontrent dans ce problème, au sein de la géométrie projective. J'avoue que ça me laisse perplexe, et je ne sais toujours pas bien démêler les pinceaux de cette histoire, et quel est le rôle de la géométrie conforme... Est ce que Descartes est un théorème de géométrie Lorentzienne ?
+
+\paragraph{}
+
+amitiés, christopher
+
+\chapter*{19/01/2021 : Polytopes de Newton de courbes dans une décomposition de Heegaard}
+
+
+\begin{lstlisting}
+I] La variété des caractères d'une 3-variété fermée
+
+Tu m'avais évoqué (à une pause café il y a plus d'un an !) quelques idées pour compter le nombre de SL_2(C) représentations d'une trois variété compacte sans bord (et que tu t'attendais à un nombre fini en général). J'essaie de m'en rappeler, et de proposer quelques suggestions pour appliquer notre travail sur ML (l'unitarité et la structure de Poisson résiduelle) à cette question.
+
+1) Contexte
+
+Soit M une trois variété munie d'un scindement de Heegaard : une sous surface S de genre g, avec deux décompositions en pantalons p et q qui bordent chacune 3g-3 disques situés respectivement de part et d'autre de la surface.
+
+Les SL_2(C)-représentations de M s'obtiennent comme celles de S qui sont triviales sur les classes de conjugaisons des composantes de p et de q, donc comme l'intersection de deux sous variétés X_p(S) et X_q(S) de X(S). Ces sous variétés sont invariantes par les flots de Goldman le long des composantes de p et de q respectivement (donc le champ de plans défini par l'intersection de ces deux champs de plans de dimension (3g-3) renseigne sur l'intersection, au passage c'est un champ singulier au sens où les fibres font parfois des saut de dimensions).
+
+Remarque : Ca m'évoque un passage du paragraphe sur une "analogie entre (Teich, PML) et (H^3, CP^1)" du dernier mail sur les résolutions extrémales, dans lequel je notais que les résolutions extrémales G_p(q) et G_q(p) sont des points entiers à l'intersection des deux flots de Goldman pour p et q (et demandais si ce sont les seuls).
+
+2) Intuitions naïves
+
+Plus il y a de composantes parallèles entre p et q moins il y a de conditions imposées sur les représentations de M, et réciproquement on s'attend à ce qu'il y ait peu de représentations lorsque p et q s'intersectent suffisamment.
+
+Deux cas extrêmes. Si p = q alors M est un fibré en 2-sphères sur un bouquet de g cercles, donc son groupe fondamental est libre de rang g et la variété des SL_2(C)-caractères est immense. Au contraire si p et q forment une base symplectique de l'homologie, alors M est une 3-sphère de groupe trivial et il n'y a qu'une seule représentation.
+
+Par ailleurs lorsque M est hyperbolique il n'y a qu'une seule classe de représentation d'après la rigidité de Mostow, et on s'attend à ce que cela signifie que p et q s'intersectaient suffisamment.
+
+Pour que les mots "assez" ou "suffisamment" aient un sens intuitif, il serait bon de supposer que g est minimal, sinon il faut ignorer la "complexité ajoutée" par stabilisations de la surface S.
+
+Quelles informations concernant la position relative de p et q nous informent sur la variété des caractères de M ?
+
+On peut éventuellement regarder la matrice d'intersection géométrique i(p_j,q_k) qui est symétrique, et on veut une mesure de cette matrice (invariante par stabilisation de la surface, donc par ajout de composantes "neutres" à la matrice, ou encore un invariant de sa classe de Witt modulo ajout de diagonales "neutres"), eg un déterminant.
+
+La matrice antisymétrique d'intersection algébrique (p_i).(q_j) serait-elle plus appropriée ? Elle garde l'information symplectique (qui est pertinente comme on l'a évoqué en termes des flots de Goldman).
+
+Je ne connais pas assez snappy pour expérimenter ce genre de choses, et je connais les variétés de caractères de très peu de trois variétés fermées... mais peut être que t'as des conjectures ?
+
+Bien sur je vais parler des polytopes, mais je garde le meilleur pour la fin :)
+
+3) Ton idée et des suggestions
+
+Pour compter le nombre d'intersections de X_p(S) et X_q(S), tu avais mentionné l'idée de regarder comment elles "s'enlacent" dans le bord ML. Je ne sais pas si tu avais une notion précise d'enlacement en tête, mais aujourd'hui cela m'évoque "points entier dans le polytope dual d'un polygone de Newton" donc voici quelques suggestions.
+
+Considérons les polygones de Newtons des supports pour le produit t_p t_q et le crochet {t_p,t_q}. A quel point dépendent ils de la décomposition de Heegaard ? Est ce que l'unitarité signifie quelque chose ? (En revassant je pense au caractère réduit de certaines composantes de la variété des caractères de M.)
+
+Considérons dans ML le polytope dual au (polygone de Newton du) support pour le produit t_p t_q, ou pour le crochet {t_p,t_q}, et demandons : le nombre de points entiers (ie dans ML(Z)) dépendent ils de la décomposition de Heegaard ? Et si on la suppose de genre minimal ? A quoi correspondent ils ? Mêmes questions pour les volumes de ces polytopes.
+
+4) Cohérence et plausibilité
+
+Je n'ai pas réfléchi une seconde à ces questions, je préfère attendre ton regard sceptique pour éliminer de fausses conjectures, mais on peut déjà regarder les exemples traités plus haut pour évacuer certaines absurdités.
+
+D'abord pour M hyperbolique, donc pour des courbes p et q arbitrairement compliquées, on s'attend à ce que toute quantité sensée compter le nombre de classes de représentations doit valoir 1 (donc que le polytope dual soit suffisamment petit pour ne contenir que la multicourbe vide). C'est cohérent avec le fait qu'on s’attend à un polygone de Newton qui d'une part remplit toutes les directions, et qui d'autre part a de "grosses" multicourbes ie avec beaucoup de composantes. En effet le polytope dual d'un tel polygone sera d'une part compact, et d'autre part très petit (et peut être suffisamment pour ne contenir que la multicourbe entière triviale). Par ailleurs on peut bien parler de son volume, et peut être le comparer à celui de M.
+
+Donc pour le moment il y a une cohérence entre complexité de la variété, ou du motif d'intersection des multicourbes p t q, et le fait que le polytope dual soit petit.
+
+Ensuite pour p=q, on s'attend aux invariants du groupe F_g. Le produit de p et q vaut puq, ce qui a la particularité d'être une somme de 2^0 = 1 multicourbe seulement, et qui plus est d'un multiple d'une décomposition en pantalons, donc avec 2x(3g-3) composantes. Donc le polytope dual sera non compact (et ce sur une "tranche" de dimension 3g-3, ou plutôt son espace tangent aura dimension au moins 3g-3). Quand au crochet de Poisson il est nul, donc le dual vaut ML.
+
+Pour le moment c'est toujours cohérent : la situation très particulière p = q conduit à un polytope dual non borné dans plein de directions et correspond à une variété dont le groupe a une variété des caractères immense.
+
+Enfin pour p et q qui se projettent sur deux lagrangiens duaux dans Sp(2g), on doit avoir les invariants de M = S^3. A quoi ressemblent le produit et crochet d'une telle paire de décompositions en pantalons ?
+
+Je n'ai pas regardé en détail (mais je pense que ce serait un exercice intéressant, rien que pour voir quelles simplifications apparaissent au cours des calculs du produit ou crochet, et surtout quel polytope en résulte ! on s'attend à un poltyope "fondamental pour le réseau ML(Z)"). Quoi qu'il en soit les sommes de multicourbes résultantes ont l'air sufisamment remplissantes pour que le polytope dual ne contienne pas de points entiers non triviaux dans son intérieur.
+
+Après ces trois exemples, j'ai l'impression que rien n'est mis en défaut, presque tout reste possible : points entiers ou volume des polytopes pour le produit ou pour le crochet...
+
+5) Remarque expérimentale
+
+Je meurs d'envie de pouvoir jouer avec ces polytopes mais à nouveau je n'ai aucun moyen d'expérimenter, et le pire c'est qu'il n'y a que pour les sphères à 3 ou 4 trous et le tore troué qu'on peut espérer une visualisation raisonnable de ML (donc M sera une variété dont le genre de Heegaard vaut 0 ou 1 et avec 3, 4 ou 1 cusps, donc très spéciale : quoi précisément ?).
+
+Ceci dit, en fin de compte, ce n'est rien d'autre que de l'algèbre de Poisson dans C[X] dont on a une filtration naturelle par les courbes simples : est ce qu'il n'y a pas des férus de combinatoire algébrique (bases de Grobner et compagnie) qui s'y est attelé ?
+
+II] Remarques sur la structure symplectique
+
+1) Projection du complexe des pantalons sur les points entiers de l'espace symétrique pour Sp(2g)
+
+Le complexe des pantalons d'une surface de genre g est un graphe dont les sommets sont les décompositions en pantalons d'une surface de genre g et dont les arêtes relient les décompositions en pantalons qui ne diffèrent que d'une courbe simple. Autrement dit la distance de graphe mesure le nombre de mouvements consistant à enlever une courbe simple et à la remplacer par une autre qui l'intersecte une fois et pas les autres.
+
+Ce graphe se projette sur les sous espaces lagrangiens du réseau H_1(S_g;Z), autrement dit sur les points entiers de l'espace symétrique pour Sp(2g). Quelles sont les propriétés de cette application de projection ? Et lorsqu'on la prolonge en une application l'espace des laminations mesurées ML vers le H_1(S_g, R) ? Y a t-il de manière analogue, une application de l'espace de Teichmuller vers l'espace symétrique Lambda_g des Lagrangiens de R^2g ?
+
+Remarque sur le lien entre la dernière question et les précédentes : Dans une surface fermée de genre g>0, les points entiers de l'espace des laminations mesurées sont les multicourbes. Une telle multicourbe définit un feuilletage sous-Lagrangien de l'espace de Teichmuller (pour la structure symplectique de Weil Petersen), en prenant les champs de vecteurs dérivant des twist de Goldman le long des composantes de la multicourbe. En particulier les sous variétés Lagrangiennes sont données par les décompositions en pantalons.
+
+2) La condition de cocycle pour l'indice de Meyer et l'identité de Jacobi dans sp(2g,R)
+
+Est ce qu'il y a un lien entre la condition de cocycle pour l'indice de Meyer et l'identité de Jacobi dans sp(2g,R) ? Est ce que ce lien tient au niveau du cocycle de Maslov à valeurs dans les classes de Witt des formes quadratiques ?
+
+Si on prends deux décompositions en pantalons et un feuilletage, on peut regarder l'ordre cyclique aux points d'intersections des décompositions en pantalons avec la direction donnée par le feuilletage (c'est comme ça qu'on pense à la valeur résiduelle du crochet de Poisson des fonctions traces de multicourbes en un point du bord ML de la variété des caractères). Je me demandes si dans ce contexte, la condition de cocycle pour l'indice de Meyer de deux multicourbes et d'une lamination ne correspondrait pas précisément à l'identité de Jacobi pour le crochet de Goldman "évalué à l'infini".
+
+amitiés, christopher
+\end{lstlisting}
+
+
+\chapter*{27/01/2021 : Petit résumé de la journée}
+\begin{lstlisting}
+Bonsoir Julien,
+
+Petit résumé de la journée : une chose de faite, une correction à apporter, une preuve à peaufiner et une piste pour la non dégénérescence.
+
+1) Sur les résolutions extrémales : chose faite
+
+On trouve dans le papier de Luo ce qu'il nous faut pour combler le trou en montrant notre intuition : c'est le point (h) du théorème 1 qui dit que si a et b sont des multicourbes, alors la somme de deux quelconques des trois quantités {i(a,c), i(b,c), i(Ga(b),c)} est au moins égale à la troisième.
+
+Avec c = a on trouve i(b,a) = i(Ga(b),a) et avec c = b on trouve i(a,b) = i(Ga(b),b).
+
+On sait donc prouver que Ga(b) et Gb(a) sont des termes dominants du produit avec coefficients (-1)^i(a,b) et en déduire que Ga(b)-Gb(a) est "un terme" dominant du crochet de Poisson {a,b} avec coefficient (-1)^i(a,b) et i(a,b). On en déduit aussi que Ga et Gb commutent ssi i(a,b)=0.
+
+Je peux me charger d'écrire ces choses dans une section sur les polytopes de Newton, ça te va si je la met entre les valuations et la promenade en forêt ?
+
+A terme, lorsqu'il s'agira d'écrire l'introduction et l'ouverture, je pourrai également me charger d'écrire quelques mots motivant l'étude de l'espace ML du point de vue des valuations comme une approche pour comprendre les "constantes de structures" de la multiplication et du crochet de Poisson de l'algèbre des caractères.
+
+2) Dans le complexe T^o, il faut rajouter des cellules.
+
+Les deux ou trois dessins avec les cellules de dim < 3 méritent quand même leur place, ils aident à visualiser le recollement des cellules hexagonales et quadrilatérales et à visualiser la partie importante du complexe, à savoir le squelette de dimension 2 voire 3.
+
+3) Il faut qu'on reprenne la preuve de l'isomorphisme T_v ML = H^1(S^o,R) en détail pour finir ça.
+
+4) Tu vois une stratégie pour montrer des couples d'appariements duaux (donc la non dégénérescence)
+
+J'avoue que je ne suis pas certain d'avoir bien compris la stratégie elle même (quel chemin d'isomorphismes te semblent donner une voie), peut être qu'en m'expliquant par écrit (dans le document ou par mail si tu veux te lancer "au brouillon") d'où tu pars, où tu souhaites arriver et quelle brèche tu penses emprunter, tu trouveras comment tout se ficelle ? N'hésite pas à préciser les points qui sont faciles versus ceux qui sont moins clairs.
+
+Je crois avoir compris que le cheminement serait :
+
+Goldman Poisson linéarisé    <-- dual à -->    intersection sur H_1(S^o, R^-)
+
+Cup produit sur B(T^o)^\pi    <-- dual à -->    intersection sur H_1(S_o, R^-)
+
+et que le premier isomorphisme devrait nous suggérer (en utilisant la formule de Goldman en v) la définition du produit d'intersection sur H_1(S^o, R^') sachant que l'on cherche une formule sommatoire pi_1(S) équivariante dans le revêtement universel, dont on s'est déjà fait une plus ou moins bonne idée.
+
+PS1 : Merci pour la discussion initiale au sujet du produit de Gauss. Je compte regarder ça de plus près, j'espère pouvoir en tirer quelque chose.
+
+PS2 : Au sujet des vidéos pour présenter les motivations et survoler les idées derrière le contenu de notre premier papier : je suis entièrement d'accord avec l'initiative, et dis moi ce que je peux faire pour contribuer. Je n'ai pas bien compris si tu me demandais quelque chose de précis : du point de vue technologique je essayer de mettre la main à la pâte mais je suis assez limité, en revanche c'est avec plaisir qu'on en discute, rien que pour rassembler et organiser l'information.
+
+PS3 : J'ai dit une bêtise, car la semaine prochaine est la dernière avant que je parte à Lille, et à priori mercredi devrait être ok :)
+
+amitiés, christopher
+\end{lstlisting}
+
+
+\end{document}
+

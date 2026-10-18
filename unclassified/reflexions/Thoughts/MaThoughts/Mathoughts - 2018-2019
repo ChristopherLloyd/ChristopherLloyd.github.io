@@ -1,0 +1,1207 @@
+%%%%%%%%%%%% Description des diagrammes de cordes Gauss %%%%%%%
+
+Un digramme de cordes est Gauss (de genre zéro : provient d'une courbe plane) ssi:
+
+Description I pour un diagramme de Gauss dont les extrêités sont signées:
+
+A) le nombre de cordes intersectant une corde est pair, 
+B) le nombre de cordes intersectant deux cordes qui ne s'intersectent pas est pair
+C) pour toutes cordes a et b le nombre de cordes ayant une extremité entre a_- et a_+ et l'autre entre b_- et b_+ est impair
+
+
+Description II, en termes du graphe d'intersection muni de la cochaine intersection (calculée par un choix quelconque des signes):
+A) la matrice d'adjacence (symétrique) a ses colonnes isotropes (ou somme des coefs (au carré) est nulle sur une colonne)
+B) et elle est orthogonale: les 1 en communs à deux colonnes distinctes sont en nombre pair
+C) le cocycle est trivial: s'evalue en zéro sur les cycles, ie la somme des coefs sur chaque cycle est nulle
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Automorphisme arbre trivalent %%%%%%%%%%%%%%%%%%%%%%%
+
+L'abre trivalent T3, cycliquement orienté o, ou non orienté no: pas les mêmes automorphismes...
+
+Action d'un groupe sur un arbre, transitive sur les arêtes, sans inversion, libre ou non. Produit amalgamé.
+
+Automorphismes de T3o: action sur la première subdivision barycentrique C2*C3=PSL(2,Z)
+
+Realisation de PSL(2,Z) comme automorphismes de T3o: de s,r à g,d.
+
+Et les fractions continues sont au bord !
+
+Aparte: classification ismétries d'un arbre: Elliptiques, hyperboliques, idem pour Stab(point du bord)
+
+Déterminer les automorphismes de T3no.
+
+Automorphismes de l'arbre binaire enraciné N. Stabilisateurs: étoile, sommet, arête. Produit semi direct.
+
+Exprimer Aut(T3,o) en fonction de N.
+
+Comprendre N, limite profinie ?
+
+Stabilisateur d'une geodesique. Extensions HNN. Vers d'autres descriptions de Aut(T3no).
+
+Sous groupes d'indice finis du sous groupe de congruence modulo 2.
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Sous groupes d'un groupe libre %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+On se place dans le groupe libre à deux générateurs F2=<a,b>
+On considère un sous groupe H de type fini engendré par les mots w1,...,wk.
+
+On se pose les questions suivantes. Comment savoir, à partir des wj,
+
+1. Quel est le rang de H (on sait qu'il est libre de rang <=k)
+2. H est il distingué ?
+3. H est il normal ?
+4. Etant donné un autre mot, appartient-il à H.
+
+Pour répondre à toutes ces questions, on adopte le point de vue galoisien.
+
+On sait que F2 est le groupe fondamental du graphe R2 en 8 avec 1 sommet et deux arêtes(1-complexe).
+
+On construit un graphe G à k circuits partant d'un sommet racine, sur lesquels sont disposées des sommets, et les arêtes du j ieme circuit correspondent aux lettres du mot wj. Le groupe fondamental du graphe G est Fk.
+
+L'indexation des arêtes par les lettres a,b,A,B donne une application simpliciale du graphe G dans le graphe R2. L'image de chaque circuit par cette application correspond à la lecture du mot wj dans le graphe R2. Donc on reconnait le groupe H à l'image du graphe G dans R2 par cette application.
+
+On peut factoriser cette application en recollant les arêtes de G ayant le même point initial, et la même image dans R2. Ces recollements préservent l'image de l'application en tant que sous groupe du groupe fondamental de R2, c'est à dire H. Il y a deux types de recollement, le premier préserve le groupe fondamental de G, le deuxième réduit son rang de 1. Lorsqu'on ne peut plus recoller, l'application simpliciale entre le graphe tout recollé G' et R2, induit une injection entre leurs groupes fondamentaux. Ceci signifie que le groupe fondamental de G' est en bijection avec son image H.
+
+Le graphe G' contient donc plein d'informations sur le groupe H:
+
+1. Le groupe fondamental de G' est facile à calculer: c'est Fn ou n= 1+#arêtes-#sommets. Donc on connait le rang de H.
+
+4. Pour savoir si un certain mot appartient à H, il suffit de suivre les lettres dans G' et de voir si on retombe au point base (le chemin associé dans R2 se releve t-il en un chemin).
+
+2. On peut prolonger l'application simpliciale de G' dans R2 en un revêtement, en ajoutant les arêtes qui manquent. Parfois il n'y a rien à ajouter, et cela signifie que H est d'indice fini. Dans ce cas l'indice de H dans F2 est le nombre d'arêtes de G'.
+
+3. H est normal si et seulement si le groupe d'automorphismes de G' est transitif sur les arêtes. On en conclut que si H n'est pas trivial, alors H normal implique H d'indice fini !
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%CENTRE METRIQUE D'UN COMPACT CONVEXE %%%%%%%%%%%%%%%%%%%%%%%%%
+
+Contexte:
+K convexe compact non vide d'un EVN (E,||) de dim finie ou non. On note d(x,y)=|x-y|.
+
+Faits:
+
+(i) La fonction d(x,.) est 1-Lipschitz et conxexe, elle atteint son max r_K(x) sur K: 
+c'est le rayon de la plus petite boule fermée centrée en x qui contient K.
+
+(ii) La fonction r_K(x)=max{d(t,x):t \in K} est aussi 1-lipschitz et convexe comme maximum de telles fonctions.
+Elle possède un minimum R_K qui est le rayon de la plus petite boule contenant K.
+
+Definition:
+On appelle le coeur C(K) de K l'ensemble des x ou ce minimum est atteint: les centres des boules de rayon minimal contenant K.
+
+Proposition 1: 
+(i) C(K) est un compact non vide de K
+(ii) Si K n'est pas reduit à un singleton, R_C(K)<R_K et C(K) est strictement inclu dans K.
+
+Remarque:
+Si E prehilbertien, on peut montrer grâce à la caractérisation angulaire des convexes que K -> R_K est croissante.
+
+Definition:
+On definit la suite C^n(K) par C^0(K)=K et C^{n+1}(K)=C(C^n(K)).
+C'est une suite de compacts convexes non vides emboités.
+On pose \Omega(K) l'intersection de cette famille.
+C'est encore un compact convexe non vide.
+
+Proposition 2:
+\Omega(K) est un singleton, noté \omega(K): le centre metrique de K.
+
+Proposition 3:
+Toute isométrie (bijective, mais cette hypothèse est toujours vraie) fixe le centre metrique.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Applications propres et ferées %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Déf: Un application entre espaces topologiques f:X-->Y est fermée si l'image d'un fermé est fermé.
+Elle est compacte si l'image réciproque d'un compact est compact.
+
+Propriété: si f:X séparé -->Y localement compact, est continue fermée,  alors f est compacte.
+Si de plus elle est injective c'est un homéo sur son image.
+
+Preuve: Soit F fermé de X, prouvons f(F) fermé. On montre en fait que F est séquentiellement fermé, et la preuve se généralise
+en remplaçant les suite par les directions, c'est à dire une application d'un espace dirigé A dans F.
+Un espace dirigé est un espace muni d'une relation d'ordre < tel que pour tout a,b il existe c>a, c>b.
+Bref, f(x_n \in F) \in f(F) converge vers y, montrons y \in F: y admet un voisinage compact, contenant donc une infinité de f(x_n).
+L'image réciproque est un compact contenant une infinité de x_n (donc dans F), dont une sous suite converge: la limite l est dans F.
+On a donc f(l \in F) = y et y \in f(F).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fonction partition arbres couvrants graphe %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Soit Z(G) la somme formelle, sur toutes les forets couvrantes de G, du produit des aretes (variables polynomiales) apparaissant dans la foret.
+
+Z(G) est un polynome à coefficient entiers en les variables Edges(G).
+
+Z(1 sommet) = 1
+Z(G union H) = Z(G).Z(H)
+Z(G_e_H) = e.Z(G).Z(H)
+Z(G.boucle) = Z(G)
+Z(G)= Z(G\e)+e.Z(G/e)
+
+La relation (i) vient du fait qu'il y a une foret couvrante, la foret vide (V,{}), et qu'un produit sur le vide fait l'element neutre 1.
+La relation (iii) veut dire deux graphes relies par 1 seule arete separante.
+Les trois premieres relation donnent le calcul attendu pour une foret.
+La relation (iv) veut dire G avec une boucle: apparait pas dans arbre.
+La relation (v) est valable si e est une arete non separante ni boucle: soit dans l'arbre soit pas.
+
+Les relations (i) à (v) définissent un unique invariant qui est bien egal à Z, et on en deduit qu'elles impliquent aussi Z(G*H)=Z(G)Z(H) ou G*H est un join sur un sommet.
+
+On a bien envie de remplacer (v) par Z(G)= 1/e.Z(G\e) + e.Z(G/e) et de l'appeler skein relation.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DENNIS SULLIVAN STRING TOPOLOGY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+DEFINTIION: 3D GEOMETRY: 
+A simply connected 3d Riemann manifold which is complete 
+and locally homogeneous (every two point have isometric neighborhoods)
+and admits a discrete properly-discontinuous cocompact subgroup of isometries 
+
+THEOREM GEOMETRISATION: There are 8=5+3 such geometries.
+
+The last 3 have compact quotients. There are H^3, H^2*R, le revetement universel de SL(2,R).
+The fundamental groups of quotients are not virtually solvable.
+
+The first 5 have finite volume and compact quotients. There are S^3,R^3,S^2*R,Nil,Sol.
+The fundamental groups of the quotients are virtually solvable.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% TOUGHTS ABOUT COHOMOLOGY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+mais je suis en train de me dire que ya deux clés vers la compréhension des choses continues ou pas:
+
+I) soit tu fais du discret et dans ce cas les "problemes" qu'on se pose vont souvent pouvoir se formuler 
+en termes de (co)homologie simpliciale ou cellulaire, 
+
+I.1) comme dans le cours de miermont: avec le principe de Dirichlet (on est en train de chercher un cocycle ie laplacien = 0, 
+dont on a fixé les valeurs au bord) 
+
+I.2) ou encore le theoreme de Hodge discret qui dit que dans chaque classe de cohomologie (flot ie divergence nulle 
+ie fonction qui vérifie la loi des noeuds) ya un unique représentant d'energie minimale 
+ie qui vérifie aussi la loi des cycles ie qui provient d'un potentiel harmonique
+
+II) on fait de l'arbitrairement petit, donc on se donne des ouverts et des sections qui soient compatibles avec les restrictions 
+(la on a un réfaisceau), et on demande que l'on soit determiné localement et qu'on vérifie une condition de recollement (la c'est un faisceau), 
+et ensuite ca a l'air d'etre un cadre suffisament souple pour englober tous les problemes (co)homologiques en continu et en discret
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SPECULATION PHYSIQUE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+Tu vas me dire je delire mais non, je propose juste un modele.
+Le fait que je sois intimement convaincu que c est une maniere serieuse d aborder la description de l univers on s en fiche. 
+Au pire c est juste une motivation pour etudier plus ce genre de modeles mathematique en lien avec la physique.
+
+0. En gros
+
+L'idée c'est de reformuler l'approche continue actuelle en mécanique quantique par un automate cellulaire.
+Ceci dans l'espoir d'expliquer les paradoxes du genre dualité onde/particule, d'éviter l'interprétation de Copenhague.
+Et surtout de coller à ce qui est vrai physiquement: je ne crois pas à un univers continu infiniment divisible.
+Quand à ce qui concerne sa finitude spatio temporelle le modèle est adaptable, 
+il suffit de quotienter l'espace temps par un sous groupe discret (sous groupe des périodes)
+
+Je commence par décrire l'automate: un réseau spatio temporel avec assez de symétrie,
+et son alphabet qui est une structure algébrique décrivant les constantes physiques en chaque noeud du réseau.
+Ses configurations sont les fonctions (bornées à support compact) du réseau à valeur dans l'alphabet.
+Autrement dit une configuration c'est en chaque noeud du réseau on a le vecteur des constantes physiques en ce point.
+
+Désormais deux possibilités sont envisageables, mais on verra que c'est pas trop gros un problème:
+A: Les états physiques sont pareil que les configurations, et les états observables en sont des mesures de proba
+(combinaisons linéaires convexes) sur l'espace des configurations de l'automate
+B: Les états physiques eux mêmes sont des mesures de proba sur l'espace des configurations de l'automate,
+et les observables qui sont des moyennes de mesures sont aussi des mesures
+
+La question de savoir "Que sont les états physiques" est philosophiquement intéressante et importante selon moi mais d'une part
+je pense qu'on ne peut pas savoir (on ne peut pas vérifier expérimentalement ce qui n'est pas observable !)
+et d'autre part ce qui nous intéresse surtout c'est de décrire l'évolution des états physiques observables.
+(Même si écrire les lois sur des configurations (ie des fonctions) est peut être plus simple que pour les densités de proba sur ces fonctions, 
+et encore...avec l'arsenal de l'analyse fonctionelle c'est peut être même plus pratique dans ce sens).
+
+Bref, on cherche à décrire l'évolution de mesures de proba sur l'espace des configurations
+(On peut s'aider de l'analogie avec la description continue de la mécaQ: configuration ~ onde plane pure et etat physique observable ~ paquet d'onde)
+
+Ensuite on définit des lois d'évolutions qui donnent une chaine de Markov (déterministe ou non) sur l'espace des configurations de l'automate, 
+ou bien directement sur l'espace des états physiques, mathématiquement c'est pareil: une configuration c'est un dirac en cette configuration et 
+ca revient au même de décrire une chaine de markov pour les diracs ou pour une assez grosse classe de mesures plus raisonnables physiquement. 
+
+L'inégalité de Heisenberg proviendrait d'une contrainte entre le pas temporel et le pas spatial du réseau 
+et la dispertion des états phyiques / physiques observables. Il y a une vitesse minimale sur le réseau qui est de 1 pas spatial par pas temporel, 
+et aussi une vitesse maximale correspondant à la vitesse de la lumière mais cela proviendrait plutôt du caractère borné des constantes physiques que de la structure en réseau.
+
+Bon dcrivons un peux plus en détail, avec des exemples.
+
+1. Automate cellulaire a etats finis.
+
+L univers est un automate cellulaire, dont l aspect discret (en temps et en espace pourvu que ces concepts aient un sens macroscopique) ne se voit qu a l echelle de Plank.
+Si des aspects qui parraissent bien lisses et continus semblent difficile a approximer, il n y a qu a regarder les videos de tels phenomenes sur un ecran, c est bleufant, et les pixels sont loin d etre a l echelle de plank.
+Les questions de la forme (dependant ou pas du temps) du support de l automate cellulaire et de la finitude du langage sont a adresser. Mais pour l instant faisons comme si 
+on avait un alphabet discret A ( fini ou bien dont les elements accessibles seront finis, a cause d une energie maximale de l univers) qui decrit 
+les constantes physiques primitives, comme peut etre la charge le spin, et on demande juste qu il y ait un element particulier qui s aparente au vide, de charge nulle masse spin etc null.
+On a envie de considerer cet alphabet comme un produit de K-modules: un module par grandeur physique, et les coefficients decrivent l amplitude 
+de la valeur de la constante physique. Les anneaux sont discrets. Par exemple si on se donne A=MxSxC masse fois spin fois charge.
+Les modules de masse et de charge seraient des Z modules et celui de spin un module sur un anneau fini (je n ai pas les competences pour un good guess).
+
+D autres constantes comme l energie seraient fonctions de ces constantes la, ou alors il vaut mieux echanger energie et masse mais bref on ne veut
+garder qu un systeme le plus libre possible de parametres.
+Et supposons qu on est sur un reseau, par exemple tridimensionel regulier (hexagonal) independamt du temps. De maniere plus cohente avec la relativite
+on pourrai aussi prendre un reseau quadridimensionel invariant par le groupe de Poincare des transformations relativistes.
+
+2. Configurations et loi d evolution.
+
+Definissons une configuration de l univers comme une fonction du reseau a valeur dans l alphabet. On demande que les constantes physiques
+atteignables soient bornées
+On donne ensuite une loi d evolution non deterministe (pour plaire aux philosophes?) sur l espace des configurations: c est une chaine de Markov.
+De ces lois on doit pouvoir déduire les lois de conservation de l'energie etc. Cette loi serait en quelque sorte une 'equation du tout'.
+
+Question: La loi doit elle etre temporellement symetrique ? Oui, si on veut satifaire le principe de Noether conservation de l energie.
+On veut que la loi d evolution soit invariante par l action du groupe des symetries de Poincare en relativite.
+
+(Remarque: si on voulait "expliquer la fleche du temps" et ajouter de la non reversibilite (non commutativite?) on peut se souvenir du passe en tressant 
+artificiellement les trajectoires dans le temps, mais je ne vois pas de raison a cela a priori a part a complaire aux amateurs de tresses et de noeuds (ce que je suis mais 
+je n ai pas envie d ajouter de la surconplication superflue et subjective dans le modele. D'ailleurs il est possible que les lois correctes soient réversibles à l'echelle du réseau mais que leur comportement macroscopique présente des
+évolutions à l'aspect non réversible pendant de longues plages temporelles. Comme dans notre monde physique en fait.)
+
+Bref, tout ca pour dire que les automates cellulaires les chaines de markov et tout ça me semble un bon investissement pour le physicien théoricien;
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COURBES DANS LES SURFACES AVEC MATTHIEU %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Une courbe dans une surface a un complémentaire qui est bicolorable ssi sa classe de cohomologie à valeur dans Z/(2) est nulle.
+Autrement dit elle intersecte toute courbe d'une base de l'homologie (et donc toute courbe en position relative générique) un nombre pair de fois.
+Quad la longueur (combinatoire) de la courbe devient très grande, il y a en proportion 1/2^2g courbes qui ont pour classe de cohomologie 0, en
+supposant que la distribution soit uniformément répartie dans (Z/(2))^2g 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BLABLA MATHS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+En mathématiques, l'attitude qui consiste à rechercher généralisation peut nuire à sa prospérité,
+autant pour le partage des connaissances entre différentes disciplines que pour leur manipulation par les experts.
+
+Il est en effet préférable d'avoir à portée de main un petit nombre d'exemples capturant l'essence des phénomènes généraux, 
+ainsi que d'autres révélateurs des éventuelles situations extrêmes, plutôt que des hypothèses les plus générales possibles.
+Car dans le premier cas la généralisation est à portée de main et les images mentales sont tangibles, directement accessibles à l'intuition;
+tandis que dans le second il peut être parfois difficile et même impossible d'exhiber une situation concrète dans laquelle les hypothèses s'appliquent
+et le résultat ne découle pas trivialement de sa structure supplémentaire.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THESE ROBERTO CASTELLINI %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Forme d'intersection du graphe dual d'un eclattement.
+Un collier de Moebius (grphe entre des fibrations discretes en droites sur le cercle) donne une surface plombée.
+Le zéroième groupe d'homologie réduite de la surface plombée obtenue par un collier de Moebius est de dimension n-r; 
+où n est le nombre de "perles" ie de bandes sommets du du graphe (mobius ou cylindres),
+et r est le rang de la matrice d'intersection I entre les bandes (l'auto intersection étant la parité: -1 pour moebius et 0 pour cylindre).
+
+Corollaire bord connexe ssi la forme d'intersection est de rang n ie est non dégénérée ie on déterminant est 1.
+
+%% Forme d'intersection d'une courbe algébrique
+Un courbe algébrique réelle donne un diagramme de corde.
+Deux cordes s'intersectent dans le lieu réel ssi les branches irréductibles associées ont leur intersection algébrique valant 1 (mod2).
+La matrice d'intersection des branches (topologiques complexes ou analytiques réelles) modulo 2 équivaut à l'interlace graph
+
+?Quel est le lien entre la matrice d'intersection d'une courbe singulière et la forme d'intersection du graphe dual de sa résolution minimale?
+?Quelle est la cohérence dans les signes locaux, les dessins des bandes et les orientations de fibres?
+?Quel est le rapport entre les cartes locales x'=x et y'=xy
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PREMIERES VALEURS SERIES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+buissons etiquetes enracines: 0, 1, 4, 38, 596, 13072, 368488
+diag connexes enracines: Nan, 1, 4, 27, 226, 2116, 21218
+diag linéaires: 1, 1, 3, 15, 105, 923, 9417
+
+Analytic chord diagrams: 1, 1, 2, 5, 18, 102, 817, 7641
+Up to diadral symmetry:  1, 1, 2, 5, 17, 76, 499, 4132
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PLAN THESE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% 1. Etude sociologique des 3 variétés. %%
+
+Géométrie du graphe des variétés de dimension 3 connectés par chirugies de morses (attention pas localement fini).
+Il est filtré par étages données par la dimension de l'homologie en degré 1.
+En bas il y a les sphères d'homologie. Quels étages sont bornés ?
+Les variétés T^3_A se situent au premier étage: image injective lipshitz du graphe de Cayley-Ghys de SL(2,Z)/conj.
+Si deux éléments sont loins dans SL(2,Z)/conj, sont ils loins dans le graphe des 3 var ?
+Quelle est la géométrie de ce graphe de Cayley-Ghys ? 
+SL(2,Z)/conj sont les géodésiques fermées de la surface modulaire...
+
+Echauffement: géométrie de Cayley-Ghys de S_n, de F_2 ?
+
+
+%% 2. Link des singularités algébriques %%
+
+Deux papiers de Sullivan. Forme d'intersection des 3 varietes. Caracteristique d'Euler pour les halos de VAR.
+Un papier de Akbulut.
+Regarder les signatures des 3 variétés, le groupe des noeuds modulo concordance.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+Cher Etienne,
+
+Voici les quelques thèmes qui me plaisent et que j'aimerai poursuivre avec toi.
+Evidemment il y en a pour une vie, donc il faut choisir.
+Aujourd'hui je dirai que mon excitation est la plus grande pour A, puis B12, B34 et B5.
+C'est l'odre dans lequel j'ai la chance d'apprendre le plus de maths.
+
+
+A. Etude sociologique des 3 variétés.
+Tu sais mieux que moi le contenu et tout celà m'intéresse à fond:
+Topologiques: chirurgies, cobordisme, trace équivalence de la surface modulaire
+Arithmétiques: Sl(2,Z), corps (et formes) quadratiques, Eta de Dedekind ?
+Géomtriques: variétés T^3_A
+Combinatoires: graphe de Cayley-Ghys de quelques groupes, leur géométrie
+Je pense qu'il y a aussi des choses qui intéressent Julien, et c'est dans la continuité de ce que j'ai réfléchir sur trace équivalence.
+
+Ressources: toi, Uniformisation pour la surface modulaire, 
+Pour les 3 variétés: Rolfsen, Kauffman On knots, Eisenbud-Neumann.
+
+
+B. Topologie des links de singularités algébriques et combinatoire de leurs invariants.
+
+Plusieurs voies. 
+Les voies 1 et 2 se regroupent (continuité en terme de prérequis, objets, méthodes).
+J'aime bien le fait que j'apprendrai beaucoup courbes, surfaces, trois variétés, graphes et invariants polynomiaux etc.
+Il y a déjà "du monde" mais il y aussi par conséquent du contenu théorique ce qui me permettra d'apprendre des choses et de bâtir dessus.
+En particulier des choses qui intéressent peut être Julien.
+De même les voies 3 et 4 peuvent se regrouper, à mon avis bien moins peuplé, donc plus de place mais aussi moins de background,
+et le risque de sécher parce que les questions sont trop difficiles. Elles peuvent aussi ne pas être intéressantes ou bien posées.
+
+
+1/ Morsifications réelles des singularités de courbes algébriques complexes: carquois caractérise singularité ?
+Calculer le polynôme d'Alexander en fonction du Carquois.
+En degré d, s singularités: quels noeuds toriques itérés N_1,...,N_s peuvent être réalisés ? (ouvert)
+Combien de types topologiques en degré d pour les courbes de CP^2 ?
+
+Ressources:
+Fomin-Pylyavsyy-Shustin "Morsifications et partages" (2018)
+Papiers de A'Campo, Ishikawa, Hirasawa. Rendre visite à A'Campo à l'occasion.
+Livre Eisenbud-Neumann topologie des 3 variétés, Kauffman On knots (signature)
+
+2/ Quelles 3-varités sont des links de sigularités de surfaces complexes ?
+Etudier quelques invariants et leur comportement par perturabation, résolution.
+Forme d'intersection sur le H^1, 
+
+Ressources: 
+Articles de Sullivan sur forme d'intersection et caractéristique d'Euler et de Akbulut sur la signature.
+Livres de Rolfsen, Kauffman, Eisenbud-Neumann.
+
+
+3/ Petites perturbations des courbes algébriques:
+Un diagramme de cordes peut donner lieu à quels Catalans par perturbation.
+A quelle profondeur et où se trouvent les diagrammes analytiques dans la stratification ?
+Quelle est la relation d'ordre sur les diagrammes donnée par la stratification ?
+
+Ressources: la botanique, Arnold (invariants numériques vs stratification), Thom?
+
+
+4/ Actions de Cremona etc. sur compactifications des opérades singulières/cordes/buissons et sur la stratification et l'espace des polygônes de Newton.
+On peut aussi regarder des graphes/diagrammes décorées par des données plus précises encodant l'intersection des lieux complexes,
+ou ce qui revient au même, les données analytiques réelles.
+
+Ressources: papier d'Otal, graphons (Laslo etc).
+
+5/ Singularités de surfaces réelles: quelles courbes sont des links ?
+Théorème de Sullivan sur la caractéristique d'Euler paire.
+Diagrammes de cordes des courbes sur une surface singulière (la question de Patrick).
+Diagramme de cordes à z=0 entre deux partages généralisés en 0<z>0.
+
+Ressources: article Sullivan
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CONJUGACY CLASSES IN SL(2,Z)%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+One can proceed as follows for SL2(Z).
+
+First, the trace is a conjugacy invariant.
+For trace 0 there are two conjugacy classes represented by (0-110) and (01-10). These representatives can be thought of as 90° and 270° degree rotations of a lattice generated by the corners of a square centered on the origin.
+For trace 1 and -1 there are two conjugacy classes each, represented by the matrices
+M=(11-10),M2=(0-11-1),M4=(-1-110),M5=(01-11)
+These representatives can be thought of as 60°, 120°, 240°, and 300° degree rotations of a lattice generated by the vertices of a regular hexagon centered at the origin.
+For trace 2 there is a Z-indexed family of conjugacy classes, represented by (10n1); these are all "shear" transformations except for the identity. For trace -2 there is a similar Z-indexed family of conjugacy classes represented by (-10n-1).
+In general, for nonzero trace the conjugacy classes come in opposite pairs, represented by a matrix M with trace t>0 and an opposite representative -M with trace -t<0.
+For trace of absolute value >2, there is one conjugacy class for each word of the form
+±Rj1Lk1Rj2Lk2?RjILkI
+up to cyclic conjugacy, where I=1 and all the exponents are positive integers. A matrix representing this form is obtained from the above word by making the replacements
+R=(1011),L=(1101)
+These are all "hyperbolic" transformations, having an independent pair of real eigenvectors. The slope of the eigenvector is a quadratic irrational, and hence has eventually repeating continued fraction expansion. The cyclic sequence (j1,k1,j2,k2, ,jI,kI) can be thought of as the fundamental repeating portion of the continued fraction expansion of the slope of the expanding eigenvector, or, better, as an appropriate power of the fundamental repeating portion where the power is equal to the exponent of the given matrix.
+Number theorists will tell you that the number of conjugacy classes of each trace t>2 is closely related to the class number of the number field generated by t2-4-----v.
+
+
+%%%%%%%%%%%%%%%% Kauffman On knots chapter V Ribon knots %%%%%%%%%%%%%%%%%%%%
+
+Def: Pass equivalence and gamma equivalence.
+
+Prop: Ribbon => Pass equivalent to the unknot.
+
+Consequence: Pour prouver not ribbon on peut prouver not pass equivalent to the unknot: comment faire ? trouver un invariant.
+
+Prop: Pass equivalent => même a_2(K) (mod 2), second coeff de Alexander modulo 2.
+
+Consequence: Si a_2 est impair alors le noeud n'est pas pass equivalent au 0 donc n'est pas ribbon.
+
+Thm: tout noeud est pass equivalent au 0 ou au trefle, ces deux là ne sont pas pass equivalent.
+
+Cor: pass equivalence equivaut à même coef a_2 (mod 2), c'est le Arf invariant.
+
+Prop: Tout noeud K est pass equivament à son image miroir K'. La somme connexe K+(-K') est ribbon.
+
+%%%%%%%%%%%%%%%% Kauffman On knots chapter VI §15 States... pg 132 %%%%%%%%%%%%%%%%%%%
+
+Kauffman On knots chapter VI §15 States... pg 132
+
+On définit dans ce paragraphe un état d'un diagramme planaire d'un noeud (un univers) comme le choix pour chaque face,
+hormis deux faces étoilées, d'un sommet incident à la face, c'est à dire d'un coin. 
+L'orientation du diagramme univers permet de dire si un coin est du type Up Down White Black. 
+Un état donne lieu à une résolution de la courbe plane: un chemin hamiltonien qui ne traverse pas les singularités 
+ie qui tourne à chaque croisement.
+Cela revient à considérer un matching sur le graphe biparti dont les sommets sont associés aux régions et aux intersections de la courbe,
+et dont les intersections sont associées aux relations d'incidence sommet-face.
+Si on dessine ce graphe en bleu et la courbe en rouge, le graphe bleu est la quadragulation associé au graphe rouge.
+
+Donc on retrouve nos histoires de matroides (le matroide associé à un matchings).
+Mais cette fois ci c'est pour calculer non pas le polynome de Jones mais le polynome d'Alexander !
+(C'est la première fois que je vois un "state model" pour calculer le poly d'Alexander, et ca veut dire que si
+on prend en compte à la fois le graphe rouge et le graphe bleu alors juste en termes de graphes on peut calculer 
+le polynome HOMFLY d'un noeud  !! c'est un invariant ultrapuissant, mais ce que je trouve le plus intéressant c'est
+que ces idées purement combinatoires pour calculer ces invariants sont duales l'une de l'autre.
+De manière amusante, je ne connais aucune interprétation géométrique du polynome de Jones, 
+tandis que je ne connaissais (jusqu'alors) aucune interprétation "combinatoire des états" pour celui d'alexander.)
+
+Tout cela pour dire que voila encore un autre invariant combinatoire qui semble se ramèner à des idées de fonctions de partitions de matroides,
+et qui est dual au matroide que l'on consiérait pour le polynome de Jones.
+En termes de graphes, le polynome de Jones se calcule avec les arbres couvrants, et le polynome d'alexander se calcule avec les matchings.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%% MAILS ETIENNE BRUNO VINCENT FRACTION CONTINUE NOMBRE QUADRATIQUE %%%%%%%%%%%%%%%%%%%%%%
+
+D'accord je veux bien le croire mais en lisant ce message il y a plein de "pourquoi" (comme pourquoi le générateur serait dans GL(2,Z) etc.).
+
+Votre preuve à vous c'est:
+
+Lagrange: x irrationnel quadratique <=> développement en fraction continuée ultimement périodique.
+=>  on fait des changements de coordonnées avec des matrices Sl(2,Z) dans l'équation entiere de degré 2 sans changer son discriminant; de manière à changer a= a=[a0,...,ar,ar'] en a0' puis a1' puis...
+On a un nombre fini d'équations car on peut borner les coefficients donc à partir d'un certain rang la suite des ar' se répète, donc celle des ar aussi.
+<= facile
+On prend x irrationnel quadratique, on pose y=A.x purement périodique, y est donc point fixe d'une matrice de GL(2,Z).
+
+Franchement, une fois Lagrange connu, la votre fait une ligne et je la comprends mieux. Enfin on ne l'oublie pas celle là ! C'est drôle parce que la preuve de Lagrange utilise des choses bien différentes et plus élémentaires que l'arithmétique des unités d'un corps quadratique (Dirichlet). Enfin la difficulté c'est juste de borner les coefficients, et cela découle par les bonnes approximations des réduites.
+
+Un jour il faudrait quand même que je me mette sérieusement à l'arithmétique des corps de nombres, des matrices de Gl(2,Z) etc. parce que c'est bien pour les géodésiques dans les surfaces.
+
+Bref, pour en revenir à $\sqrt(n)$...
+
+Galois dit que si x=[(a0,...,ap,) répété] est irrationnel quadratique purement périodique, alors -1/x'=[(ap,...,a0) répété]
+on transpose l'équation Px=x
+en particulier on trouve que x (ou -1/x') est >1
+Legendre en déduit le dévoloppement de $\sqrt(n)$
+
+
+Le 2017-09-15 17:59, ghys a écrit :
+
+Re, 
+
+j'ai bien fait de demander à Vincent Pilloni. Il vient de me répondre.
+Je traduis dans des mots que je comprends.
+
+On prend une matrice A dans GL(2,Q) de trace >2. 
+
+Soit alpha la valeur propre >1, donc quadratique sur Q.
+
+Soit K le corps quadratique engendré par alpha.
+
+Soit P une matrice conjuguant A et la matrice diagonale [alpha, alpha^-1]
+On peut supposer que les coefficients de P sont dans K.
+
+K* se plonge dans GL(2,Q) en envoyant x sur 
+P diagonale[x,x^-1] P^-1
+
+On considère l'ensemble O des x tels que la matrice associée dans GL(2,Q)
+préserve Z^2. 
+
+C'est un ordre dans un corps quadratique réel. 
+
+D'après Dirichlet, les unités de cet ordre forment un Z.
+
+Le générateur de ce Z est une matrice de GL(2,Z) qui a les mêmes droites propres que A.
+
+QED
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Discussion avec Matthieu %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+Une action d'un groupe G sur un espace de probabilité (X, \mu) est fortement ergodique s'il n'existe pas 
+de suite presque invariante non asymptotiquement triviale.
+
+Une suite de parties A_n de X est asymptotiquement invariante si pour tout g dans G, \mu(g.A_n + A_n) tend vers zéro avec n.
+Ici + dénote la différence symétrique. Elle est triviale si \mu(A_n) tend vers zéro ou un.
+
+Le lemme de Rohklin entraine que pour un groupe moyennable il n'y a pas de mesure fortement ergodique.
+
+Un groupe a la propriété T ssi pour toute action sur X topologique compact, l'ensemble des mesures ergodiques est fermé.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Mail Etienne Défaut de Signature Hirzebruch %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Pour une 4 variété orientable sans bord, on a p_1= 3 sigma où p_1 est la première classe de Pontryagyn et sigma est la signature.
+
+La signature, c'est la signature de la forme d'intersection sur H_2(M).
+
+La première classe de Pontryagyn est celle du fibré tangent, dans H_4(M), qu'on évalue sur la classe fondamentale de M.
+
+Si la 4 variété a du bord, sigma est encore défini (la signature de la forme d'intersection sur le H_2, même si cette forme est dégénérée, peu importe).
+
+Mais la première classe de Pontryagyn est nulle car H_4(M) =0 s'il y a du bord. 
+
+Donc, pour avoir une classe de Pontryagyn, il faut définir une classe de Pontryagyn relativement au bord. 
+Mais pour cela, il faut une trivialisation du fibré tangent sur le bord.
+
+Mais alors il n'est plus vrai que p_1= 3 sigma !
+
+Alors, on regarde le défaut p_1 - 3 sigma.
+
+Cet entier est associé à une variété de dimension 4 et une trivialisation du fibré tangent au bord.
+
+Si on prend deux variétés de dimension 4, avec le même bord, et la même trivialisation sur la bord, les deux valeurs de p_1- 3 sigma
+sont les mêmes, car on peut coller, obtenir une 4 variété sans bord et utiliser l'additive de Novikov.
+
+En résumé, le nombre p_1 -  3 sigma est attaché à une variété de dimension 3 et une trivialisation de son fibré tangent.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+Une fonction de partition est souvent obtenue en prenant le polynôme caractéristique d'une matrice d'adjacence 
+(resp. le déterminant d'un Laplacien), et ceux-ci sont définis (modulo quoi ? cnjugaison ?) dans un matroide.
+A un changement de variables près, la fonction de partition est très souvent un polynôme 
+somme sur les états x^{nombre de composantes connexes}y^{nombre de cycles}.
+De manière générale, on somme sur des sous structures le produit des x_k^{k-ème nombre de Betti}.
+
+En fait le bon cadre c'est les algèbres d'incidences et les "géométries combinatoires" de Rota (matroides).
+Soit $(E,\leq)$ un ensemble partiellement ordonné (poset) locallement fini : les intervalles $[a,b]$ sont finis.
+Soit $A$ un anneau commutatif unifère, l'anneau des scalaires (je pense en terme de "poids", $\Z$ ou $\R$).
+Les fonctions $f(a,b)$ définies sur l'ensemble des intervalles $[a,b]$ non vides de $E$ forment une algèbre
+pour la convolution : $(f*g)(a,b) = \sum_{a\leq x \leq b}{f(a,x)g(x,b)}$.
+Le neutre est la fonction de "dirac des singletons" : $\delta(a,b)$ est le symbole de Kronecker.
+La fonction $\zeta$ est la fonction égale à $1$ sur tous les intervalles, et convoler avec $\zeta$ c'est "intégrer".
+Elle est inversible d'inverse la fonction de M\"obius $\mu$, et convoler avec $\mu$ c'est "dériver".
+J'ai envie de penser au Laplacien comme le carré de la fonction de M\"obius dans l'algèbre à convolution.
+
+https://en.wikipedia.org/wiki/Incidence_algebra
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Bourguignon, parlant de Yang-Mills:
+
+Selon les théoriciens de cordes, le modèle standard est frustre car nombre des ses paramètres ont été ajustés.
+Cependant, selon Alain Connes le modèle standard doit être plus au sérieux: en se fondant sur la géométrie  commutative
+il montre que les divers coefficients du modèle standard peuvent être "livrés en bloc". 
+Le modèle standard n'est pas bricolé. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% POUR SEGI MATTIEU MARTIN LEO QUENTIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Bonjour tout le monde, hier j'ai appris quelque chose que je trouve excitant, alors je me suis dit que j'allais vous le partager. Je pense que certains d'entre vous connaissent, peut être même très bien, alors n'hésitez pas à rajouter vos grains de sels dans les commentaires ! Et si ça dérive pour vous à un moment donné, essayez de rester avec moi s'il vous plait, promis je fais des annecdotes en passant.
+
+Il s'agit de constater que la structure d'une variété différentielle connexe non vide M (sa définition avec les cartes et tout, mais aussi toutes ses propriétés géométriques, comme sa (co)homologie, ses divers fibrés, tout ce que vous voulez) sont en fait simplement encodées dans la structure de l'algèbre des fonctions C infini.
+
+Pour quelqu'un ayant suivi un cours de géomtrie algébrique moderne avec des Spec(A) de partout, c'est la même idée. On pense à la géométrie de l'espace en fonction de l'algèbre de l'espace des fonctions. 
+Cependant je vous rasure, c'est plus simple qu'en géométrie algébrique, voir remarque 3 plus bas.
+
+Soit C(M) la R-algèbre des fonctions C infini sur M. On va tout définir à partir de C(M). Ses propriétés importantes sont juste qu'elle est commutative et unitaire (evidemment associative comme toute "algèbre" qui se respecte). Mais elle n'est pas forcément intègre.
+
+Les champs de vecteurs sur M correspondent à l'espace vectoriel T(M) des dérivations de C(M), c'est à dire des formes linéaires vérifiant Leibnitz (le caractère C(M) linéaire implique que les dérivations sont des opérateurs locaux locales, c'est à dire que pour tout D dans T(M) et f dans C(M), Df(x) ne dépend que f au voisinage de x). Cet espace vectoriel est naturellement muni d'une structure de C(M) algèbre via la multiplication.
+
+Les 1-formes différentielles T*(M) sur M, c'est les applications C(M) linéaires de T(M) dans C(M), autrement dit l'espace dual de T(M) pour sa structure de C(M) algèbre. C'est bien ce qu'on attend d'une forme différentielle, elle s'évalue sur un champ de vecteur pour donner une fonction, c'est à dire un réel en chaque point de M.
+
+La différentielle extérieure d^0 (vous savez le truc qu'on a défini avec des formules de déterminant et des produits extérieurs de partout en coordonnée), est l'application linéaire de C(M) dans T*(M) définie de la façon suivante, à la fonction f on doit associer un élement du dual de T(M), c'est tout simplement l'évaluation X(f). Donc df(X)=X(f).
+
+Le commutateur des champs de vecteurs [X,Y] = XY-YX est un crochet de Lie (bilinéaire alterné Jacobi), la relation de Jacobi découle de la règle de Leibnitz définissant les dérivations. En fait on peut penser à cette algèbre de Lie comme celle du groupe des difféomorphismes de M. Pour comprendre ce dernier algébriqueent, on remarue qu'il s'envoie dans Aut C(M) (l'injectivité découle de l'existence d'approximations des dirac dans l'espace des fonctions lisses), et son image je ne la connais pas, ce serait bien si c'était surjectif...
+
+Maintenant viennent les fibrés. Et là, le théorème de Swan-Serre dit que un fibré sur M c'est pareil qu'un module projectif sur C(M), mais là je vous renvoie à la page wikipédia :) Alors vous allez me dire, n'essaie même pas de me vendre les fibrés via les modules projectifs !
+Ok, soit on aime soit on aime pas, en effet le point de vue algébrique se corse un peu, mais c'est l'association des deux qui est fructueuse. Par exemple si vous aimez les variétés, et si je vous file n'importe quelle R algèbre, eh bien vous pouvez vous imaginer dans la tête que c'est l'algèbre des fonctions C infini sur une variété connexe non vide (euh alors là j'avoue que je ne sais pas trop quelles sont les conditions, et si la catégorie C infinie est la bonne à prendre pour avoir equivalence. Il y en a qui préfèrent penser algèbres de fonction rationelles sur des variétés algébriques, ou bien analytiques sur des variétés analytiques).
+En tout cas s'il faut choisir entre section de fibré tangent et dérivation d'une R algèbre, je sais laquelle je prends, mais le mieux c'est d'avoir les deux.
+
+[[ Remarque 1 : Si on aime l'algèbre tensorielle / extérieure on peut s'amuser à définir les divers fibrées de tenseurs de type (p,q) c'est à dire p covariants, et q contravariants : (T tenseur p fois) tenseur (T* tenseur q fois). Idem avec les produits extérieurs de T*M et on a les Omega. On a des algèbres graduées et on peut alors prolonger la différentielle extérieure comme l'unique application sur l'algèbre gradue Omega(M) qui augmente le degré de un, qui vérifie un Leibnitz pour le produit extérieur et de carré nul dod=0, vous me voyez venir mais je ne vais pas vous embêter plus car sinon vous allez faire dod0 (serait-ce le titre du groupe ?) ]]
+
+Essentiellement avec la remarque 1 on voit qu'on va pouvoir traduire plein de choses sur la géométrie / topologie différentielle de la variété en termes de la structure d'algèbre différentielle graduée Omega(M) (et de sa cohomologie).
+Mais maintenant j'aimerai juste dire qu'on peut s'amuser à rajouter de la structure sur M, par exemple une métrique riemanienne et voir ce que ça veut dire algébriquement. Je vais juste donner l'exemple d'une structure symplectique car c'est un objet qui m'a souvent laissé un peu perplexe, et pourtant c'est fondamental, par exemple en mécanique hamiltonienne (c'est à dire toute la mécanique classique).
+Au passage j'ai entendu dire qu'une année Sikorav faisait un cours d'EDP, jusqu'à ce qu'il pose l'équa diff à étudier, et après il a dit un truc du genre "c'est de la géométrie symplectique donc on va faire cela pour les 10 cours restants".
+
+[[Remarque 2: Géométriquement, une variété symplectique c'est une variété M de dimension paire 2n avec une deux forme w (w appartient au second produit extérieur de T*M) qui est fermée (dw=0), et non dégénérée en tout point (ou encore telle que w^n est une forme volume ie ne s'anule pas).
+La façon dont j'aime comprendre cela, c'est de dire (tout comme une métrique riemanienne permet de mesurer des longueurs cad faire de la géométrie euclidienne, tout comme une structure conforme permet localement de mesurer des angles de toutes dimensions) qu'une forme symplectique permet localement de mesurer l'aire d'un triangle, ou d'un parllélogramme si vous préférez. Sa puissance nième mesurera le volume des 2n-paréllélipipèdes.
+Ok ça c'etait pour essayer de démistyfier un peu le truc. ]]
+
+Si w est une structure symplectique, alors on peut voir w, élément (alterné) de T*M tenseur T*M = Hom(TM,T*M), comme établissant, par l'hypothèse de non-degenerescence, un isomorphisme entre TM et T*M : en formules on associe à X dans TM  l'élément w(X,.) du dual T*M de TM. Mais souvenons nous que la différentielle extérieure de C(M) vers T*M transforme une 0-forme f en une 1-forme df, on peut alors revenir dans les champs de vecteurs par l'inverse de w, cela définit une application linéaire de C(M) vers TM, dont le noyau est donné par celui de d, c'est à dire les constantes. On appelle ce X_f = w^-1(df) le champ Hamiltonien de f.
+
+En général, un champ X est Hamiltonien lorsqu'il existe f tel que w(X,.)= df et en appliquant la dérivée de Lie L_X à w, la formule magique de Cartan L_X = d o i_X + i_X o d donne L_X w = i_X o dw + dw(X,.) = dw(X,.) = dod f = 0. Réciproquement, L_X w = 0 signifie que la 2-forme dw(X,.) est fermée, donc localement exacte et w(X,.) = df.
+
+Mais alors on peut utiliser la structure de crochet de Lie sur les champs de vecteurs Hamiltoniens (le crochet des Hamiltoniens reste un Hamiltonien avec la formule magique de Cartan à L_X qui vaut [X,.] sur les champs de vecteurs) permet de définir un crochet de Lie sur les fonctions {f|g}=[X_f,X_g] = df(X_g) = df (w^-1 dg) = df \wedge dg (tau) où tau est un champ de 2-vecteurs, élément du second produit alterné TM wedge TM, c'est l'inverse de w si l'on veut ; on peut aussi écrire {f|g}=df(X_g)=w(X_f,X_g). On a donc que {|} est un crochet de Lie, et que {f|.} est une dérivation de C(M) pour tout f.
+
+Algébriquement, une structure symplectique sur M devient donc sur C(M) une structure de Poisson = Lie + Leibnitz, c'est à dire une application R bilinéaire alternée {|} : C(M) x C(M) dans C(M) qui vérifie Jacobi et telle qu'en plus fait de {f|.} une dérivation de l'algèbre C(M). Eh bien ceci équivaut moralement à une structure symplectique (pas tout à fait car il y a des structures Poisson qui ne sont pas symplectiques), cela fait certes beaucoup de propriétés mais au moins on comprend bien tout, nottament imaginer ce que veut dire dw=0, ça peut mener à quelques insomnies.
+
+[[ Remarque 3 : En géométrie algébrique la philosophie est la même, sauf qu'on peut dire encore plus de choses parce qu'il y a plus de structure, au prix d'un certain background en en algèbre commutative (qui effraye un peu au début). Il y a trois sources de points techniques qui en sont responsables : questions d'algèbres finiment engendrées (normalisation de Noether et base de Hilbert), questions de nilpotents (radicaux etc), et la question "Galoisienne" des points conjugués qui classiquement pousse à toujours travailler sur un corps algébriquement clos (Nullstellenzatz), mais qui pour être dépassée nécessite de faire des changements de scalaires et d'étendre la notion même de point... (et qui nous ont fait sentir bêtes à ne pas comprendre ce que c'est qu'un "point" dans le cours de Lie Fu ^^) ]]
+
+
+Suite à une discussion avec Mickaël Nahon.
+Précisions sur la correspondance entre catégorie des algèbre C(M) et variétés différentiables.
+
+Variété lisse c'est :
+1) espace topo
+2) separe haudorff, 
+3) base deno d ouverts (equivaut a separable)
+4) localement Rn
+5) changements de cartes lisses
+
+On va traduire tout ça sur la R-algèbre commutative unitaire des fonctions lisses C(M).
+
+Un théorème de Gelfand dit que les idéaux maximaux des fonctions continues sur un espace topo sont les fonctions qui s'annulent en un point de l'espace. Donc on pense à un point comme à un ideal maximal m.
+Par ailleurs, le développement de taylor d'une fonction lisse fait correspondre le cotangent avec m/m^2.
+
+1) R ev topologique
+2) Ideaux maximaux sont fermés
+3) R evt separable.
+4) Tout ideal maximal m verifie m/m^2 est un R-ev de dim n.
+5) L'espace des opérateurs de C(M) dans C(M) qui n'augmentent pas le support est de dim infinie sur C(M).
+
+Pour la condition 5 il faut dire ce que ca veut dire "n'augmente pas le support".
+Ca veut dire que "support" de Fu inclu dans "support" de u pour tout u dans C(M).
+Et on peut définir le support comme l'adhérence dans C(M) du complémentaire du "lieu d'annulation".
+Et le lieu d'annulation comme l'intersection des idéaux maximaux m tels f modulo m est nul dans C(M)/m.
+
+La cohérence de la condition 5 avec la notion de lissité est assurée par un théorème de Peetre qui dit que les
+opérateurs R linéaires n'augmentant pas le support sont les somme finies de a_k(x)d^kf(x).
+Donc on est une variété C^r si l'espace des tels opérateurs est de dimension... exo ! 
+
+Remarque : La condition 5 sera adaptable à C^r pour tout r plus grand que 1, mais notez qu'on a supposé C^1 pour définir la dimension du cotangent au point 4. On pourrait s'en passer via la notion de dimension topologique d'un espace, et traduire ça en termes de fonctions. On touche là du doigt la différence algébrique fondamentale entre C^0 et C^1...
+Remarque : On voit qu'on n'a pas eu à parler de faisceau, et c'est par ce que le faisceau des fonctions lisse est flasque: les applications de restrictions sont surjectives autrement dit tout est contenu dans l'algèbre des fonctions sur tout l'espace et on peut s'amuser à localiser en restant dans cet espace. Cet propriété fout le camp dès l'analytique, où il faut faire appel à la notion de faisceau.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MAIL POUR JULIEN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+Salut Julien,
+
+Je t'adresse là un long mail, qui commence par un résumé de ce que j'ai compris en un survolant les 4 premières sections du papier de Thurston. Ensuite je rappelle les quelques points dont on avait parlé sur la section 5. Enfin je parle de quelques petites idées. Au cas où tu aurai déjà lu le papier de Thurston, ou préfère ne pas lire mon résumé du papier, j'ai mis en italique les choses que j'ai rajouté en plus, sauf à la fin quand je m'en écarte.
+
+I] Intro :
+
+Thurston explique dans l'intro qu'il va définir une distance asymétrique L sur l'espace de Teichmuller de S, pensé comme espace des métriques hyperboliques marquées (X,g).
+
+Cette distance est analogue à celle de Teichmuller, mais au lieu de s'intéresser à des applications quasi conformes et mesurer leur défaut de conformalité optimal, il va regarder l'ensemble des applications Lipschitz entre deux telles métriques, et considérer l'infimum L(g_X,g_Y) de leurs normes de Lipschitz défini comme :
+L(f) = supremum sur paires de points distincts du log (distances des images par f / distance entre les points).
+
+Comme la famille des fonctions Lipschitz est équicontinue, elle est compacte, donc l'infimum des normes de Lipschitz est atteinte, pour une application continue.
+
+II] Propriétés de L(g_X,g_Y)
+
+Attention cette distance n'est pas symétrique, comme on le voit à cause du lemme du col, quand on étire un cylindre hyperbolique en augmentant sa longueur de A à B, le tour du col s'affine passe de exp(-A) à exp(-B), dans un sens on mesure B/A et dans l'autre exp(-A)/exp(-B) ce qui est bien différent. Il préfère ne pas la symétriser car la version asymétrique est géométriquement plus parlante (mais un papier de Papa & Théret étudie sa symétrisation).
+
+Il montre la propriété de séparation de cette métrique, en s'appuyant sur le fait qu'une application continue au plus 1-Lipschitz qui préserve l'aire est nécessairement une isométrie.
+
+III] Une autre façon de comprendre cette distance K(g_X, g_Y)
+
+Un des objectifs du papier est de montrer que cette distance de Lipschitz est K(g_X,g_Y) égale au
+supremum sur l'ensemble des courbes de S des log( de la longueur pour g_Y / longueur pour g_X).
+
+En fait ce suprémum peut être pris sur les courbes simples, d'après un lemme qui permet de simplifier une intersection (3.4 shrinking arround the waist, et 3.5 supremum principle), et donc qu'il peut être pris par continuité sur l'espace des laminations mesurées.
+
+Par compacité, ce suprémum est atteint sur l'espace des laminations mesurées projectives (de manière non unique, mais on peut définir un unique support de lamination topologique et les laminations mesurées atteignant l'extrêmum correspondent à certais choix de mesures transverses sur cette lamination), et Thurston va construire
+
+L'intuition qu'il donne dans l'intro est la suivante : quand on essaie d'habiller une surface avec une certaine forme par un habit élastique ayant la bonne topologie mais dont la métrique au repos est différente, l'habit en s'étirant pour épouser le corps va faire des plis dans des directions localement parallèles, le lieu des plis étant le support d'une lamination topologique. Cette lamination topologique est unique, au sens où elle ne dépend que du couple (ordonnée) de points dans l'espace de Teichmuller, la non unicité provient de la répartition de la mesure transverse à ce support.
+
+Remarque :
+Je pense que l'intuition suivante à également du sens : en se souvenant que PML est le bord de Teichmuller, et en imaginant Teichmuller comme grosso modo un espace hyperbolique, la lamination mesurée pour passer de X à Y est en quelque sorte le point du bord correspondant à la direction tangente pour aller de X à Y ; en fait on doit pourvoir être plus précis et dire que "le" vecteur tangent à X dans la direction Y correspond à "un" point de PML.
+
+Thurston va construire les correspondances entre lamination extrêmales et applications extrêmales.
+Pour cela il introduit un modèle (proposition 2.2 triangle expands) pour ce qu'il se passe sur un triangle idéal.
+
+IV] Déformer une métrique en utilisant une lamination : les stretch maps
+
+Thurston définira les cataclysmes qui sont des moyens de se déplacer dans l'espace de Teichmuller, généralisant les earthquake (cataclysme "parabolique" car c'est un "twist de Dehn" le long d'une lamination mesurée) et les 'stretch maps' qu'il introduit également (correspondant aux cataclysmes "géodésiques") qui permettent de passer d'une métrique g, munie d'une lamination géodésique l maximale (complémentaires triangles ideaux) à la métrique h = stretch(g,l,t) située distance t de g "dans la direction l" c'est à dire que l réalise le supremum pour la distance K=L sur les applications isotopes à l'identité.
+
+A la lamination géodésique l il associe un feuilletage mesuré transverse F tel que la logueur des segments dans l correspond à leur mesure transverse par rapport à F. Dans le modèle d'un triangle idéal F est construit en utilisant les horosphères centrées en les points idéaux, et entre les deux on interpole comme on peut. C'est ce feuilletage qui lui permet de défnie
+
+Je n'ai pas regardé cette section en détail car ce n'est pas trop ce qui m'intéresse.
+
+V] Structures convexe sur PML
+
+On en avait parlé vendredi, je résume vite fait les quelques points qu'on avait dit fournissant une "vision" de PML.
+
+Thm 5.1 : Pour toute structure hyperbolique g dans Teich(S), et notant l un élément de PML, la différentielle en g de log length(l,.) plonge PML comme bord d'un convexe contenant l'origine de l'espace cotangent à Teich(S) en g.
+
+La version ifinitésimale de la distance K définit une métrique Finsler asymétrique sur l'espace Teich(S), dont la boule unité est le convexe dual, les géodésiques sont les stretch maps.
+
+Thm 5.2 : l'application qui a l dans PML associe le champ de vecteurs Earthquake_l / length(l) envoie aussi PML sur le bord d'un convexe contenant l'origine de l'espace tangent à Teich(S).
+
+Cela donne une autre métrique finslerienne, pour laquelle la boule unité est formée des Erathquake de vitesse un mais dont les géodésiques globales. Il suggère page 22 que la distance de deux métriques g,g' en suivant un chemin géodésique pour la métrique Finsler des earthquake pourrait être solution d'un problème minimisant, mais il dit ne pas connaitre d'interprétation globale pour un tel problème.
+
+J'ai l'impression que c'est une question un peu analogue à "combien faut il de paraboliques pour passer entre deux structures hyperboliques". Si on ne s'autorisait que des chemins erathquakes par morceaux avec des morceaux de longueur un alors ce serait vraiment analogue, mais là on se permet d'interpoler encore plus finement. Et d'ailleurs surement que cette distance revient essentiellement à compter le nombre de paraboliques entre les deux classes d'isotopies des marquages, les reste ne comptant que pour très peu.
+
+Par ailleurs la structure symplectique {l,l'} sur l'espace des laminations mesurées donnée par la dérivée de lenght_l' par rapport au champ de vecteur Earthquake_l (que l'on peut calculer comme intégrale du cosinus de l'angle d'intersection), fournit bien via ce plongmeent la forme symplectique de Weil-Petersen sur Teich(S), cela est du à Scott et Wolpert. Autrement dit ces deux plongements dans le cotangent et le tangent définissent un appariement sur ML qui coincide avec la structure symplectique.
+
+Il y a deux types d'irrégularités au bord du polytope convexe, et les multicoubes simples présentent les deux :
+
+1) Les laminations toplogiques non uniquement ergodiques ont plusieurs laminations mesurées projectives associées, qui forment un simplexe plat dans le bord. IL est plat parce que la longueur pour g de la lamination mesurée dépend linéairement des poids (mais attention ces plats dans certaines directions peuvent être aussi anguleux dans d'autres).
+
+Au passage je pense que la dimension de ce simplexe correspond au rang maximal des valuations géométriques portées par de telles laminations (ou le rang rationel maximal pour les valuations de rang rang 1, ie archimédiennes).
+
+2) Les laminations non maximales forment des angles : on peut donc prolonger de plusieurs façons, c'est à dire que plusieurs faces s'appuyent sur cette arête anguleuse ; la dimension des faces correspond au nombre maximal de composantes qu'on peut ajouter, tandis que celle l'arête est un simplexe comme au dessus.
+
+A partir de là je m'écarte du papier...
+
+Donc il y a toute une hierarchie de points plus ou moins extremaux, donnée par le nombre de points extrêmaux nécessaires pour l'exprimer comme barycentre, ou encore par la codimension de l'espace tangent, et coincide avec le rang rationnel maximal d'une valuation géométrique archimédienne. Les points etrêmaux sont les courbes simples, qui sont dense.
+
+Par ailleurs il y a une structure très autosimilaire, puisque le mapping class group agit en préservant la structure PL donc les angles et les simplexes plats ainsi que les points entiers, et comme elle transitivement sur les décompositions en pantalons (denses elles aussi pourvu que l'on s'autorise à bouger dans le simplexe des mesures associées à la décomposition), elle balade ces irrégularités un peu partout, de manière assez symétrique.
+
+Regardons un peu cette action du mapping class group :
+
+On devrait pouvoir interpréter la classification de Thurston des difféomorphismes de manière analogue à celles des isométries de H^n en regardant les points fixes. S'il n'est pas périodique, c'est à dire qu'il ne fixe pas un point à l'intérieur de Teich(S), alors il a au moins un point fixe sur le bord. S'il n'en a qu'un, alors il fixe une lamination mesurée et agit comme le temps 1 d'un flot Earthquake, or cet Earthquake doit se refermer, donc la lamination associée est une multicourbe simple. Enfin s'il a deux points fixes dont l'un est répulsif l'autre est attractif alors selon leur nature (nombre de composantes uniquement ergodiques, et "degré de maximalité", cad la nature dynamique et dimension des espaces tangents), on récupère un décomposable ou un pseudo Anosov dont on lit les feuilletages stables et instables associés.
+
+Dans ce dernier cas je ne sais pas trop ce que la nature (son degré d'irrégularité encodé par l'aspect dynamique, et dimension de l'espace tangent) des laminations stables et instables peut être, mais ce qui est certain c'est qu'elles ne peuvent pas être n'importe quoi : un difféo est une composition de Dehn twists, quand on itère le difféo on a une itération périodique de paraboliques, et le point du bord est donc un analogue d'un irrationel quadratique, pas n'importe quel réel (je m'appuye sur le cas du tore et la décomposition en fractions continues).
+
+Je ne sais pas non plus dans le cas hyperbolique comment la nature des laminations stables et instables renseignent la classe du difféomorphisme, peut être une sorte de complexité...
+
+En tout cas j'aimerai proposer une mesure de la complexité : un difféomorphisme de S fournit une action sur PML qui est une sphère avec une mesure nuturelle, celle de Thurston. Cette mesure passe au quotient (qui topologiquement est le produit d'un cercle avec un éqauteur de PML (un S^{dim ML-2}) dans le cas pseudo Anosov), et le volume de ce quotient est un invariant de la classe d'isotopie du difféomorphisme Phi.
+
+Il est tentant de faire apparaitre ce volume m(Phi) dans une la limite "à la Mirzakhani-Rafi-Souto" disant que le nombre de courbes laminations entières l' telles i(phi(l'),l)<N équivaut à m(phi).m(l).N^dim. Peut être que cet invariant est déjà quelque chose de connu par ailleurs, par exemple lié au spectre de la matrice symplectique associée à phi, au hasard le déterminant.
+
+Je vais pas tarder à m'arrêter là, mais je me disais qu'il serait peut être bon de comprendre deux choses en rapport avec cette image de PML :
+a) Le théorème de Hatcher-Thurston qui dit que deux décopositions en pantalons sont reliées par un nombre fini de mouvements spéciaux. Ca veut dire qu'on voyager entre les simplexes associés en voyagent certaines arêtes spéciales.
+b) La structure modulaire de Luo, qui a l'air de dire que l'action du Map_{g,n} se restreint à cet ensemble d'arêtes spéciales à celle de PSL(2,Z) produit semi direct avec un gros groupe symétrique.
+
+Enfin je mentionne une dernière chose concernant ta question au sujet de la complexité d'une trois variété M obtenue par scindement de Heegard H \cup_phi H. (On cherche en fin de compte à mesurer la complexité du difféo de recollement et c'est d'ailleurs ce qui m'a mené à proposer l'histoire de covolume dans PML susmentionné mais après réflexion je ne pense pas que cesoit relié).
+
+On devrait pouvoir lire dans la combinatoire du polyèdre quotient PML/phi la complexité cherchée... mais ce quotient est compliqué et plutôt que de travailler au niveau des difféos, (différents difféomorphismes peuvent donner le même variété) on peut travailler avec les appariements de courbes.
+
+Un scindement de Heegard consiste à identifier une multicourbe simple à g composante avec une autre, on peut donc considérer Omega l'ensemble des adhérences d'orbites sous le mapping class group de multicourbes simples à g composantes. Un scidement consiste en une involution sur Omega, et tu cherches le nombre de points fixes, n'est ce pas ? Quelle est la topologie d'une de ces orbite dans PML, c'est un sphère ? Et quelle est la topologie de Omega ?
+
+amitiés, christopher
+
+%%%%%%%%%%%%%%%%%% MAIL POUR TRISTAN Les (pré)faisceaux et leur cohomologie %%%%%%%%%%%%%%%%%%
+
+Je ne connais (vaguement) que la notion de (pré)faisceau ou de cohomologie sur un espace topologique, apparement ca se fait sur un topos mais ca je connais pas et je crois que l'idée c'est que je te donne une intuition topologique. Je commence donc par te parler d'espaces topologiques.
+
+Chapitre 1 : Espaces topologiques
+
+Remarque introductrice :
+On parle rarement des définitions 0) et 3) que je vais te donner, et pourtant je pense que ce sont celles qui s'approchent le mieux de deux intuititions que l'on veut capturer dans la notion d'espace topologique :
+0) on veut formaliser la notion de voisinage
+3) on veut formaliser la notion de convergence (ou plutot de l'ensemble des valeurs d'adhérences)
+c) Il y a aussi la raison historique qui provient de la quête d'une bonne notion de continuité, mais cela découle de la notion de proximité en jouant avec la définition : un application continue envoie des points proches sur des points proches.
+
+Definitions equivalentes :
+Un ensemble X est muni d'une structure d'espace topologique si l'on s'est donné de manière équivalente :
+0) pour chaque point x une collection d'ensembles V(x) appelés ses voisinages vériant des axiomes
+1) un ensemble de sous parties qu'on appelle les ouverts et qui vérifie certains axiomes
+2) un ensemble de sous parties qu'on appelle les fermés : complémentaires des ouverts
+3) une façon de dire quand est ce qu'une suite converge (mais ceci est à la fois faux et imprécis) donc plutôt :
+3) un opérateur de "cloture" sur l'ensemble des parties, appellé l'adhérence : plus petit fermé qui contient
+
+Axiomes pour les définitions :
+0) Voisinages : 
+pout tout x \in X l'ensemble de ses voisinages V(x) est non vide, 
+x est contenu dans chacun de ses voisinages U \in V(x)
+l'intersection finie de deux voisinages est un voisinage
+un ensemble qui contient un voisinage de x est un voisinage
+pour tout voisinage U de x il existe un voisinage W de x tel que W soit voisinage de tout u \in U
+1) Pour l'ensemble des ouverts : contient X et vide, stable par union quelconque et intersection finie.
+2) On en déduit les axiomes pour l'ensemble fermés.
+3) On vérifie que l'intersection de tous les fermés contenant une partie E est bien un fermé et que c'est le plus petit. On le note adh(E) et on constate qu'il vérifie les axiomes de cloture (au sens de l'algèbre universelle) :
+-E est inclu dans adh(E)
+-E inclu dans F implque adh(E) inclu dans adh(F) (croissant)
+-adh(adh(E) = adh(E) (idempotent)
+
+Equivalence des définitions :
+L'équivalence 0 et 1 est facile : si on s'est donné des ouverts, alors on dit que les voisinages d'un point sont les ouverts qui le contiennent, si on s'est donné les voisinages, alors on dit que les ouverts sont les ensembles qui sont voisinages de tout leurs points. Faut juste vérifier les axiomes.
+L'équivalence 2 et 3 est facile également : on a définit 3 à partir de 2 et on retrouve 2 à partir de 3 en disant que les fermés sont les ensembles égaux à leur adhérence.
+
+Exemples :
+1) Un grande source d'exemples provient des espaces métriques
+(qui contient graphes, espaces vectoriels normés et variétés riemanniennes)
+N'hésites pas à me demander des exemples d'un genre particulier.
+2) Un ensemble partiellement ordonné est muni de la topologie de l'ordre : engendré les ensembles de la forme "tout ce qui est plus grand que x", ou "tout ce qui est plus petit que y".
+Voir remarque 1) ci dessous pour la notion "d'engendrée par".
+(Je me souviens avoir "découvert" ca en devoir d'info en spé, et j'avais utilisé des notions de continuité et de compacité pour répondre à une question soit disant difficile sans trop me fouler, retrospectivement c'est la première fois que je voyais le lien entre compacité et des choses qui tirent plus vers la logique, mais la c'etait plutot de l'algorithmique liée à un problème d'arithmétique si je me souviens bien.)
+3) Beaucoup d'espaces fonctionnels (des espaces de fonctions entre deux espaces) ont leurs topologies propres, ils en ont même plusieurs, et on joue souvent avec plusieurs d'entre elles. Par exemple l'espace des fonctions analytiques C^infini de R dans R. La topologie "naturelle" c'est un topologique qui va dire que deux fonctions sont proches si toutes leurs dérivées sont proches en "norme sup". Mais les fonctions C^infini sont en particulier C^0 c'est à dire continues, et ils héritent donc d'une topologie moins restrictive qui est celle de la "norme sup". Là il faudrait que je détaille quelques d'exemples car c'est fondamental pour comprendre l'origine de la notion de faisceau, donc je tacherai d'en l'inclure dans mon prochain mail.
+A ce sujet je peux te parler d'un truc drôle, c'est une question que je me suis longtemps posée (et que j'ai longtemps posée) et je n'ai jamais eu de réponse (j'ai compris cette année en expliquant des trucs à Sonia). La question c'est : pourquoi en dimension infinie, le dual analytique d'un espace vectoriel topologique (souvent un espace de fonctions) est d'autant plus gros que l'espace est petit ?
+
+Remarques : 
+Souvent c'est pratique de se définir une topologie (par les ouverts) en se donnant une (pré)base et en utilisant ces notions pour transporter des topologies via des applications.
+1) Un ensemble B de parties est une prébase d'une topologie T si T est la plus petite topologie qui les contient, on dit aussi la moins fine, c'est celle qui contient le moins d'ouverts, et donc le moins de voisinages.
+Concrètement elle se construit en prenant toutes les intersections finies d'éléments de B, ca nous donne B' et puis on prend les unions quelconques d'élements de B' pour obtenir T.
+2) Une prébase est une base si elle est déjà stable par intersection finie (je sais pas à quoi ça sert mais ça peut eviter de s'emêler les pinceaux en lisant certaines littératures.
+3) Supposes que tu as une famille de fonctions {f_j} entre deux ensembles X et Y.
+3a) Topologie finale : si X a une topologie, tu peux prendre la topologie la plus fine, c'est à dire qui contient le plus d'ouverts, sur Y et qui laisse les f_j continues. Concrètement U \subset Y est ouvert ssi les f_j^-1(U) le sont.
+3b) Topologie cofinale : si Y a une topologie, tu peux en mettre une sur X en déclarant que c'est la moins fine qui rende les f_j continues.
+3c) Moyen mnémotechnique : la topologie "finale" est la plus fine (les gens se gourent toujours entre la plus la moins fine, alors je te laisse imaginer Grenier quand il se retrouve à faire la partie sur la topologie faible*...)
+3d) Par exemple a souvent à faire à des copies Y_j d'un espace Y assez simple, et X un sous espace de \prod_j Y_j, et pour f_j les projections de X vers les facteurs Y.
+
+
+Les propriétés les plus importantes en topologie sont celles de séparation, de compacité, de complétude, de connexité.
+Pour en savoir plus demandes moi ou wiki est super bien pour ces choses là :)
+
+
+
+Chapitre 2 : (pré)faisceaux par les exemples.
+
+
+Des exemples d'espaces fonctionels :
+
+
+Comment en est on arrivé à la notion de faisceau ?
+
+
+%%%%%%%%%%%%%%%%%%%%%%% Mail pour Leo %%%%%%%%%%%%%%%%%%%%%%%
+
+Salut Léo,
+
+Voici quelques éléments au sujet d'une éventuelle structure convexe sur l'espace des laminations mesurées. Ce mail suppose que tu as lu les quelques pages (à partir de la page 7) du mémoire que je te renvoie ("topology of hyperbolic surfaces"). Un survol des wikipédia sur l'espace de Teichmuller peut être utiles.
+
+Je me place dans le cas d'une surface S hyperbolique cad de caractéristique d'euler<0, avec ou sans trous mais dans ce qui suit je fais comme s'il y en avais pas quand j'écris les dimensions des espaces de modules. L'espace de Teichmuller T(S) est analytiquement difféo à une boule ouverte de dimension 6g-6. Son bord, l'espace des laminations mesurées projectives PML(S) est homéomorphe à une sphère de dimension 6g-7.
+
+Mieux, l'espace ML a une structure de variété affine par morceaux entière,
+et PML une structure de variété projective par morceaux qui est PL homéomorphe à la sphère. Entière signifie que les changements de cartes sont des applications PL à coefficients entiers.
+
+Concrètement pour ML, on a une famille de cartes, qui sont des R^{6g-6}, donnés par les "train tracks" ( https://www.ams.org/notices/200303/what-is-web.pdf ou https://en.wikipedia.org/wiki/Train_track_(mathematics) ensuite le papier ci-joint de Hatcher est très bien et pour aller plus loi le livre de Penner et Harer ci joint mais c'est vraiment pas une priorité et pas super facile à s'y retrouver avec leur terminologie jamais réintroduite).
+
+L'idée c'est qu'on peut encoder une courbe simple en mettant des poids sur un train track.
+Un train track donné correspond à une carte via les différents systèmes de poids admissibles.
+
+I] Quelle est la tronche de cette sphère PIL ?
+
+1) Parlons d'abord de sa régularité en chaque point en fonction de sa nature, et plus précisément de la nature de la lamination géodésique (ie non mesurée) sous jacente. Tout ceci (et bien plus) peut être trouvé dans la section 5 de l'article de Thurston ci joint.
+
+1a) De manière manière générique, une lamination géodésique est en quelque sorte le résultat que tu obtient quand tu appliques une suite infinie un peu aléatoire de twists de Dehn à une courbe simple : elle ne contient pas pour feuille une courbe simple, et chaque géodésique est dense dans toute la lamination, et une ocupe transverse à la lamination ressemble à un Cantor. Ca c'est les points "lisses" le la sphère PL.
+
+Mais il y a deux sources d'irrégularités : les "arêtes" et les "plats simpliciaux".
+
+1b) Les plats correspondent aux laminations topologiques qui admettent plus d'une classe projective de mesure, autrement dit elle ne sont pas uniquement-ergodique. Ca veut dire que l'adhérence d'une feuille ne sera pas toute la lamination mais une partie seulement.
+
+1c) Les arêtes correspondent aux laminations topologiques non maximales ; maximale c'est quand son relevé au revetement universel a pour complémentaire une union disjoite de triangles idéaux ; donc non maximale ça veut dire que le complémentaire de la lamination dans la surface contient soit du genre, soit des polyèdres idéaux qui ne sont pas des triangles, et donc tu peut rajouter des géodésiques simples pour redécouper tout ça. C'est parce que tu peux rajouter des géodésiques qu'on dit non-maximale. Et tu sens bien que les différentes facons de rajouter des géodésiques va te faire déplacer dans PML en sortant de l'arête dans des régions "un peu plus génériques".
+
+Certaines laminations peuvent être à la fois sur des arêtes et des plats, par exemple les unions de courbes simples : elle admet plusieurs mesures transverses (l'ensemble des mesures transverses est un simplexe dont la dimension est le nombre de courbes), et elles ne sont pas maximales, même pour une décomposition en pantalon puisque dans chaque pantalon tu peux t'amuser à ficeler une géodésique infinie qui va s'enrouler autour de deux des trois bords.
+
+2) Globalement, la géométrie de PML est un polytope sphérique à l'allure assez fractale, parce que ya une action du mapping class group, qui agit en préservant la structure PL et de manière plutôt "presque transitive" au sens dynamique du terme, c'est à dire ergodique, ainsi qu'au sens combinatoire du terme car agit transitivement sur les décompositions en pantalons (une décomposition en pantalon c'est un ensemble maximal de courbes simples disjointes dans la surface, il y en a 3g-3 et).
+
+La structure symplectique sur T(S) dégénère en une structure syplectique sur ML (attention pas PML qui est de dim impaire). Pour dire la vérité on a d'abourd trouvé une formule pour la struct symplectique sur ML en termes des cartes train tracks en s'amusant à relever la structure d'intersection du H_1 (c'est des biduoillages techniques), et plus tard Papadopoulos et Penner ont montré (ci-joint) qu'il y a avait bien cette propriété de dégénérescence mais... à ma connaissance que pour le cas d'une surface ayant au moins un point marqué (cad un cusp). Je ne sais pas si quelqu'un s'est amusé à le prouver en compact sans bord, mais moi j'y pense comme si c'était vrai.
+
+II] Maintenant quels sont les indices pour une structure convexe... et qu'entends-t-on par convexe.
+
+Déjà il faudrait voir ce que ca donne pour le tore troué, la plus simple des surfaces hyperboliques. On a ML = R^2 modulo symétrie par rapport à l'origine, donc c'est un cône sur S^1 : toujours homéomorphe à R^2 mais c'est pas tout plat à l'origine. Par contre PML c'est le cercle RP^1, les courbes simples là dedans correspondent à QP^1 : voir le papier de Hatcher ci-joint pour des images suggestives (et pour plus sur ce que je suis en train de te raconter).
+
+En genre plus grand (donc dim plus grande pour ML), j'aimerait définir l'enveloppe convexe d'un ensemble de points de PML ou à la rigueur de ML, mais je ne comprends pas encore très bien s'il existe une telle notion invariante par le mapping class group.
+
+Thurston a montré (article ci joint) comment plongé PML comme bord d'un convexe en chaque point de l'espace (co)tangent à T(S). De ce point de vue là, la question c'est à quelpoint cette structure convexe dépend du point auquel on se passe ?
+
+Amitiés,
+Christopher
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Proof of lemma and positive %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{lem}
+For all $\Gamma_1 \neq \Gamma_2$ multicurves, the set $N(\Gamma_1,\Gamma_2)=\{\lambda \in \ML \mid i(\lambda,\Gamma_1)\neq i(\lambda,\Gamma_2)}$ is open and dense in $\ML$.
+\end{lem}
+
+\begin{proof}
+The intersection functions $i(\cdot,\Gamma_j)$ are continuous, so the set of points where they take equal values is closed.
+%
+To prove it is dense, it is enough by proposition \ref{most_ml=pos} to show that every positive $\lambda$ is in the closure of $N(\Gamma_1,\Gamma_2)$.
+Since $\Gamma_1 \neq \Gamma_2$ there is a simple curve $\gamma$ such that $i(\gamma,\Gamma_1)\neq i(\gamma,\Gamma_2)$, also intersecting $\lambda$ by positivity.
+Now apply to $\lambda$ the twist flow along $\gamma$ defined in \cite[section 3]{Papa_remarques-ml_1986} (or \cite[section 4]{Papa_intersection-hamiltonian_1986}) to get $\lambda_t = H^\gamma_t(\lambda)$. Then by \cite[theorem 2]{Papa_remarques-ml_1986} (or \cite[theorem 4]{Papa_intersection-hamiltonian_1986}), we have $i(\lambda_t, \Gamma_j) = i(\lambda, \Gamma) + t \cdot i(\gamma, \Gamma_j) + o(t)$ as $t$ decreases to $0$.
+Consequently, there is a sequence of $\lambda_{t_n} \in N(\Gamma_1,\Gamma_2)$ approaching $\lambda$ and we are done.
+\end{proof}
+
+\begin{Prop}[Most measured laminations are positive]
+\label{most_ml=pos}
+The set of measured laminations $\lambda$ such that $i(\lambda,\gamma)\neq 0$ for every simple curve $\gamma$ is an dense $G_\delta$ of $\ML$.
+\end{Prop}
+
+\begin{proof}
+By \cite[section 3, lemma 2]{Papa_remarques-ml_1986} the set $N(\Gamma)=\{\lambda \in \ML \mid i(\Gamma,\lambda)\neq 0\}$ is the complement of a codimension-$1$ PL-submanifold, in particular it is open and dense (see also \cite[section 4]{Papa_intersection-hamiltonian_1986}). The set of positive laminations is the intersection of all $N(\gamma)$ so it is a dense $G_\delta$.
+\end{proof}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Suppose $i(\lambda,\gamma)\leq i(\mu,\gamma)$ for all $\gamma$ and choose $m_j\delta_j$ converging to $\mu$, then $i(\gamma,\mu)=0$, thus by maximality of $\lambda$ and $\mu$ their supports are equal $\mu$.
+
+Generically the goedesic lamination $\lambda$ is maximal.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MAIL TO ALEX WRIGHT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Dear Alex,
+
+We met at Grenoble about a year ago, and spoke about a combinatorial computation or Maryam's constants... i hope to send you soon a couple of things i started writting concerning those (basically once we understand and put together what is already know there is not much to add, but i've encoutered some issues and questions so its worth sharing them to anyone interseted nonetheless).
+
+Howerver this is not the object of my message : at the moment i'm working on a slightly different topic, which i would be equally pleased to share once i've written it up, but beforr then i have a few questions concerning measured laminations and i thought you would be the Wright person to ask :)
+
+So here there are : consider a measured lamination $\lambda$ such that $i(\lambda,\gamma)>0$ for every (simple) curve $\gamma$. First do those have a name ? I call them "positive" by soberness or lack of imagination.
+Second what can we say about the underlying geodesic lamination ? 
+It has no compact leaves and the complement has no components with genus.
+Is it maximal ? I'm not sure, i can't get rid of polygons... 
+Is it uniquely ergodic ? I don't see why neither.
+Third :  suppose $\lambda < \mu$ (that is $i(\lambda,\gamma) < i(\mu,\gamma)$ for every simple $gamma$)
+and that $\lambda$ is positive, can we deduce they are proportional ? Here are the steps i have in mind.
+
+First by taking a sequance of weighted simple curves converging to $\mu$, we get $i(\lambda,\mu)=0$.
+If positive imples maximal then i suppose this should imply they have the same support.
+If positive implies uniquely ergodic then we conclude they are proportional.
+
+In fact my main goal is to deduce proportionality of $\lambda$ and $\mu$ from $\lambda<\mu$ for a very wide (dense $G_\delta$) set of measured laminations $\lambda$. If positive is not enough then the aforementioned steps suggest that uniquely ergodic and maximal should be enough, however i would rather keep the notions as simple as possible for a non dynamicist at least in the statements (and maybe use more technical considerations in proofs).
+I know it is implicit in many papers that a "generic" point of ML (say for instance the smooth points, where the tangent space of PML is flat) is both maximal and uniquely-ergodic, but i don't know any clear statement i can cite, do you know any refereces ?
+
+Thank you for the time you spent reading and any help you can bring me,
+
+All the best, Christopher-Lloyd SIMON
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END OF TEXT UNSTABLE FILE TO BIG %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Mail pour Antoine Chambert-Loir %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Cher Antoine,
+
+On s'est rencontré au château du Goutelas il y a à peu près un an et demie, dont je garde un très bon souvenir (et des questions toujours en suspens dans un coin de ma tête, comme en témoigne le dernier paragraphe du mail qui t'évoquera quelque chose j'en suis sûr). Je t'envoie ce mail pour te parler de certaines idées concernant les matroides et la topologie des courbes dans les surfaces parce que je suis tombé sur le texte de ton séminaire Bourbarki au sujet des travaux d'Adiprasito, Hue et Katz. J'avoue que je n'ai pas compris grand chose dès que ça parlait de géométrie algébrique mais ce mail est également l'occasion de renouer contact. Allez je me lance !
+
+Soit S une surface topologique compacte orientable sans bord S (on pourrait faire des variantes avec bords ou points marqués). Les courbes fermée orientées dans S sont en bijection avec les classes de conjugaison du groupe fondamental pi_1(S).
+
+La structure des courbes dans une surface est riche, elle est liée à des questions dynamiques, d'arithmétique, à la géométrie des espaces de modules. J'aimerai la comprendre du point de vue de la combinatoire des algèbres d'incidence et des matroides, pas juste pour l'aborder d'un nouvel angle en espérant que quelque chose en sorte, mais parce qu'à chaque fois que je réfléchis à leur topologie, je finis tôt ou tard par me dire que tout ça doit trouver une explication (ou servir d'exemple) dans les théories combinatoires susmentionnées.
+
+Pour commencer je pense qu'on peut associer à une courbe (fermée orientée) de S un matroide, mais avant cela je vais en donner la raison et la motivation.
+
+Motivation principale : le polynome de Fricke de certaines courbes remplissant la surface se comporte comme le polynome caractéristique de son graphe "échiquier".
+
+Explication des termes : Par "remplissant" je veux dire que le complémentaire est une union de disques. Si les régions complémentaires de cette courbe sont de plus bicolorables (c'est le cas lorsque la courbe est nulle dans H_1(S,Z/2Z)) et c'est à cause de cette restriction que je dis "certaines", alors on peut définir le graphe échiquier en plaçant un sommet dans chaque face noire et reliant les sommets à travers les intersections qui séparent les faces.
+
+Remarques : quand je dis courbe (toujours fermée) je pense parfois à classe d'homotopie, ou classe d'isotopie générique. Les classes d'isotopies génériques diffèrent par les trois mouvements de Reidemeister. Si l'on s'amuse à regarder comment changent les graphes échiquiers par mouvements de Reidemeister, on voit des opérations familières depuis Kauffman. Parfois on souhaite choisir une classe d'isotopie minimalement intersectante, et il y a un résultat de disant que les représentants minimalement intersectants diffèrent par une suite de mouvements de Reidemeister du type triangle (pas besoin d'augmenter le nombre d'intersection).
+
+Il ne me reste plus qu'a parler du polynome de Fricke un peu avant d'expliquer la motivation principale:
+je connais deux manières d'introduire le polynome de Fricke d'une courbe, selon qu'on soit plutôt géomètre ou algébriste mais la première est essentiellement contenue dans l'autre.
+
+Au sujet du polynôme de Fricke :
+
+Pour chaque structure hyperbolique sur S, il y a un unique représentant géodésique de alpha. Sa longueur est reliée à la trace associée à la représentation d'holonomie de la structure hyperbolique par la formule trace rho ( alpha ) / 2 = cosh ( longueur alpha / 2 ). Le polynome de Fricke de la courbe alpha est une expression polynomiale qui calcule la trace de alpha en fonction de la trace de certaines courbes fixées de S. En général ce n'est pas un polynome mais un élément dans une algèbre de polynomes quotienté par un certain idéal de relations.
+
+Originellement, Horowitz a montré comment obtenir une famille finie fixée de 2^n courbes {delta_I : I \subset [1,n]} où n est le nombre minimal de générateurs du pi_1(S) tel que T_alpha = F_alpha ( T_{delta_I} ).
+
+La version que j'aime bien s'autorise comme variables toutes les T_gamma pour gamma courbe simple, et elle va associer à toute courbe alpha un polynome F_alpha dans Z[{T_gamma : gamma simple}]/(l’idéal des relations de trace). Je suis volontairement elliptique à ce moment là car ce que je vais dire dans un instant sera plus clair.
+
+L'espace des modules des structures hyperboliques de S (espace de Teichmüller) est une composante connexe de la variété (algébrique) des caractères X(S,R) = Hom( pi_1(S) , SL(2,R) ) // SL(2,R). Son algèbre des fonctions est engendrée par les fonctions traces T_alpha pour chaque courbe alpha qui à une classe de représentation rho associe Tr rho(alpha). Elles sont bien définies et les seules relations sont celles qui proviennent de la relation de trace dans SL(2) : Tr(AB)+Tr(AB^-1)=Tr(A)Tr(B). La décomposition de Horowitz des fonctions traces T_alpha en termes de certaines autres fonctions traces T_{delta_I} revient à donner une certaine présentation finie de cette algèbre.
+
+Mieux, on sait également que cette algèbre des fonctions C[X(S)] possède, en tant qu'espace vectoriel, une décomposition en somme directe sur la base des fonctions trace T_Gamma pour Gamma une sous variété de dimension 1 (multicourbe), c'est à dire une union disjointe de courbes simples non trivales, où l'on a défini T_Gamma comme le produit des T_gamma pour gamma composante de Gamma.
+
+Cela implique que n'importe quelle courbe alpha, sa fonction trace T_alpha est une certaine somme de T_Gamma pour Gamma multicourbe. En fait la preuve du résultat ci dessous donne une expression qui n'est rien d'autre qu'un analogue de la "state-sum formula" de Kauffman pour le polynome de Jones (en l'interprétant comme fonction de partition du modèle de Potts/Fortuit-Kastelein en physique statistique), et tout repose sur la formule de trace.
+
+Cette formule de trace T_{alpha.beta} + T_{alpha beta^-1} = T_alpha T_beta s'interprète topologiquement de la manière suivante. On suppose que les classes alpha et beta sont représentées par deux courbes qui s'intersectent en un point p. On base le groupe fondamental en ce point et la relation de trace établit alors une formule entre trois multicourbes qui ne diffère que localement autour du point p : l'un a une singularité de type croisement ordinaire en p, et les deux s'obtiennent en résolvant la singularité "à la Morse" des deux façons possibles. En itérant ce procédé on obtient la formule : -T_gamma = (-1)^{si(gamma)} \sum_zeta (-1)^h_0(zeta) T_zeta où si(gamma) est le nombre de points d'intersection de gamma, le zeta indéxant la somme parcoure les 2^si(gamma) multicourbes obtenues en résolvant toutes les intersections (pour chaque intersection il y a deux choix possibles), et h_0(zeta) est le nombre de composantes.
+Ces multicourbes zeta on a envie de les appeler les états :).
+
+Voilà pour le polynôme de Fricke, maintenant j'explique pourquoi ma "motivation pricipale" est naturelle.
+
+Explication de la motivation principale :
+En jouant un peu avec la relation de trace du point de vue du graphe échiquier de alpha (courbe orientée qui remplissant la surface et de complémentaire bicolorable), on remarque que le polynome de Fricke vérifie précisément les relations "universelles" de Tutte dans le contexte multivarié, et qu'il correspond donc au polynome chromatique du graphe, autrement dit au polynome caractéristique du matroide.
+
+Remarque (peut être un peu dans la lune) :
+J'en profite pour parler ici de deux "paradigmes" que j'ai compris un peu à force d'analogies (entre des notions certes très reliées :  graphes, courbes dans les surfaces, diagrammes de cordes, noeuds, 3 variétés, carquois, singularités de courbes etc. Certainement que ce sont diverses instances d'un certain type de matroides).
+
+1) Le polynôme caractéristique (ou polynome chromatique ou de Tutte bivarié (pas multivarié), ou fonction de partition bivariée pour les physiciens) consiste toujours (à un changement de variable près) à sommer sur les sous structures A d'une structure donnée l'expression X^h_0(A)Y^h_1(A), autrement dit c'est la fonction génératrice des nombres de Betti des sous structures. Maintenant que je sais (depuis peu) que cela s'appelle le polynome caractéristique je me doutes que cette interprétation est bien connue.
+
+2) Le seconde chose que j'ai constatée : on peu souvent l'exprimer comme polynome caractéristique (un mineur en fait) d'un opérateur du "type" Laplacien, ce par quoi j'entends un opérateur de la forme T-I où T est une matrice de transition et I l'identité. Par exemple pour les matroides graphiques c'est la formule de Kirchhoff pour compter les arbres couvrants. En supposant que le polynôme HOMFLY est le polynome caractéristique d'un matroide associé au noeud (ce qui n'est pas absurde puisqu'il généralise le polynome de Jones qui n'est rien d'autre à un changement de variables près que le Kauffman bracket susmentionné) alors celui d'Alexander l'est également, or le polynome d'Alexander est naturellement le polynome caractéristique de T-I où T est l'opérateur de shift.
+
+J'ai récemment lu le papier de Rota "fondations of combinatorics I" qui parle des algèbres d'incidences et de la fonction mu de Möbius. Il explique clairement pourquoi la fonction de Mobius est l'analogue d'un opérateur de différentiation. Ça ne m'étonnerai pas le polynôme caractéristique d'un matroïde puisse s'exprimer comme déterminant (ou mineur) de l'opérateur de multiplication par mu (ou peut être mu^2) dans l'algèbre d'icidence sur le poset des plats du matroïde. Est-ce bien connu ?
+Fin de la remarque dans la lune.
+
+Bon jusqu'à maintenant j'ai expliqué pourquoi on pouvait interpréter le polynome de Fricke de certaines courbes, les relations de trace et la sommatoire sur les etats respectivement comme polynôme chromatique d'un graphe, relations bridge/join de Tutte et formule sommatoire de Fortuit-Kastelein.
+
+Maintenant pour une courbe qui n'est pas remplissante ou bicolorable il n'y a pas de graphe echiquier dual. La bicolorabilité n'est pas un problème car on peut prendre un revêtement double, c'est surtout le caractère remplissant qui empêche de se ramener au cas graphique.
+
+Remarques :
+1) Même dans le cas d'une courbe remplissante nulle dans le H_1 modulo 2, le graphe doit être pris modulo les relations de Reidemeisiter associées (des relations de "Kirchoff") ce qui en fin de compte doit revenir à considérer pas bien plus que le matroïde associé.
+2) Dans le cas du genre nul (planaire), il toutes les courbes sont homotopiquement triviales mais il y a plusieurs classes d'isotopies, et des questions non triviales, mais elles ne sont pas toutes "matroïdales", celles qui le sont reviennent essentiellement à comprendre quand est ce que deux graphes représentent des courbes équivalentes.
+
+Généralisation à toutes les courbes :
+Soit alpha une courbe orientée dans S, choisissons en un représentant minimalement intersectant.
+Dans le cas d'une courbe orientée on peut dire si le croisement a été résolu positivement ou non, c'est à dire en respectant l'orientation ou pas (dans le cas ou les intersections ne sont jamais respectées, on obtient un zeta ayant une seule composante). L'orientation permet d'identifier globalement l'ensemble des états de alpha avec les parties de l'ensemble E des intersections de alpha (qui correspondent aux arêtes dans le cas graphique) et vient naturellement l'envie de considérer le matroïde de base E. En s'inspirant encore du cas graphique, un ensemble d'intersections est libre si l'état correspondant n'est constitué que de courbes homotopiquement triviales. Les cycles correspondent aux états possédant une seule courbe non homotopiquement triviale et il me semble que le rang correspond au nombre de composantes connexes. Je n'ai toujours pas réfléchi à ce que sont les plats... ou l'opérateur de clôture.
+
+C'est à peu près là que s'est arrêté ma réflexion, j'y penses de temps à autres et avance, mais je n'ai jamais pris le temps de me poser et de pousser les choses plus loin. Je n'ai même pas encore écrit quoi que ce soit établissant la correspondance désirée entre polynôme de Fricke et polynôme caractéristique du matroïde même si j'en suis à deux pas.
+
+Je vois deux raisons à cet état d'inaction dans lequel je me trouve (outre le fait que d'autres projets occupent déjà une grande partie de mon temps): la première est que j'attends d'avoir plus de connaissances du côté matroides pour être sûr d'avoir choisi la bonne généralisation, l'autre étant que je ne sais pas trop quoi en faire ensuite. Je pense que pour l'un comme pour l'autre l'autre la solution c'est la patience et apprendre tranquillement les choses qui relient la géométrie tropicale et les matroïdes. Mais j'avoue que pour l'instant je n'en ai pas trop le temps, je ne sais pas trop si d'ailleurs c'est une bonne idée de me lancer dans cette littérature à la fois moderne et exigeante.
+
+C'est pourquoi je t'envoie ce message, pour écrire ces pensées une bonne fois pour toutes, les partager en espérant engager une discussion (pourvu que ces choses t'intéressent), une discussion qui me motivera (ou au contraire me dissuadera) à pousuivre ces idées m'apportera de l'aide, de l'expérience ou des références.
+
+Des plans sur la comète:
+Chaque courbe donne lieu à un matroïde, mais toutes les fonctions caractéristiques sont à valeur dans la même algèbre polynomiale C[X(S)] qui a par ailleurs une structure très riche (c'est une algèbre de Poisson pour le crochet de Goldman, actuellement avec Julien Marché on réfléchit à son espace des valuations et je t'enverrai volontiers ce qu'on écrit à ce propos vers la fin du mois).
+J'aime penser au polynôme de Fricke comme une décomposition d'une courbe sur les courbes simples, comme on décomposerait un entier en produit de nombres premiers. Cette analogie n'est pas si délirante du point de vue des fonctions d'intersections. Toutes ces ressemblances avec l'arithmétique sont très alléchantes, mais pour l'instant de l'ordre du fantasme, même si je sais très bien que depuis les travaux de Selberg il n'est pas abhérant d'imaginer ce genre de parallèles...
+
+Donc voici quelques autres questions qui sont pour moi tout aussi motivantes que celle d'une structure de matroïde associée à une seule courbe :
+Que peut on dire sur ces matroïdes dans leur ensemble ? Sur la famille de leurs fonctions zeta ?
+Et quel serait l'interprétation géométrique de l'opérateur "laplacien" associée à chaque courbe ?
+Y a t il une une grosse algèbre d'incidence sur le poset des multicourbes ?
+Peut on réinterpréter en ces termes certains résultats (de Selberg à Mirzakhani en passant par Margulis) sur la croissance ou la distribution de certains paramètres associées aux courbes ou les identités de McShane dans ce contexte ?
+
+Enfin pas en lien direct avec les matroïdes mais plutôt avec le polynome de Fricke, et puis tant qu'on est avec les plans sur la comète j'en profite pour donner plus de sens à une question que j'avais posée à la fin d'un de tes exposés au goutelas : Peut on formuler un analogue de la conjecture abc pour les courbes dans les surfaces ?
+Pour cela il faut une notion de max et de log, or la formule "somme sur les états" prend sa forme "tropicale" lorsque l'on tend vers le bord PML de l'espace de Teichmüller : i(alpha,.) = max_zeta i(zeta,.) autrement dit on a remplacé la longueur pour une métrique X dans l'espace de Teichmüller avec la fonction d'intersection, et puis on a tropicalisé les opérations + et x. Je renvoie pour cela à la référence délicieuse de Bonahon ci-jointe pour le lien entre longueur hyperbolique et fonction d'intersection. Enfin pour le radical de deux courbes, on prend l'intersection de leurs ensembles d'états.
+
+Voilà ! Je suis en région parisienne pour une bonne partie de l'été, et je serai ravi de venir discuter de tout ça (ou plutôt de ce qui t'inspires).
+
+Amitiés, christopher
+%%%%%%%%%%%%%%%% Pour la publication combinatorics algebraic curves %%%%%%%%%%%%%%%%%%%%
+
+Note pour les éditeurs.
+
+Les méthodes mathématiques employés dans les preuves de ce document font partie d'un arsenal désormais classique. Ceci est vrai autant pour ce qui concerne la combinatoire que la géométrie algébrique réelle.
+Cependant il semble que ces deux thématiques se rencontrent peu parmi les centres d'intérêts d'une même personne. C'est pourquoi je peux, si vous me le demandez, essayer d'indiquer des personnes succeptibles d'analyser ce travail (ou de désigner des personnes plus adaptées).
+
+Comentarii Mathematicae : https://www.ems-ph.org/journals/editorial.php?jrn=cmh
+Parmi les membres du commité qui pourraient présenter un intérêt pour ces deux domaines il semble y avoir entre autres Norbert Hungerbühler, Henry Carnal, André Haefliger.
+
+Enseignement Mathématiques :
+Parmi les membres du commité qui pourraient présenter un intérêt pour ces deux domaines il semble y avoir entre autres David Cimasoni, Antti Knowles, Johannes Alt
+
+Canadian journal of mathematics : https://www.cambridge.org/core/journals/canadian-journal-of-mathematics
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% VPS SSD %%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Pour avoir un serveur de données (un ordinateur) sur le could :
+
+https://www.ovh.com/fr/vps/vps-ssd.xml
+
+%%%%%%%%%%%%%%%%%%%%%%%%% Structure et complexité %%%%%%%%%%%%%%%%%%%%%%%%%
+
+Parfois, nous employerons un terme qui semble avoir un sens précis mais sans l'avoir défini auparavant. Souvent il sera défini dans la foulée et dans ce cas il apparaîtra en italique mais nous ferons parfois appel au bon sens ou à l'imagination du lecteur...
+
+1) Structures sur un ensemble, familles de structures, morphismes entre structures.
+
+En mathématiques, on étudie des \emph{espaces} : des ensembles munis de certaines structures.
+
+Une \emph{structure} $S$ sur un ensemble $X$ est une partie de l'ensemble des parties de $X$, c'est à dire une partie de $P(X)=2^X$, ou encore un élément de $P^2(X)=2^{2^X}$. Ainsi $S\subset P(X)$ ou encore $S\in P(X)$.
+Par exemple une topologie sur $X$ est donnée par un ensemble d'ouverts, qui sont des parties de $X$ ; une tribu sur $X$ est donné par un ensemble de parties mesurables de $X$.
+
+Les structures intéressantes ne sont pas quelconques, elles viennent par familles : il y a la famille $\Top(X)$ des structures topologiques sur $X$, la famille $\Trib(X)$ des structures mesurables etc. Une famille de structures est donc un élément de $P^3(X)=2^{2^{2^X}}$.
+
+Une telle famille de structures $F$ est définie par les \emph{axiomes} que doivent vérifier ses structures ; ils sont formulés de manière indépendante de l'ensemble $X$ sur lequel on travaille.
+Par exemple la famille $\Top(X)$ est caractérisée par la stabilité par union quelconque, intersection finie, contient le vide et l'espace en entier.
+
+La relation d'ordre partielle sur $2^2^X$ donnée par l'inclusion induit une relation d'ordre partielle sur l'ensemble des structures d'une même famille. On parle parfois de rafinement d'une structure, de structure plus fine ou plus grossière.
+Par exemple pour des topologie sur $X$ toujours définies par leurs ensembles d'ouverts, $T_2$ est plus fine que $T_1$ si $T_1 \subset T_2$ : il y a donc plus d'ouverts (et donc de fermés) dans $T_2$ et moins de suites convergentes.
+
+On peut ainsi dire qu'une application $f\colon X \to Y$ est un morphisme entre les structures $S$ sur $X$ et $T$ sur $Y$ si $f^{-1}(T) \subset S$. Cela coincide avec la notion d'application continue pour les structures topologiques, d'application mesurable pour les tribus etc.
+
+Le \emph{tiré en arrière} de la structure $T$ par $f$ est la plus structure petite structure de la famille sur $X$ contenant $f^{-1}(T)$, c'est à dire qui rende $f$ un morphisme puisque par définitions $f\colon (X,S)\to (Y,T)$ est un morphisme si et seulement si le tiré en arrière de $T$ par $f$ est contenu dans $S$. Si $P(X)$ est une structure de la famille alors par un argument du type lemme de Zorn cela existe ? Et sinon ? Peut être qu'on devrait demander à ce que les axiomes soient faits pour que $P(X)$ soit toujours une strcture ?
+
+Commentaire : Au début je m'étais dit que "ça marche toujours" car $f^{-1}$ commute avec les opérations ensemblistes. En fait c'est plutôt avec les axiomes qu'on veut la commutation. Que se passe-t-il de "mieux" quand $f^{-1}$ commute avec les axiomes ? A noter que c'est souvent le cas puisque les axiomes sont souvent exprimés par des formules ensemblistes, et $f^{-1}$ commute avec les opérations ensemblistes. A ce propos il faudrait poser un cadre plus formel en ce qui concerne les axiomes, dire de quelle forme il sont, expliciter cette histoire d'inpendance par rapport à $X$, mais je ne l'ai pas fait car je ne sais pas encore ce que l'on souhaite.
+
+Quand il est défini (quand ?) le \emph{poussé en avant} de la structure $S$ par $f$ est la plus grosse structure $T$ tel que $f^{-1}(T) \subset S$, c'est à dire qui rende $f$ un morphisme.
+
+Remarque : Une structure de groupe sur X n'est pas une structure au sens où nous l'entendons pour l'instant, nous pourrions rajouter les fonctions n-aires comme en algèbre universelle mais restons simple pour le moment. La notion de groupe est elle une structure sur un ensemble plus compliqués (en prenant des unions, des produits, des puissances) que X ? Oui, car une fonction n-aire peut s'encoder comme une structure sur des produits de X, ensuite on peut définir plusieurs structures n-aires en prenant des unions de produits, bref restons simple...
+
+
+Notation : On notera souvent $X,Y,Z$ des ensembles, $R, S, T$ des structures, et $F, G, H$ des familles de structures.
+
+
+2) Structures intéressantes et complexité de Kolmogorov
+
+Une famille de structures est intéressante si elle est définie par peu d'axiomes (faible complexité de Kolmogorov) et que l'ensemble de ses structures n'est pas trop trivial (ni trop petit ni trop grand dans l'ensemble des parties de $2^X$ c'est à dire dans $P^3(X)$.
+
+Par exemple la famille $P$ des structures $S$ définies sur $X$ par auncun axiome est triviale : tout $S\in P^2(X)$ est une structure. A l'autre extrême, il y a les familles de structures n'ayant qu'un élément : la famille de structures vides $S=\emptyset \in P^2(X)$ est triviale, la famille $E$ de structures singletons (éléments) $A\in E \iff \card A =1$. Qu'en est-il de la structure $S$ défini par l'axiomes $\card A = 1 \imply A \in S$, c'est à dire des points de $X$ mais pas forcément tous, c'est un peu trivial, mais pas autant que vide...
+
+Nous aimerions pouvoir quantifier un peu mieux la notion \emph{intéressante}. Commençons par dire lesquelles sont non triviales, car il y a plusieurs façons de ce faire. On peut comparer le nombre $f=\card F$ de ses structures $S\in 2^{2^X}$ avec le nombre de structures $2^{2^x}$ possibles. Je ne sais pas ce qui est naturel, mais je pense qu'il faille s'inspirer du nombre de relations d'ordres partielles (arbres) sur au plus $2^x$ noeuds ayant une forme typique, je dirai que c'est $f = \log_2 \card 2^{2^X} + ecartypique(x) = 2^X + ecartypique(x)$ pour une certaine fonction ecratypique.
+
+Une autre définition possible, quand on a une famille d'ensembles $X_n$ sur lesquels on considère nos structures dont le cardinal tend vers l'inifini, serait de dire que $f_n = 2^{x_n} + ecart(n)$ avec disons ecart(n)=o(2^n) ou alors o(2^2^n) ou alors que $f_n = o(2^2^x_n)$ et $2^2^x_n = o(f)$ pour des bornes moins restrictives.
+
+Une fois définie la bonne notion de non trivialité, la complexité de Kolmogorov des axiomes mesure le degré d'intérêt de la structure. Mais tu vois là l'étendu de ma naiveté en termes de croissance et de complexité !!
+
+Ensuite on a envie de comparer les familles de structures et regarder les relations entre elles. Parfois des structures intéragissent bien entre elles, par exemple si on a une topologie $O$ sur $X$, on a la tribu Borélienne associée, qui est la plus petite structure mesurable $T$ contenant $O$. Pour cela il va falloir faire attention à des histoires de compatibilité entre les axiomes... il y aura des axiomes plus forts, plus faibles (union finie, dénombrable) etc. Ensuite on poura mettre des panoplies de structures sur $X$ qui sont compatibles en un certain sens, et dire qu'une panoplie est belle si elle a une faible complexité de Kolmogorov.
+
+Parfois on a d'autres façons de définir les structures, par exemple en topologie par les voisinages plutot que par les ouverts : au lieu de regarder de manière globale l'ensemble des parties de X qui sont dans S, on regarde l'ensemble des parties qui contiennent un point donné (pris comme l'ensemble le plus local possible est un singleton). Je ne sais pas si la formulation des axiomes de ce point de vue donnerait des notions de complexité différentes, ce serait bien que non, ou alors de savoir quand c'est le cas pour pouvoir comprendre la notion de structure locale / non locale vs globale / non globale.
+
+%%%%%%%%%%%% Les choses qui se ramène à l'algèbre linéaire
+
+
+Les groupes de Lie sont des groupes de matrices, les algèbres de Lie sont leurs espaces tangents.
+
+Les Fibrés sont l'algèbre linéaire dans une famille d'espaces paramétrés par une base.
+
+La géométrie des groupes s'y ramène en faisant une décomposition à la Jordan-Holder en étudiant de groupes via les quotients successifs de sa suite centrale ascendante (souvent des groupes abéliens de type fini) ou en les représentants dans des espaces fonctionels de l'analyse Hilbertienne (cohomologie L2), algèbres de Von Neumann...
+
+La physique quantique se ramène aux représentations des algèbres de Lie et aux espaces Hilbertiens.
+
+%%%%%%%%%%%% Mail pour Julien, 5 novembre 2019 %%%%%%%%%%%%
+Bonsoir Julien,
+
+Merci de m'avoir reçu !
+
+Voici, parmi tant d'autres, une chose dont je voulais te parler et comme je n'ai pas encore mentionné celle-ci par mail, je le fais là ; c'est reliée à notre travail.
+
+Mais avant cela : est ce qu'il y a une ou des références sous forme de livre ou du type survey concernant les skein modules de trois variétés ?
+
+J'ai récemment regardé cette vidéo de Bonahon et celle-ci de Hélène Wong qui en quelque sorte la suite, concernant leur travail sur les algèbres skein. Quelque chose a tilté avec le notre, je m'explique. Leur théorèmes sont des choses du genre:
+
+"Pour chaque crochet de Kauffman défini sur les noeuds de  Sigma x I,
+cad une représentation R de l'algèbre skein S_q(Sigma) à valeurs dans End(V),
+cad un point R de la "variété des caractères quantique" X_q(Sigma)
+(qui contient si l'on veut une quantization T_q(Sigma) de son espace de Teichumuller) ;
+
+il existe ce qu'ils appellent un "classical shadow" : un point r de la variété des caractères classiques, qui vérifie une certaine égalité avec R sur les noeuds correspondant à des courbes simples : Tcheb( R(k) ) = tr(r(k)) . Id_V".
+
+Cela ressemble beaucoup à notre lemme de domination : pour toute valuation, il existe une valuation géométrique qui véréifie des identités sy(mpl)pathiques sur les multicourbes simples.
+
+Autrement dit (en remontant à Culler Shalen Morgan Otal) cela ressemble au fait qu'on peut associer à toute valuation une valuation archimédienne (à valeurs dans le quotient archimédien).
+
+On peut donc se demander qu'advient-il il de leur résultat quand on fait tenre R vers le bord de la variété des caractères quantizée (située au dessus de son "classical shadow" X(Sigma)). Plus précisément, les limites de crochets de Kauffman ne fourniraient-ils pas des exemples de valuations v_R qui ne sont pas simples et telles que la valuation simple que nous lui associons correspond précisément à la limite v_r des "shadow" representations ?
+
+Amitiés, Christopher
+
+
+Ps 1 : je ne te joins pas tout de suite le document concernant les distances  pour le cobordisme car certaines parties sont actuellement en mouvement donc autant te l'envoyer une fois que j'aurai repassé une couche là dessus.
+
+
+Ps 2 : J'ai pensé récemment à toi au sujet de la discussion qu'on avait eue sur la difficulté des calculs effectifs de distance dans le graphe Gordien quand je suis tombé sur une minoration des distances au noeud trivial, c'est à dire du "crossing number" :
+
+Si le r-ème idéal d'Alexander est non trivial (non Z[t,1/t]) alors le crossing number est >r.
+
+(Le r-ième idéal d'Alexander est engendré par les mineurs de taille (n+1-r) d'une matrice de présentation pour le premier groupe d'homologie du revêtement infini cyclique comme Z[t,1/t] module, et qui peut s'obtenir concrètement via une matrice de Seifert.)
+
+Bien sûr, cela ne dit rien à priori pour la distance entre deux noeuds quelconques mais il semble qu' un certain Nakanishi ait développé cette idée pour dire des choses sur le graphe Gordien.
+
+
+%%%%%%%%%%%%% Délires cosmologiques %%%%%%%%%%%%%
+
+
+Salut Etienne,
+
+Quelques nouvelles. Jeudi au salon mathématique, je suis tombé d'entrée de jeux sur les superbes gravures de Patrice Jeener, et puis j'ai joué au hex avec un ancien ami de taupe, j'y ai passé un moment avec Filipe qui m'a montré une superbe structure dans la combinatoire du jeu des tours de Hanoï et j'ai également discuté avec Valentin. Le travail avec Julien se passe bien, je suis sorti de cette phase de blocage.
+
+Je crois t'avoir déjà parlé du fait que je lis l'heure de s'enivrer d'Hubert Reeves, et je voulais te parler de réflexions un peu métaphysiques mais que je trouve digne d'intérêt tout de même.
+
+Dans ce livre, j'ai appris quelque chose de fantastique (parce que j'ai toujours cru le contraire), c'est que les forces nucléaires et électromagnétiques n'ont pas toujours eu le même rapport d'intensité, que ce rapport change à très haute température de sorte que les deux forces furent égales à l'instant de Planck (l'instant "le plus lointain" sur lequel la mécanique quantique puisse dire des choses), et que le rapport à basse température soit pile poil celui qu'il faille pour permettre l'évolution de l'univers comme il l'est aujourd'hui jusqu'à l'apparition du carbone. En particulier ce rapport de forces est le seul paramètre critique qui permette l'assemblage deux noyaux d'héliums (association très instable en général mais qui est permise au sein des étoiles à une certaine température justement grâce aux rapports de ces intensités de forces).
+
+Tout ça a donné lieux à deux hypothèse expliquant pourquoi les forces se stabilisent comme ça. La première c'est l'existence de multivers, qu'il y a plein d'univers qui naissent avec différentes constantes, mais la pluspart sont radicalement différents et deviennent vite stables et monotones, par exemple si la force nucléaire est un poil trop grande, on ne finit qu'avec du fer, le "bassin d'attraction de la force nucléaire", si la force gravitationnelle était trop forte, on tomberait sur le "bassin d'attraction de la force gravitationnelle" peut être un gros trous noirs, ou en tout cas un grande concentration de trous noirs, etc.
+
+Même en sachant que tout cela est une version schématique "pour les nuls" de ce que les physiciens étudient, cette hypothèse n'est pas très satisfaisante, parce qu'on peut aussi se dire qu'il y avait proba proche de zéro de tomber sur les bonnes constantes donc en fin de compte ça n'explique rien... on remplace des coïncidences de notre univers par l'apparition d'un univers exceptionnel parmi tant d autres, apparition qui est une très grosse coïncidence.
+
+En plus c'est loin d'être vérifiable, même par des expériences de pensées au sens ou on il n'y a pas de raison de croire qu on puisse avoir accès aux autres multivers bien au contraire, c'est juste de la fiction
+
+Bref, l'autre hypothèse c'est qu'il y a une raison profonde à ce rapport de forces, qui est à comprendre dans une théorie "unificatrice"
+
+Tout ce que je viens de dire là est raconté dans l'heure de s’enivrer.
+
+J'ai réfléchi à une explication pas trop absurde à la forme si spéciale de notre univers (et je sais que je suis un peu influencé par tes explications "dynamiques" des phénomènes depuis que tu m'as soumis ton hypothèse concernant la forme des flocons de neige), et je voudrais te partager l'idée suivante. Ce serait de dire que notre univers actuel est un point fixe localement attractif d'un certain système dynamique dans lequel évoluent les lois et les paramètres de l'univers, je m'explique...
+
+Les lois et les paramètres de l'univers évoluent : tu vas me dire en fonction de quoi, ben en fonction des autres (comme en thermodynamique), donc essentiellement qu'il y a un paquet de fonctions (energie, charge,... ) qui sont les paramètres (mathématiquement des sections de fibrés) et qu'elles sont toutes liées par des lois, un certain nombre d'équations à coefficients variables (connexions, D modules et machin chouette), tu vas me dire sur quel espace vivent ces fibrés, eh bien c'est là que vient le coup de baguette... Ces sections vivent sur quelque chose qui s'apparente au "spectre de l’algèbre différentielle définie par ces fonctions et leurs relations" ! (à supposer qu'un tel objet puisse être mathématiquement bien défini ?)
+
+Le genre de truc qui a l'air de se mordre la queue mais en réalité ça me semble la seule façon d'éviter des suppositions supplémentaires (constamment affinées de Newton à Einstein en passant par Minkowski) sur la nature de "l'espace" sous jacent. On dit que la seule chose qu'on connaît vraiment c'est les observables, et que l'on déduit canoniquement l'espace sur lequel elles vivent d'après les relations algébro-différentielles qu'elles vérifient. Et cerise sur le gâteau, comme les lois servent à définir les relations, le "spec" en question aura une "forme", un aspect, qui dépend de la nature de ces lois, ce qui est tout à fait ce que l'on souhaite ! (Par exemple la courbure de l'univers dépend de l'intensité de la force gravitationnelle et de la densité de l'univers.) Ce qu'on voudrait appeler une loi unificatrice serait alors une loi de dépendance universelle entre les forces, une relation entre les relations (c'est à dire pour être terre à terre, entre les coefficients des équations).
+
+(Alors on pourrait continuer longtemps comme ça avec une tour de résolutions, des relations entre les relations vérifiées par les relations, une théorie du tout chercherait à comprendre cette tour et on serait tout fier de pouvoir parler de "théorie cohomologique cosmologique"... mais pour pouvoir dire quelque chose, et commencer quelque part, supposons par exemple en "première approximation" qu'il n'y ait qu une relation parmis les lois.)
+
+Alors avec une telle loi unificatrice (une fois trouvée), on pourrait constater le phénomène de point fixe vers les constantes de notre univers si spécial, donnant ainsi une "explication" aux coïncidences susmentionnées (mais l'histoire des sciences me laisse penser qu'on ne va pas sortir la loi du chapeau et constater qu'elle marche, on va plutôt en comprendre la forme et on en ajusterait les coefficients rétrospectivement pour qu'elle donne bien le bon modèle comme point fixe).
+
+Demain je m'envole pour Budapest :)
+
+Amitiés, christopher
+
+
+
+

@@ -1,0 +1,311 @@
+\section{Hubert Reeves l'heure de s'ennivrer}
+
+\subsection{Liens entre expansion température et entropie}
+
+\subsection{Rapports de forces}
+Le rapport d'intensité entre les forces électromagnétiques et nucléaire n'a pas toujours été celui d'aujourd'hui (d'environ cent), propice à la formation du carbone par association de 3 héliums (l'association de deux héliums est à très instable sauf dans certaines conditions très particulières rendues possibles grâce à ce rapport d'intensité cent).
+
+En fait ce rapport d'intensité varie avec la température. A température très haute, la force nucléaire est plus faible, et l'électromagnétique est plus forte de sorte qu'à l'instant t=10^-32 secondes, quand l'univers était à T=10^ kelvins, les deux forces avaient la même intensité.
+
+
+\section{Susskind lessons}
+
+\subsection{Classical Mechanics}
+
+Il joue avec des modèles simplifiés de lois physiques sur un espace simplifié pour illustrer des principes généraux.
+
+\begin{Principe}[conservation de l'information] 
+L'information (ou l'entropie) se conserve, donc tout système physique est prédictible et réversible.
+Autrement dit c'est une bijection sur l'espace des phases (l'ensemble des états nécessaires pour prédire la suite).
+Les quantités conservées correspondent aux cycles de la permutation.
+Sur espace de phases continu, l'évolution est donnée par flot difféomorphismes préservant le "volume d'information".
+\end{Principe}
+
+\begin{Principe}[Conservation de l'énergie]
+Dans un système isolé (comme l'univers), l'énergie se conserve.
+\end{Principe}
+
+\begin{Exemple}[Mécanique Newtonienne]
+Soit F_{j,k} matrice des forces exercée par la particule (ou la région) k sur la particule (ou région) j.
+Lois de Newton disent que :
+2) dp_j/dt = \sum F_{j,k}
+3) Matrice F est antisymétrique
+\end{Exemple}
+
+On en déduit que somme de p_j est une quantité conservée, une "intégrale première" constante en temps.
+
+\begin{Questions} 
+1) Les lois physiques sont du second ordre, pourquoi ? peut on le prouver ?
+2) Y-a-t-il un lien entre conservation de l'information (ie entropie) et conservation de l'énergie ?
+\end{Questions}
+
+\begin{Principe}{of least action}
+All systems in classical physics have a principle of least action formulation
+General coordinates for phase space, positions q, velocities q'.
+Action = Lagrangian(q,q') = Kinetic energy - Potential energy (for Newton-like systems)
+On a un fibré en expace sur 
+Given two points in space time, what is the curve from q(0) to q(1) which minimizes action functional ?
+The geodesic character is local.
+Principle of least action for light becomes principle of least time.
+\end{Principe}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Thoughts, correspondences, diary}
+
+\entry{May 2019}{Message à Léo Matthieu Martin Quentin}
+\title{Réflexion sur coincidences entre rapports force critiques permettant apparition carbone courbure négative nulle}
+
+Un truc pas trop absurde selon moi serait de dire que notre univers actuel est un point fixe localement attractif d'un certain systeme dynamique dans lequel évoluent les lois et les paramètres de l'univers je m'explique... 
+
+Les lois et les paramètres de l'univers évoluent : vous allez me dire en fonction de quoi, ben en fonction des autres (comme en thermodynamique), donc essentiellement qu'il y a un paquet de fonctions, les paramètres (sections de fibrés) et qu'elles sont toutes liées par des lois, un certain nombre d'équations à coefficients variables (D modules et machin chouette), vous allez me dire sur quel espace vivent ces fibrés... ben sur quelque chose qui s'apparente au "spec de ces fonctions" !! le genre de truc qui a l'air de se mordre la queue mais en réalité ca me semble la seule façon d'éviter des suppositions supplémentaires infondées sur la nuture de "l'espace" sous jacent en question, puisqu'on dit que la seule chose qu'on connait vraiment c'est les observables, et que l'on déduit canoniquement l'espace sur lequel elles vivent d'après les observables et leurs relations
+
+Et cerise sur le gateau, comme les lois servent à définir les relations, les "spec" en question aura une "forme", un aspect, qui dépend de la nature de ces lois, ce qui est tout à fait ce que l'on souhaite (par exemple si les lois disent grosse force de gravité, alors la forme de l'univers est différente à ce qu'il est pour faible force de gravité) !!
+
+Et donc ce qu'on voudrait appeller une loi unificatrice pourrait par exemple être une loi de dépendance entre les forces (c'est à dire pour être terre à terre, entre la forme et les coefficients des équations), maintenant avec une telle loi unificatrice à trouver, on pourrait constater le phénomène de point fixe donnant une "explication" aux coincidences susmentionnées (ou putôt, on ajusterait la forme de cette super equation rétrospectivement pour qu'elle donne bien le bon modèle comme point fixe).
+
+
+\entry{May 2019}{Message à Chloé}
+\title{Sur l'apparition et la définition de la vie, en réaction à la question de l'alimentation carnée}
+
+Je trouve ça curieux la façon dont l'évolution des structures jusqu'à l' apparition d' organismes vivants s' est inexorablement accompagnée de celle de prendre la vie du voisin en vue de s' accroître. 
+
+Pourquoi c'est comme ça ?
+
+Au début le maître mot pour la 'survie' des espèces chimiques c'était la stabilité (cad l'équilibre par rapport aux deux forces principales à l'échelle atomique que sont la force nucléaire et la force électromagnétique), mais une fois qu'il y avait suffisamment de ces briques élémentaires (les atomes), elles ont pu s' associer de diverses façons (comme les lettres composent des mots qui s' alignent pour former les phrases se succèdent dans un texte). Or ces structure composées perdent leur stabilité à mesure que leur complexité s'accroît, et 'doivent pour survivre' (ou plutôt celles qui survivent sont celle qui vont) interagir avec l'extérieur, mais pas n' importe comment, les échanges seront cycliques, et les périodes seront de plus en plus longues, la forme des cycles d autant plus alambiqués que la structure sera complexe.
+
+Autrement dit la survie d' une structure c' est la répétition d' un cycle de transformations ! Chaque état instantané est instable mais elle mène au prochain qui mène au suivant, et l' on identifie la boucle entière à l' organisme.
+
+C est ouf j ai l impression d avoir compris un truc la...le fait qu' un ORGANISME se définit par un ensemble cyclique de déséquilibres, et ce qu' on appelle la VIE seraient les organismes dont le cycle évolue au cours du temps
+Et alors forcement, pour que le cycle puisse évoluer au cours du temps, il faut qu il s alimente... et même pour simplement entretenir son cycle dans un environnement qui le met constamment en danger de périr, il doit s'alimenter.
+
+J' ouvre une parenthèse pour éclaircir le fouilli ce que je viens de dire, et mieux saisir les frontières entre inerte / vivant,  élémentaire / complexe, stabilité / cyclicité
+
+(Cette structure cyclique se répète à toutes les échelles en fait : L' atome a son cycle (de formation désintégration), les molécules ot leur cycles de réactions chimiques, la cellule a son cycle de naissance multiplication et mort, les animaux ont leur cycle, et à chaque étage la structure incorpore dans ses routines les cycles des etages inferieurs.
+On pourrait dire que la stabilite extreme, c est un cycle de changement d'état de longueur un, autrement dit il n y a pas de changement, tandis que la haute complexité c' est un cycle contenant plein de petits sous cycles de l'échelon inférieur comme routines élémentaires (qu il vaut ptet mieux voir comme un graphe avec plein d embranchements et de possibilités de réaction vis à vis du monde extérieur, un graphe dirigé qui globalement se referme sur lui même ou qui du moins contient plein de cycles).
+
+La fourmilière dans son ensemble n'a pas conscience de l' intelligence des fourmis tout comme les fourmis n'ont pas conscience de l'intelligence de la fourmilière. Pourtant la première semble dire à la seconde que faire pour assurer au mieux son développement...)
+
+J 'ai dit 'intelligence et il faudrait ptet que j'essaie d'expliquer ce que je veux dire par là (d'ailleurs pour le moment j' en suis pas certain il faudrait que je le laisse emporter dans l'explication pour voir ou ca mene, mais une autre fois...)
+
+\entry{5 décembre 2020}{Mail à Joséphine}
+\title{Croissance, complexité, intelligence}
+
+Salut Joséphine,
+
+    Après quel est le lien avec tes notes sur la liberté ? En parlant de liberté et de libre arbitre, je n'ai pas tout à fait compris où tu voulais en venir, et quelle était ta question exacte dans les notes.
+
+
+Alors d'abord je précise que les photos concernent des choses écrites en terminale vers 2013, tandis que le mail est une copie de choses écrites en licence, vers 2015, donc ce n'est pas une continuité directe (je n'ai pas tenu souvent pris le temps d'écrire ce genre de choses, ca m'arrive a des intervalles sporadiques de quelques années ^^).
+
+N'empêche que ça suit une certaine logique, le fil rouge se comprend en partant d'une question générale sur le sens de la vie, est ce qu'on choisit vraiment ce qui nous arrive ou pas, qui est ce moi qui choisit, et comment il choisit. Autrement dit essayer de concilier le fait qu'on vive dans un univers qui semble suivre des lois déterministes, et que l'on ait la très forte impression d'avoir une conscience qui nous permette d'influer sur notre notre futur en agissant dans le présent.
+
+    En tout cas, pour moi le libre arbitre n'est pas aussi capital que pour la plupart des philosophes... nos décisions sont influencées par notre passé, par notre environnement, par notre inconscient avec tout le fouillis qu'il y a dedans, et aussi je pense par l'âme, parfois.
+
+
+Bien sur on peut se dire "de toute façon la pression sociale ou l'inconscient nient toute marge de manoeuvre consciente" mais avant de poser la question de la liberté vs déterminisme du point de vue sociologique il faut se la poser au niveau psychologique, et avant de se la poser au niveau psychologique il faut d'abord se demander si elle existe du point du vue physique. Si elle existe du point de vue physique alors il faut se demander comment notre organisme intelligent nommé cerveau peut y avoir accès, que ce soit de manière consciente ou non.
+
+Donc j'essaie de "résoudre ce paradoxe" en imaginant comment les organismes peuvent exploiter l'aléa quantique (la seule source de non-déterminisme dans les lois de la physique que je connaisse). Comme cet aléa existe à très petite échelle, les seuls organismes qui peuvent y avoir "accès" ou plutôt qui en sont directement influencés sont les particules élémentaires, atomes, molécules ; ensuite il s'agit de voir si les différentes structures qui s'agencent en des complexes de plus en plus grand (comme je le décrit longuement dans le mail précédent) peuvent transmettre cette source de non déterminisme et donc cette "marge de choix" à des échelles de plus en plus grande. Enfin il faut voir si en sens inverse, notre pensée peut aller "volontairement" puiser dans cette source d'aléa en exprimant un besoin qui va redescendre toutes les échelles.
+
+J'aime bien l'analogie de la fourmilière : la fourmilière en temps "qu'organisme intelligent" exprime un besoin (exemple protéger la reine, se pourvoir en nourriture, renforcer les canalisations, etc), et les agents qui la composent vont "s'exécuter" et remplir la mission (en allant chercher de la nourriture etc). L'intelligence de l'organisme n'a pas conscience de l'intelligence individuelle des fourmis, et réciproquement chaque foumi n'a pas conscience de l'intelligence globale qui les gouverne.
+
+De même nous exprimons des besoins (nourriture etc), et nos neurones s'exécutent, mais nous n'avons pas conscience que nos petits neurones vont orchestrer la distribution d'influx nerveux pour que le corps se mette en route (pas de manière directe ie sans avoir recours au savoir de la biologie et des expériences), et réciproquement nos neurones n'ont individuellement pas conscience de faire partie d'un tout que nous sommes.
+
+La réflexion que je voudrai te partager maintenant, et puis éventuellement dans le futur, consiste à pousser cela un cran plus loin : les galaxies forment des amas qui s'agencent en des longs filaments (le laniakea), elles formes les "neurones" de notre univers, et peut être que notre univers a une conscience qui lui est propre, quelque chose qui est totalement étranger à notre manière de penser, de même que nous pensons de manière totalement différente que nos cellules, et que ce super-organisme univers vit sa vie (une vie très lente à notre échelle), il est né, il grandit, suit sa vie, "respire", rayonne, "exprime des besoins" etc.
+
+Peut être que c'est une façon de concevoir ce que c'est que Dieu, et que toute prière ou quête spirituelle consistant à essayer de le contacter peut être rapprochée de l'approche inverse qui consiste à se mettre "en communication" avec les cellules qui nous composent. De cette manière, on compare les religions (mono ou poly théistes) qui tentent une connexion avec l'au delà (chose à priori très difficile car on n'a très peu d'idée d'à quoi s'attendre comme on connait rien de l'intelligence "cosmique") avec les approches de méditations qui consistent à connecter avec soi, les sensations, et les structures plus petites qui nous constituent.
+
+Bon j'ai écrit très vite, un peu en vrac ces idées, donc j'ai pas mis les formes, c'est cash, carrément dans le délire, mais je trouve que ça tient la route, mais si tu veux plus en entendre ou si ça n t'intéresse pas plus que ça je n'en dirai pas plus (et si tu me le dis cash je n'en serai pas offensé le moins du monde ^^)
+
+x christopher x
+
+\entry{May 2019}{Mail à Etienne}
+\title{nouvelles et délires cosmologiques}
+
+Salut Etienne,
+
+Quelques nouvelles. Jeudi au salon mathématique, je suis tombé d'entrée de jeux sur les superbes gravures de Patrice Jeener, et puis j'ai joué au hex avec un ancien ami de taupe, j'y ai passé un moment avec Filipe qui m'a montré une superbe structure dans la combinatoire du jeu des tours de Hanoï et j'ai également discuté avec Valentin. Le travail avec Julien se passe bien, je suis sorti de cette phase de blocage.
+
+Je crois t'avoir déjà parlé du fait que je lis l'heure de s'enivrer d'Hubert Reeves, et je voulais te parler de réflexions un peu métaphysiques mais que je trouve digne d'intérêt tout de même.
+
+Dans ce livre, j'ai appris quelque chose de fantastique (parce que j'ai toujours cru le contraire), c'est que les forces nucléaires et électromagnétiques n'ont pas toujours eu le même rapport d'intensité, que ce rapport change à très haute température de sorte que les deux forces furent égales à l'instant de Planck (l'instant "le plus lointain" sur lequel la mécanique quantique puisse dire des choses), et que le rapport à basse température soit pile poil celui qu'il faille pour permettre l'évolution de l'univers comme il l'est aujourd'hui jusqu'à l'apparition du carbone. En particulier ce rapport de forces est le seul paramètre critique qui permette l'assemblage deux noyaux d'héliums (association très instable en général mais qui est permise au sein des étoiles à une certaine température justement grâce aux rapports de ces intensités de forces).
+
+Tout ça a donné lieux à deux hypothèse expliquant pourquoi les forces se stabilisent comme ça. La première c'est l'existence de multivers, qu'il y a plein d'univers qui naissent avec différentes constantes, mais la pluspart sont radicalement différents et deviennent vite stables et monotones, par exemple si la force nucléaire est un poil trop grande, on ne finit qu'avec du fer, le "bassin d'attraction de la force nucléaire", si la force gravitationnelle était trop forte, on tomberait sur le "bassin d'attraction de la force gravitationnelle" peut être un gros trous noirs, ou en tout cas un grande concentration de trous noirs, etc.
+
+Même en sachant que tout cela est une version schématique "pour les nuls" de ce que les physiciens étudient, cette hypothèse n'est pas très satisfaisante, parce qu'on peut aussi se dire qu'il y avait proba proche de zéro de tomber sur les bonnes constantes donc en fin de compte ça n'explique rien... on remplace des coïncidences de notre univers par l'apparition d'un univers exceptionnel parmi tant d autres, apparition qui est une très grosse coïncidence.
+
+En plus c'est loin d'être vérifiable, même par des expériences de pensées au sens ou on il n'y a pas de raison de croire qu on puisse avoir accès aux autres multivers bien au contraire, c'est juste de la fiction
+
+Bref, l'autre hypothèse c'est qu'il y a une raison profonde à ce rapport de forces, qui est à comprendre dans une théorie "unificatrice"
+
+Tout ce que je viens de dire là est raconté dans l'heure de s’enivrer.
+
+J'ai réfléchi à une explication pas trop absurde à la forme si spéciale de notre univers (et je sais que je suis un peu influencé par tes explications "dynamiques" des phénomènes depuis que tu m'as soumis ton hypothèse concernant la forme des flocons de neige), et je voudrais te partager l'idée suivante. Ce serait de dire que notre univers actuel est un point fixe localement attractif d'un certain système dynamique dans lequel évoluent les lois et les paramètres de l'univers, je m'explique...
+
+Les lois et les paramètres de l'univers évoluent : tu vas me dire en fonction de quoi, ben en fonction des autres (comme en thermodynamique), donc essentiellement qu'il y a un paquet de fonctions (energie, charge,... ) qui sont les paramètres (mathématiquement des sections de fibrés) et qu'elles sont toutes liées par des lois, un certain nombre d'équations à coefficients variables (connexions, D modules et machin chouette), tu vas me dire sur quel espace vivent ces fibrés, eh bien c'est là que vient le coup de baguette... Ces sections vivent sur quelque chose qui s'apparente au "spectre de l’algèbre différentielle définie par ces fonctions et leurs relations" ! (à supposer qu'un tel objet puisse être mathématiquement bien défini ?)
+
+Le genre de truc qui a l'air de se mordre la queue mais en réalité ça me semble la seule façon d'éviter des suppositions supplémentaires (constamment affinées de Newton à Einstein en passant par Minkowski) sur la nature de "l'espace" sous jacent. On dit que la seule chose qu'on connaît vraiment c'est les observables, et que l'on déduit canoniquement l'espace sur lequel elles vivent d'après les relations algébro-différentielles qu'elles vérifient. Et cerise sur le gâteau, comme les lois servent à définir les relations, le "spec" en question aura une "forme", un aspect, qui dépend de la nature de ces lois, ce qui est tout à fait ce que l'on souhaite ! (Par exemple la courbure de l'univers dépend de l'intensité de la force gravitationnelle et de la densité de l'univers.) Ce qu'on voudrait appeler une loi unificatrice serait alors une loi de dépendance universelle entre les forces, une relation entre les relations (c'est à dire pour être terre à terre, entre les coefficients des équations).
+
+(Alors on pourrait continuer longtemps comme ça avec une tour de résolutions, des relations entre les relations vérifiées par les relations, une théorie du tout chercherait à comprendre cette tour et on serait tout fier de pouvoir parler de "théorie cohomologique cosmologique"... mais pour pouvoir dire quelque chose, et commencer quelque part, supposons par exemple en "première approximation" qu'il n'y ait qu une relation parmis les lois.)
+
+Alors avec une telle loi unificatrice (une fois trouvée), on pourrait constater le phénomène de point fixe vers les constantes de notre univers si spécial, donnant ainsi une "explication" aux coïncidences susmentionnées (mais l'histoire des sciences me laisse penser qu'on ne va pas sortir la loi du chapeau et constater qu'elle marche, on va plutôt en comprendre la forme et on en ajusterait les coefficients rétrospectivement pour qu'elle donne bien le bon modèle comme point fixe).
+
+Demain je m'envole pour Budapest :)
+
+Amitiés, christopher
+
+\entry{29 juin 2020}{Suite à une vidéo de John Baez sur les octonions}
+\title{Sur les rapports de froces}
+
+Le modèle de Cartan pour la géométrie G_2 des octonions avec les deux sphères dont la rapport des rayons vaut 3.
+
+Ce genre de choses doit expliquer les rapports d'intensité entre les forces physiques, chacunes pensée comme un champ dans un certain groupe de Lie on a un fibré en U(1)xSU(2)xSU(3) ou autre au dessus d'une variété
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{}
+
+\entry{}{}
+
+\title{}
+
+
+Quel est le rapport entre "la taille de lunivers" et la constante de plank, disons en puissances de 2 ?
+
+J'ai regardé cette vidéo : https://www.youtube.com/watch?v=0fKBhvDjuy0 sur les différentes échelles de l'univers, et je me demandais comment se fait-il qu'il y a de grandes plages de vides, séparées par certaines échelles dans lesquelles la matière s'agglomère en des structures.
+
+C'est d'abord relié aux rapports d'intensité et de portée entre les 4 forces (nucléaire forte, nucléaire faible, électromagnétique, gravitationnelle), et au fait qu'après le big bang, l'expansion de l'univers s'est accompagné de son refroidissement au cours duquel les forces ont pu successivement "rentrer en action" pour former des structures de différentes échelles. 
+
+C'est pourquoi les structures nucléaires fortes (dans le nucléons) sont arrivées tôt et sont petites, puis sont venues les structures nucléaires faibles à l'échelle du noyau de l'atome, puis les structures électriques et électrochimiques encore plus grandes, et enfin les structures gravitationnelles.
+
+Mais ça n'explique pas tout, notamment certaines grandes plages de vide dans les très grandes échelles par exemple, où seule la gravitation a un effet, et qui semblent plutôt relever de la "dynamique des gaz stellaires" (qu'il faut retracer dans le passé de l'univers).
+
+Ma question peut donc se formuler en disant : pourquoi en dé-zoomant on voit des plages de vide, puis des structures, puis des plages de vide, puis des structures, et ainsi de suite, même au sein de chaque "force-range" ?
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{}
+
+\entry{}{}
+
+\title{}
+
+Chers Copains,
+
+J'espère que tu vous allez bien.
+
+J'aimerai vous partager une petite réflexion, en tant que citoyen et ami.
+
+Je n'attends pas de réponse, donc ne vous sentez pas obligé de la lire :)
+
+En revanche je serai ravi d'échanger à ce propos, selon les aléas de nos envies.
+
+amitiés, christopher
+
+
+Motivation et but de la réflexion :
+
+J'aimerai savoir "que dois-je faire" en tant qu'être vivant qui cherche à subsister et à satisfaire ses besoins, et "comment me comporter" en tant qu'individu dans une société.
+C'est donc sur le "sens de la vie" au sens large du terme mais pragmatique, celui de la direction à prendre pour la recherche de la survie et du confort, de l'individu et de la société, mais aussi de l'individu dans la société.
+Autrement-dit je ne pose pas la question du "sens de la vie" du point de vue métaphysique.
+
+Prise de conscience à l'origine de la réflexion :
+
+Je vois que notre société moderne se dirige vers un cataclysme, du point de vue écologique, social, sanitaire, économique.
+
+Si la société court à sa perte, dans le pire des cas, je me retrouve comme rejeté dans la nature. Et je suis forcé de constater que si aujourd'hui on me jette dans la nature, je ne suis pas capable de me débrouiller aussi bien qu'un primate rejeté dans la nature. Je réalise que je suis devenu accoutumé et donc inséparable de la vie en société. 
+
+Je suis triste face au fait de réaliser que je suis à peine capable de fabriquer des objets en bois, de faire un feu et un habitat qui ressemble à une cabane. Je ne suis même pas capable de faire de contenant en poterie, sans parler d'outils en bronze et je me sens donc non plus avancé qu'un individu de l'âge de pierre.
+
+Pourtant il y a d'autres choses que je sais faire qui, semble-t-il, assurent ma survie et mon confort en société.
+Alors je me demandes comment on en est arrivé là ? 
+Et que doit-on faire, en tant qu'individus formant part d'une société ?
+
+Le cheminement de la réflexion et la conclusion vers laquelle je me dirige :
+
+Observons le cours de l'évolution des humains depuis le moment où ils ressemblaient à un notre plus proche ancêtre commun avec les primates qu'on peut observer dans la nature.
+On constate qu'elle est marquée par une série de transformations dues à des découvertes, entraînant une évolution du mode de vie et une adaptation génétique, et favorisant donc l'apparition de nouvelles inventions.
+
+J'aimerai défendre le point de vue suivant : si l'on souhaite que l'Homme préserve et améliore son confort de vie en société et dans son ensemble, alors pour aboutir au scénario le plus souhaitable, il faut qu'il trouve un moyen d'éduquer une proportion suffisante de sa population, et cette éducation doit être humaniste.
+
+Remarque sur la notion du "scénario le plus souhaitable" :
+
+Bien sûr il y a plusieurs façons de mesurer le bien être de "l'Homme dans la société", et voici comment.
+
+On estime la qualité de chaque individu sur une échelle, ceci est très subjectif, mais il faut une norme. 
+On dispose sur l'axe des abscisses x cette échelle graduée en espaçant équitablement les niveaux de vie équidistants.
+
+On dessine la distribution du nombre d'Hommes par qualité de vie, cela nous fait une fonction y=h(x) (qu'on imagine décroissante si l'on pense que peu d'individus ont la meilleure qualité de vie et beaucoup d'individus ont la moins bonne, de manière discrétisée cela nous fait un diagramme en bâtons que l'on peut recentrer en forme de pyramide).
+
+On intègre cette fonction contre une mesure sur l'axe des abscisses (graduant le niveau de vie) 
+Cette mesure dépend de l'interprétation du "scénario le plus souhaitable". Par exemple, ce n'est pas la même mesure si l'objectif est d'avoir peu d'Hommes qui atteignent la meilleure qualité de vie (scénario d'une société royaliste ou oligarchique), ou si l'objectif est que le niveau de vie minimal atteint par un Homme soit le meilleur possible (scénario d'une société communiste), ou si l'on souhaite que le niveau moyen d'un Homme soit le meilleur possible (scénario d'une société humaniste)...
+
+Développement synthétique de la réflexion :
+
+Chacun de ces quatre phénomènes  
+1) les découvertes,
+2) l'évolution du mode de vie, 
+3) l'adaptation génétique,
+4) l'apparition des nouvelles inventions
+interagissent de manière non linéaire, bien qu'ils soient écrits selon cet ordre cyclique, et c'est de leur interaction que surgit les transformations lisses ou brutales dans l'évolution de la vie de l'Homme en société.
+
+(4) Les inventions sont principalement celles pour assurer sa survie et son confort, à savoir les outils pour se nourrir et se loger, ou les armes pour chasser et se défendre, ou encore les inventions médicales et les machines savantes pour accroître son espérance de vie et son bien-être.
+
+(1) Les découvertes d'objets, de techniques et de savoirs qui leurs étaient nécessaires sont par exemple celles de nouveaux matériaux, la compréhension de nouveaux phénomènes chimiques et biologiques, de nouveaux concepts scientifiques, et le développement de nouvelles théories pour comprendre et organiser ce savoir, de manière à le conserver et le transmettre.
+
+(3) L'adaptation génétique se manifeste principalement d'un point de vue morphologique (perte de poils, redressement, système digestif, cerveau).
+
+(2) Les évolutions des modes de vie sont comportementales (l'utilisation de nouveaux outils et le changement d'habitudes, qu'elles soient alimentaires, posturales), et sociales (au sens de l'organisation de la vie en société, la politique, et l'éducation).
+
+Malheureusement il y a des inventions qui entraînent la destruction de son propre confort (des autres membres de la société, de la société dans son entier et de soi... c'est un système dynamique compliqué !), or ce sont les mêmes découvertes qui mènent à l'une ou l'autre des inventions. Ainsi le choix de savoir quoi faire n'est pas évident.
+
+Dans une suite de réflexions plus lentes et approfondies :
+
+J'aimerai essayer d'imaginer comment s'est faite la cette évolution des humains "marquée par une série de transformations dues à des découvertes, entraînant une évolution du mode de vie et une adaptation génétique, et favorisant donc l'apparition de nouvelles inventions". Du moins les événements les plus marquants.
+
+J'aimerai m'imaginer le scénario qui a pu accompagner ces séries de transformations, d'une part pour avoir la sensation de les avoir vécu un peu de mon intérieur du moins très brièvement et superficiellement, mais aussi pour les comprendre, de manière à conforter ou à remettre en cause ce que je crois et ce qu'on m'a appris.Mais ces réflexions seront pour un jour prochain, et peut être qu'elles n'auront même pas lieu, car actuellement si je souhaite assurer ma place en tant qu'individu dans la société, le mieux que j'ai à faire c'est de poursuivre mon activité de doctorant en mathématiques :)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 2024-09-28 
+
+__Reflections__
+
+An organism is called intelligent when it displays highly reflective and complex yet informative behaviour, both in time and space.
+
+This combination of reflections (symmetry), complexity (entropy), and order 
+yet not too complex so as to remain informative and non random
+leads to the notion of quasi-autosimilar patterns.
+
+We attribute intelligent qualities to beings that reflect.
+Etymologically, the verb "to reflect" or "réfléchir" comes from the latin.
+A reflection is a symmetry (as in a mirror) that reproduces an information, 
+sometimes sending it back to the source sending the message.
+
+Imitation in space (copying and pasting)
+These are the first steps of intelligence, and at the basis of learning.
+Imitation in time (repetition)
+
+Reflexions in space time + small evolution modifications or incrementation.
+This leads to induction, recursion, 
+Analogy 
+
+Substitutions (replacing a string by a new string) can be viewed as a combination of space and time reflections.
+We copy
+
+__ Themes : __
+
+
+Intelligence
+
+Discussion with Ben in Aussois May 2024 : 
+
+The universe is a single quantum wave vibrating in many dimensions.
+Once projected in certain subspaces or viewed at certain scales, 
+its evolution seems to be governed by certain laws (more or less approximate), 
+which are the laws of physics (some of them being just a first approximations).
+
+Everything is vibrating at the frequency of the universe, entangled in a single quantum wave, 
+and singular objects appearing isolated are the result of strong fluctuations.
+
+
