@@ -85,7 +85,7 @@
 </nav>
 
 <div class="row">
-    <div class="col-md-9">
+    <div class="col-md-12">
 		<h3> Curriculum Vitae</h3>
           <ul>
             <li><b>Current position:</b> from 2025 to 2027, PostDoc at IRMAR Rennes 
@@ -95,11 +95,14 @@
 	     	    <li><b>Professional Email</b> <i>(until 2027)</i>: christopher-lloyd (dot) simon [at] univ-rennes (dot) fr </li>
 	          <!-- <li><b>Personnal Email</b> <i>(untill full)</i>: christopherlloyd (dot) simon [at] gmail (dot) com </li> -->
 	     	
-        	<li><b><a href="CV_Christopher-Lloyd_SIMON_2026-11-10.pdf">My CV</a></b>, 
+        	<li><b>My <a href="CV_Christopher-Lloyd_SIMON_2026-11-10.pdf">Curriculum Vitae</a></b>, 
 			describes most of my academic activities.<br> 
 			</li>
 	     	<li><b>Une <a href="https://www.canalacademies.com/emissions/petites-histoires-de-science/mathematiciens-daujourdhui/christopher-lloyd-simon-un-jeune-docteur-de-26-ans-amoureux-des-maths"> entrevue</a></b> 
 	     	par Etienne Ghys pour sa série de podcast <i>Petites histoires de sciences, Mathématiciens d'aujourd'hui</i>.
+            </li>
+          <li><b>Mon <a href="../works/expository/2010-01-04_Stage-CERN-LHC_rapport.pdf">Rapport de Stage 3ième</a></b> au CERN, 
+         qui a fortement influé mon parcours et qui me fait toujours chaud au coeur</i>.
             </li>
           <li><b>Academic identities and pages :</b>
 			     <a href="https://orcid.org/0000-0002-8195-2550"> ORCID : 0000-0002-8195-2550</a>, 
@@ -128,46 +131,17 @@
 				</li>
 				<li> <b>Singularity theory:</b> topological classification of singular curves in surfaces (real or complex, algebraic or analytic), <br>
 				using chord diagrams, linking forms, Witt-rings, cluster algebras.
-				<!-- Combinatorics of harmonic loci in the plane.-->
 				</li>
 				<li> <b>Algebraic and Enumerative Combinatorics :</b> graphs in surfaces, chord diagrams, their polynomial invariants and Hopf algebras. <br>
 				Enumeration using symbolic methods (generating series) followed by analytic methods (singularity analysis).
 				</li>
-				
-				<li><b>Other areas of interests :</b> all the rest, especially Dynamics, Game theory, Complexity theory, Persistence homology and Physics.
+				<li> <b>Physics :</b> Quantum Mechanics, Algebra of the Standard Model, Thermodynamics, Classical Mechanics.<br>
+				</li>
+				<li><b>Other interests :</b> 
+				all the rest... especially Game theory, Complexity theory, Biology. 
 				</li>			
 			</ul>
-			<!-- <li><b>Old research statements and projects :</b> 
-			<a href="projectstatements/2021-12-20_Research_Statement.pdf"> 2022 post-doc application</a> ;  
-			<a href="projectstatements/Productions-Scientifiques_2024.pdf"> 2023 list of pre-publications</a>. <br> 
-			</li>
-          </ul>
-
-          <h3> Where our paths may (have) cross(ed)</h3>
-          <ul>
-
-            <li><b>EPIT 2024 - Graphs and Algorithms: Conjectures </b>, <i>2024, May 13—17, Aussois</i>,
-	  		<a href="https://perso.ens-lyon.fr/edouard.bonnet/springSchool.htm">(website)</a> <br>
-            </li>
-            <li><b> Monodromy and its Applications, Conference in honor of Nicholas Katz</b>, <i>2023, Dec. 07—09, Princeton</i>, 
-	  		<a href="https://sites.google.com/princeton.edu/katz80">(website)</a> <br>
-            </li>
-            
-            <li><b>The traditional mathematical week-ends du Goutelas</b> 
-	  		<a href="http://www.umpa.ens-lyon.fr/goutelas">(website)</a> <br>
-            I participated to the editions from 2015 to 2019, 
-            and organised them in 2018 with Nalini Anantharaman, and in 2019 with Alain Connes. <br>
-            For the latter I coordinated the edition of the notes in a special issue 
-            of the <a href="https://jmeenslyon.wordpress.com/hors-serie/"> JME journal</a>.
-            You can access the <a href="../works/expository/2021-10-10_Goutelas_Connes.pdf"> prepublication</a>
-            and the JME <a href="../works/expository/2021-10-21_Goutelas-Alain-Connes_JME.pdf"> publication</a>.
-            </li>
-            
-            <li><b>Conference in honor of Bruno Sevennec for his 60th birthday </b>
-            <a href="http://perso.ens-lyon.fr/sevennec/Goutelas%20Novembre%202019/">(website)</a> <br>
-            organised with Etienne Ghys in 2019 at the château du Goutelas.
-            </li> -->
-   
+			
         </div>
 	</div>
 	</div>
