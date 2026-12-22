@@ -94,25 +94,6 @@
 
 <div class="accordion-item">
     <h2 class="accordion-header">
-      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#GdT" aria-expanded="true" aria-controls="GdT">
-        <b>Groupes de Travail</b>
-      </button>
-    </h2>
-    <div id="GdT" class="accordion-collapse collapse" data-bs-parent="#accordionUnclassified">
-      <div class="accordion-body">
-        <strong>Documents divers associés à des groupes de travail.</strong><br>
-        <ul>
-          <li><b>Approximation Diophantienne: Théorème du sous-espace de Schmidt (IRMAR, 2026).</b>
-          <ul>
-            <li><b>Programme</b> <a href="Approximation_Diophantienne.pdf">PDF</a>
-          </ul>
-        </ul>
-   </div>
-  </div>
-   </div>
-
-<div class="accordion-item">
-    <h2 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pedago" aria-expanded="true" aria-controls="pedago">
         <b>Pedagogical Resources</b>
       </button>
@@ -127,27 +108,6 @@
             <li><b>For PSU MATH 311W</b> <a href="2023-01-01_Thinking-Mathematically.pdf">Thinking Mathematically</a>
         </ul>
        </ul>
-      </div>
-    </div>
-  </div>
-
-
-<div class="accordion-item">
-    <h2 class="accordion-header">
-      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#admin" aria-expanded="true" aria-controls="admin">
-        <b>Dossiers</b>
-      </button>
-    </h2>
-    <div id="admin" class="accordion-collapse collapse" data-bs-parent="#accordionUnclassified">
-      <div class="accordion-body">
-        <strong>Rapports et Projets.</strong><br>
-		<ul> 
-		<li><b>Candidatures 2026 :</b>        
-        Mes <a href="admin/candidatures/CNRS_Rapport_2026.pdf">Rapport sur les recherches</a>
-        et <a href="admin/candidatures/CNRS_Projet_2026.pdf">Projet de recherches</a>. 
-        Mes <a href="admin/candidatures/CNRS_Presentation_2026_CYAGM.pdf">Présentation CNRS</a>
-        et <a href="admin/candidatures/MCF_Presentation_2026_LMO.pdf">Présentation MCF</a>.
-      </ul>
       </div>
     </div>
   </div>
